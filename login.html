@@ -1,0 +1,828 @@
+ 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | AIN COMPANY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --blue:#1748a0;
+      --blue-light:#2876d8;
+      --teal:#16a6a6;
+      --dark:#071426;
+      --muted:#8291a8;
+    }
+
+    body {
+      min-height:100vh;
+      font-family:'Cairo',sans-serif;
+      background:#071426;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    body::before {
+      content:"";
+      position:fixed;
+      width:650px;
+      height:650px;
+      top:-280px;
+      left:-180px;
+      background:radial-gradient(circle,rgba(31,104,204,.24),transparent 68%);
+      pointer-events:none;
+    }
+
+    body::after {
+      content:"";
+      position:fixed;
+      width:600px;
+      height:600px;
+      bottom:-300px;
+      right:-150px;
+      background:radial-gradient(circle,rgba(22,166,166,.16),transparent 68%);
+      pointer-events:none;
+    }
+
+    .login-wrapper {
+      width:100%;
+      max-width:1050px;
+      min-height:620px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:25px;
+      overflow:hidden;
+      background:rgba(13,29,51,.88);
+      box-shadow:0 30px 100px rgba(0,0,0,.4);
+      position:relative;
+      z-index:1;
+      backdrop-filter:blur(20px);
+    }
+
+    .visual-side {
+      position:relative;
+      padding:55px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow:hidden;
+      background:
+        linear-gradient(145deg,rgba(9,28,59,.25),rgba(5,18,37,.95)),
+        radial-gradient(circle at 70% 35%,#185c9d,#092445 65%,#071426);
+    }
+
+    .visual-side::before,
+    .visual-side::after {
+      content:"";
+      position:absolute;
+      border:1px solid rgba(255,255,255,.10);
+      transform:rotate(45deg);
+      pointer-events:none;
+    }
+
+    .visual-side::before {
+      width:380px;height:380px;
+      top:100px;left:-170px;
+    }
+
+    .visual-side::after {
+      width:250px;height:250px;
+      bottom:30px;right:-120px;
+      border-color:rgba(22,166,166,.35);
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      position:relative;
+      z-index:2;
+    }
+
+    .brand-mark {
+      width:52px;height:52px;
+      border-radius:15px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,#2876d8,#16a6a6);
+      font-size:25px;
+      font-weight:800;
+      box-shadow:0 8px 25px rgba(22,166,166,.25);
+    }
+
+    .brand-name {
+      font-size:20px;
+      font-weight:800;
+      letter-spacing:1.5px;
+    }
+
+    .brand-sub {
+      color:#9db6d4;
+      font-size:10px;
+      letter-spacing:3px;
+      direction:ltr;
+      text-align:right;
+    }
+
+    .visual-content {
+      position:relative;
+      z-index:2;
+    }
+
+    .visual-tag {
+      display:inline-block;
+      padding:7px 15px;
+      border:1px solid rgba(93,190,220,.3);
+      border-radius:30px;
+      color:#7de0df;
+      background:rgba(22,166,166,.09);
+      font-size:11px;
+      margin-bottom:22px;
+    }
+
+    .visual-content h1 {
+      font-size:37px;
+      line-height:1.6;
+      font-weight:800;
+      margin-bottom:15px;
+    }
+
+    .visual-content h1 span { color:#53d2d0; }
+
+    .visual-content p {
+      color:#a6b9d0;
+      font-size:14px;
+      line-height:2.2;
+      max-width:370px;
+    }
+
+    .visual-footer {
+      color:#7189a6;
+      font-size:11px;
+      position:relative;
+      z-index:2;
+    }
+
+    .form-side {
+      padding:65px 55px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:rgba(11,25,44,.88);
+    }
+
+    .form-heading { margin-bottom:35px; }
+
+    .form-heading .small-title {
+      color:#55cecc;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .form-heading h2 {
+      font-size:29px;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .form-heading p {
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .field { margin-bottom:23px; }
+
+    .field label {
+      display:block;
+      color:#dce6f2;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .input-wrap { position:relative; }
+
+    .input-wrap input {
+      width:100%;
+      height:55px;
+      border:1px solid rgba(160,184,214,.18);
+      border-radius:12px;
+      background:#101f34;
+      color:#fff;
+      padding:0 17px;
+      font-family:inherit;
+      font-size:13px;
+      outline:none;
+      transition:.3s;
+    }
+
+    .input-wrap input:focus {
+      border-color:#2798c2;
+      box-shadow:0 0 0 4px rgba(39,152,194,.1);
+      background:#132640;
+    }
+
+    .input-wrap input::placeholder { color:#657991; }
+
+    .password-input { padding-left:55px !important; }
+
+    .toggle-password {
+      position:absolute;
+      left:15px;
+      top:50%;
+      transform:translateY(-50%);
+      border:0;
+      background:none;
+      color:#8298b3;
+      cursor:pointer;
+      font-family:inherit;
+      font-size:11px;
+    }
+
+    .form-options {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin:5px 0 27px;
+      font-size:11px;
+    }
+
+    .remember {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:#a9bad0;
+      cursor:pointer;
+    }
+
+    .remember input {
+      accent-color:#20a6b1;
+      width:14px;height:14px;
+    }
+
+    .forgot {
+      color:#58cece;
+      text-decoration:none;
+    }
+
+    .login-button {
+      width:100%;
+      height:55px;
+      border:0;
+      border-radius:12px;
+      background:linear-gradient(110deg,#1b58b7,#168eaa);
+      color:white;
+      font-family:inherit;
+      font-size:14px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 9px 25px rgba(26,105,183,.25);
+      transition:.3s;
+    }
+
+    .login-button:hover {
+      transform:translateY(-3px);
+      box-shadow:0 13px 30px rgba(26,105,183,.4);
+    }
+
+    .security-note {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      margin-top:28px;
+      color:#71849e;
+      font-size:10px;
+    }
+
+    .security-dot {
+      width:7px;height:7px;
+      border-radius:50%;
+      background:#24b9a9;
+      box-shadow:0 0 10px #24b9a9;
+    }
+
+    @media(max-width:800px) {
+      .login-wrapper {
+        max-width:500px;
+        grid-template-columns:1fr;
+      }
+      .visual-side { display:none; }
+      .form-side { padding:55px 35px; }
+    }
+
+    @media(max-width:420px) {
+      body { padding:15px; }
+      .form-side { padding:40px 23px; }
+      .form-heading h2 { font-size:25px; }
+    }
+    .language-switch {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  margin-bottom:35px;
+  font-size:12px;
+  color:#526780;
+}
+
+.language-switch button {
+  background:none;
+  border:0;
+  color:#8291a8;
+  font-family:inherit;
+  font-size:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.language-switch button.active,
+.language-switch button:hover {
+  color:#55cecc;
+  font-weight:800;
+}
+
+body[dir="ltr"] .language-switch {
+  justify-content:flex-start;
+}
+ .brand-logo {
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px;
+  margin: 0 auto 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+/* Logo Animation */
+.brand-logo {
+  animation: logoFloat 3.5s ease-in-out infinite,
+             logoGlow 3.5s ease-in-out infinite;
+  transition: transform .4s ease;
+}
+
+.brand-logo img {
+  transition: transform .5s ease;
+}
+
+/* حركة صعود وهبوط */
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* توهج خفيف */
+@keyframes logoGlow {
+  0%, 100% {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+  50% {
+    box-shadow: 0 12px 35px rgba(45, 210, 210, 0.35);
+  }
+}
+
+/* تكبير بسيط عند مرور الماوس */
+.brand-logo:hover img {
+  transform: scale(1.08) rotate(2deg);
+}
+
+/* ADMIN WELCOME SCREEN */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #071b35, #123d68, #071b35);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .8s ease, visibility .8s ease;
+  text-align: center;
+  padding: 20px;
+}
+
+.welcome-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  width: 100%;
+  max-width: 500px;
+  animation: welcomeAppear 1.2s ease both;
+}
+
+.welcome-content img {
+  width: 190px;
+  max-width: 65vw;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  padding: 18px;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 18px;
+  box-shadow: 0 8px 35px rgba(0,0,0,.25);
+}
+
+.welcome-line {
+  width: 0;
+  height: 2px;
+  margin: 25px auto 18px;
+  background: #25b8b0;
+  animation: welcomeLine 1.2s ease .5s forwards;
+}
+
+.welcome-content h2 {
+  color: #fff;
+  font-size: 22px;
+  margin: 15px 0 10px;
+  opacity: 0;
+  animation: welcomeText .8s ease 1s forwards;
+}
+
+.welcome-content p {
+  color: rgba(255,255,255,.8);
+  font-size: 14px;
+  margin: 0;
+  opacity: 0;
+  animation: welcomeText .8s ease 1.3s forwards;
+}
+
+@keyframes welcomeAppear {
+  from { opacity: 0; transform: translateY(20px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes welcomeLine {
+  to { width: 150px; }
+}
+
+@keyframes welcomeText {
+  to { opacity: 1; }
+}
+
+  </style>
+</head>
+
+<body>
+
+<!-- ADMIN WELCOME SCREEN -->
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-content">
+    <img src="assets/images/logo.png" alt="AIN Company Logo">
+
+    <div class="welcome-line"></div>
+
+    <h2>مرحباً بك في لوحة تحكم شركة العين</h2>
+    <p>معاً نحو إدارة أكثر كفاءة وتميزاً</p>
+  </div>
+</div>
+
+ <main class="login-wrapper">
+
+  <section class="visual-side">
+
+    <div>
+      <div class="brand-logo">
+        <img src="assets/images/logo.png" alt="AIN COMPANY Logo">
+      </div>
+
+      <div class="brand-name">AIN COMPANY</div>
+      <div class="brand-sub">ENGINEERING & SOLUTIONS</div>
+    </div>
+
+    <!-- بقية محتوى visual-side يبقى هنا -->
+
+      <div class="visual-content">
+        <span class="visual-tag">ADMINISTRATION PORTAL</span>
+        <h1>إدارة أكثر<br><span>ذكاءً واحترافية</span></h1>
+        <p>
+          بوابتك الخاصة لإدارة أعمال الشركة ومتابعة المشاريع
+          والخدمات بكفاءة وشفافية.
+        </p>
+      </div>
+
+      <div class="visual-footer">
+        © 2026 AIN COMPANY. All rights reserved.
+      </div>
+    </section>
+
+    <section class="form-side">
+  <div class="language-switch">
+    <button type="button" id="arBtn" class="active">العربية</button>
+    <span>|</span>
+    <button type="button" id="enBtn">English</button>
+  </div>
+      <div class="form-heading">
+        <div class="small-title">مرحباً بعودتك</div>
+        <h2>تسجيل الدخول</h2>
+        <p>أدخل بيانات حساب الإدارة للوصول إلى النظام.</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">اسم المستخدم</label>
+          <div class="input-wrap">
+            <input
+              id="username"
+              type="text"
+              placeholder="أدخل اسم المستخدم"
+              autocomplete="username"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="input-wrap">
+            <input
+              id="password"
+              class="password-input"
+              type="password"
+              placeholder="أدخل كلمة المرور"
+              autocomplete="current-password"
+              required
+            >
+            <button class="toggle-password" type="button" id="togglePassword">
+              إظهار
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            تذكرني
+          </label>
+          <a href="#" class="forgot" id="forgotLink">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit" class="login-button">
+          تسجيل الدخول
+        </button>
+      </form>
+
+      <div class="security-note">
+        <span class="security-dot"></span>
+        بوابة مخصصة لإدارة الشركة
+      </div>
+    </section>
+
+  </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://tsboipmicxioeeulrypw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wXKMWSsiJ9EDc6XS0Y0GnQ_gzkiMltX";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+     
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", () => {
+  const visible = password.type === "password";
+  password.type = visible ? "text" : "password";
+  togglePassword.textContent = visible
+    ? (document.documentElement.lang === "ar" ? "إخفاء" : "Hide")
+    : (document.documentElement.lang === "ar" ? "إظهار" : "Show");
+});
+
+const translations = {
+  ar: {
+    title: "AIN COMPANY",
+    brandSub: "ENGINEERING & SOLUTIONS",
+    tag: "بوابة الإدارة",
+    heroTitle: "إدارة أكثر",
+    heroHighlight: "ذكاءً واحترافية",
+    heroDesc: "بوابتك الخاصة لإدارة أعمال الشركة ومتابعة المشاريع والخدمات بكفاءة وشفافية.",
+    greeting: "مرحباً بعودتك",
+    loginTitle: "تسجيل الدخول",
+    loginDesc: "أدخل بيانات حساب الإدارة للوصول إلى النظام.",
+    username: "اسم المستخدم",
+    usernamePlaceholder: "أدخل اسم المستخدم",
+    password: "كلمة المرور",
+    passwordPlaceholder: "أدخل كلمة المرور",
+    remember: "تذكرني",
+    forgot: "نسيت كلمة المرور؟",
+    loginButton: "تسجيل الدخول",
+    security: "بوابة مخصصة لإدارة الشركة",
+    alertLogin: "هذه واجهة تجريبية فقط. لم يتم ربط تسجيل الدخول بعد.",
+    alertForgot: "سيتم تفعيل استعادة كلمة المرور لاحقاً.",
+    show: "إظهار",
+    hide: "إخفاء"
+  },
+  en: {
+    title: "AIN COMPANY",
+    brandSub: "ENGINEERING & SOLUTIONS",
+    tag: "ADMINISTRATION PORTAL",
+    heroTitle: "Smarter",
+    heroHighlight: "Management & Excellence",
+    heroDesc: "Your dedicated portal to manage company operations and monitor projects and services with efficiency and transparency.",
+    greeting: "Welcome Back",
+    loginTitle: "Sign In",
+    loginDesc: "Enter your administrator credentials to access the system.",
+    username: "Username",
+    usernamePlaceholder: "Enter your username",
+    password: "Password",
+    passwordPlaceholder: "Enter your password",
+    remember: "Remember me",
+    forgot: "Forgot password?",
+    loginButton: "Sign In",
+    security: "Authorized company administration portal",
+    alertLogin: "This is a demo interface. Login is not connected yet.",
+    alertForgot: "Password recovery will be enabled later.",
+    show: "Show",
+    hide: "Hide"
+  }
+};
+
+function setLanguage(lang) {
+  const t = translations[lang];
+  const isArabic = lang === "ar";
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isArabic ? "rtl" : "ltr";
+  document.body.dir = isArabic ? "rtl" : "ltr";
+
+  document.querySelector(".brand-name").textContent = t.title;
+  document.querySelector(".brand-sub").textContent = t.brandSub;
+  document.querySelector(".visual-tag").textContent = t.tag;
+  document.querySelector(".visual-content h1").innerHTML =
+    `${t.heroTitle}<br><span>${t.heroHighlight}</span>`;
+  document.querySelector(".visual-content p").textContent = t.heroDesc;
+
+  document.querySelector(".form-heading .small-title").textContent = t.greeting;
+  document.querySelector(".form-heading h2").textContent = t.loginTitle;
+  document.querySelector(".form-heading p").textContent = t.loginDesc;
+
+  document.querySelector('label[for="username"]').textContent = t.username;
+  document.getElementById("username").placeholder = t.usernamePlaceholder;
+
+  document.querySelector('label[for="password"]').textContent = t.password;
+  password.placeholder = t.passwordPlaceholder;
+
+  document.querySelector(".remember").lastChild.textContent = " " + t.remember;
+  document.getElementById("forgotLink").textContent = t.forgot;
+  document.querySelector(".login-button").textContent = t.loginButton;
+  document.querySelector(".security-note").lastChild.textContent = " " + t.security;
+
+  togglePassword.textContent =
+  
+    password.type === "password" ? t.show : t.hide;
+
+  document.getElementById("arBtn").classList.toggle("active", isArabic);
+  document.getElementById("enBtn").classList.toggle("active", !isArabic);
+
+  document.getElementById("loginForm").dataset.language = lang;
+}
+const usernameInput = document.getElementById("username");
+const rememberCheckbox = document.getElementById("remember");
+
+// استرجاع اسم المستخدم المحفوظ
+const savedUsername = localStorage.getItem("ain_admin_username");
+
+if (savedUsername) {
+  usernameInput.value = savedUsername;
+  rememberCheckbox.checked = true;
+}
+document.getElementById("arBtn").addEventListener("click", () => setLanguage("ar"));
+document.getElementById("enBtn").addEventListener("click", () => setLanguage("en"));
+ document.getElementById("loginForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const submitButton = this.querySelector('button[type="submit"]');
+
+  if (!username || !password) {
+    alert("يرجى إدخال البريد الإلكتروني وكلمة المرور");
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "جارٍ تسجيل الدخول...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: username,
+      password: password
+    });
+
+    if (error) throw error;
+
+    if (data.user.id !== "8dd090b5-d63d-46b8-8bce-ad4aafdc42de") {
+      await supabaseClient.auth.signOut();
+      throw new Error("ليس لديك صلاحية الدخول إلى لوحة الإدارة");
+    }
+
+    window.location.href = "admin.html";
+
+  } catch (error) {
+    alert(error.message || "تعذر تسجيل الدخول");
+    submitButton.disabled = false;
+    submitButton.textContent = "تسجيل الدخول";
+  }
+});
+document.getElementById("forgotLink").addEventListener("click", (event) => {
+  event.preventDefault();
+  const lang = document.getElementById("loginForm").dataset.language || "ar";
+  alert(translations[lang].alertForgot);
+});
+
+setLanguage("ar");
+
+/* ADMIN WELCOME + SOUND */
+window.addEventListener("load", () => {
+  const welcome = document.getElementById("welcomeScreen");
+  if (!welcome) return;
+
+  let soundPlayed = false;
+
+  function playWelcomeSound() {
+    if (soundPlayed) return;
+    soundPlayed = true;
+
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    const audioContext = new AudioContextClass();
+
+    audioContext.resume().then(() => {
+      const now = audioContext.currentTime;
+
+      function tone(frequency, start, duration, volume) {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, now + start);
+
+        gain.gain.setValueAtTime(0.0001, now + start);
+        gain.gain.linearRampToValueAtTime(volume, now + start + 0.15);
+        gain.gain.exponentialRampToValueAtTime(
+          0.0001,
+          now + start + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(now + start);
+        oscillator.stop(now + start + duration);
+      }
+
+      tone(440, 0, 2.2, 0.35);
+      tone(554.37, 0.25, 2.2, 0.25);
+      tone(659.25, 0.55, 2.5, 0.20);
+
+      setTimeout(() => audioContext.close(), 3500);
+    });
+  }
+
+  welcome.addEventListener("click", playWelcomeSound, { once: true });
+
+  setTimeout(() => {
+    welcome.classList.add("hide");
+
+    setTimeout(() => welcome.remove(), 900);
+  }, 3500);
+});
+
+  </script>
+</body>
+</html>

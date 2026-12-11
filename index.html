@@ -1,0 +1,2804 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8f5">
+<meta name="description" content="Ain Company - Engineering, water well drilling, contracting and sustainable infrastructure solutions.">
+<title>Ain Company | Engineering & Water Solutions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --olive:#555016;
+  --olive-dark:#38350e;
+  --teal:#087d91;
+  --teal-dark:#056477;
+  --bg:#f7f8f5;
+  --surface:#ffffff;
+  --surface-2:#eff2ed;
+  --text:#202820;
+  --muted:#737c75;
+  --border:#e5e9e3;
+  --white:#fff;
+  --shadow:0 15px 45px rgba(25,45,35,.08);
+  --radius:22px;
+}
+
+[data-theme="dark"] {
+  --bg:#111916;
+  --surface:#19221e;
+  --surface-2:#222d27;
+  --text:#f0f4ef;
+  --muted:#a5b2a9;
+  --border:#303c35;
+  --shadow:0 15px 45px rgba(0,0,0,.22);
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:100px}
+body {
+  font-family:"Cairo",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+  transition:background .3s,color .3s;
+}
+body.en {font-family:"DM Sans",sans-serif}
+a {text-decoration:none;color:inherit}
+button {font:inherit;cursor:pointer}
+img {display:block;width:100%;object-fit:cover}
+.container {width:min(1160px,91%);margin:auto}
+.section {padding:100px 0}
+.section-head {max-width:650px;margin-bottom:45px}
+.eyebrow {
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--teal);font-size:13px;font-weight:800;
+  letter-spacing:.5px;margin-bottom:12px;
+}
+.eyebrow:before {
+  content:"";width:25px;height:2px;background:var(--teal);
+}
+.section-head h2 {font-size:clamp(29px,4vw,43px);line-height:1.4;margin-bottom:14px}
+.section-head p {color:var(--muted);font-size:15px;line-height:2}
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;padding:13px 24px;border-radius:9px;
+  font-weight:700;font-size:14px;border:1px solid transparent;
+  transition:.25s;
+}
+.btn-primary {background:var(--teal);color:white}
+.btn-primary:hover {background:var(--teal-dark);transform:translateY(-3px)}
+.btn-outline {border-color:rgba(255,255,255,.65);color:white}
+.btn-outline:hover {background:white;color:var(--olive)}
+.btn-light {background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-light:hover {border-color:var(--teal);color:var(--teal)}
+.icon {
+  width:20px;height:20px;display:inline-block;
+  flex-shrink:0;stroke:currentColor;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+ 
+/* Navigation */
+.nav-wrap {
+  position:sticky;top:0;z-index:100;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.navbar {
+  height:82px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand {display:flex;align-items:center;gap:12px;min-width:180px}
+  .brand-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: #ffffff;
+  padding: 6px;
+  border: 1px solid #e5e9e3;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+
+  animation: logoFloat 4s ease-in-out infinite;
+  transition: box-shadow 0.3s ease;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.brand-logo:hover {
+  box-shadow: 0 7px 20px rgba(8,125,145,0.20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo {
+    animation: none;
+  }
+}
+.brand-mark {
+  width:47px;height:47px;border-radius:12px;
+  background:var(--olive);display:grid;place-items:center;
+  color:white;font-family:"DM Sans",sans-serif;
+  font-weight:800;font-size:25px;position:relative;
+}
+.brand-mark:after {
+  content:"";position:absolute;width:9px;height:9px;
+  border:2px solid #79c5c5;border-radius:50%;
+  top:7px;right:7px;
+}
+.brand-name {font-size:20px;font-weight:900;line-height:1.2}
+.brand-sub {font:600 9px "DM Sans",sans-serif;letter-spacing:2px;color:var(--muted);margin-top:4px}
+.nav-links {display:flex;align-items:center;gap:27px}
+.nav-links a {font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+.nav-links a:hover,.nav-links a.active {color:var(--teal)}
+.nav-actions {display:flex;align-items:center;gap:9px}
+.icon-btn {
+  width:39px;height:39px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);
+  border-radius:9px;display:grid;place-items:center;
+}
+.icon-btn:hover {color:var(--teal);border-color:var(--teal)}
+.lang-btn {
+  height:39px;padding:0 12px;border:1px solid var(--border);
+  border-radius:9px;background:var(--surface-2);
+  color:var(--text);font-size:12px;font-weight:800;
+}
+.mobile-toggle {display:none}
+
+/* Hero */
+.hero {
+  min-height:640px;position:relative;display:flex;
+  align-items:center;overflow:hidden;color:white;
+  background:#263c35;
+}
+.hero-bg {
+  position:absolute;inset:0;
+  background:
+   linear-gradient(90deg,rgba(12,29,24,.87),rgba(12,29,24,.55) 55%,rgba(12,29,24,.2)),
+   url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero-content {position:relative;z-index:2;padding:95px 0;max-width:720px}
+.hero-tag {
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 14px;border:1px solid rgba(255,255,255,.3);
+  border-radius:50px;background:rgba(255,255,255,.09);
+  font-size:12px;font-weight:700;margin-bottom:25px;
+  backdrop-filter:blur(8px);
+}
+.hero-tag span {width:7px;height:7px;background:#6dc8b7;border-radius:50%}
+.hero h1 {font-size:clamp(37px,6vw,66px);line-height:1.35;font-weight:900;margin-bottom:22px}
+.hero h1 em {font-style:normal;color:#9bd6c8}
+.hero-desc {font-size:16px;line-height:2.1;color:rgba(255,255,255,.83);max-width:580px;margin-bottom:30px}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap}
+.hero-bottom {
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(17,35,29,.65);backdrop-filter:blur(12px);
+  border-top:1px solid rgba(255,255,255,.15);
+}
+.hero-bottom-inner {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;padding:19px 0;flex-wrap:wrap;
+}
+.hero-bottom p {font-size:12px;color:rgba(255,255,255,.8)}
+.hero-bottom strong {font-size:13px;color:white}
+
+/* Trust strip */
+.trust-strip {background:var(--surface);border-bottom:1px solid var(--border)}
+.trust-inner {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:25px 0;gap:20px;
+}
+.trust-item {display:flex;align-items:center;gap:13px}
+.trust-icon {
+  width:43px;height:43px;display:grid;place-items:center;
+  background:var(--surface-2);color:var(--teal);border-radius:12px;
+}
+.trust-item strong {font-size:13px;display:block}
+.trust-item small {font-size:11px;color:var(--muted)}
+
+/* About */
+.about-grid {display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+.about-visual {position:relative;padding:0 0 35px 35px}
+.about-main-img {height:470px;border-radius:var(--radius);object-fit:cover}
+.about-small-img {
+  position:absolute;width:48%;height:190px;bottom:0;left:0;
+  border:8px solid var(--bg);border-radius:20px;
+}
+.about-label {
+  position:absolute;top:30px;right:-18px;
+  padding:15px 20px;background:var(--olive);color:white;
+  border-radius:12px;font-size:12px;font-weight:800;
+  box-shadow:var(--shadow);
+}
+.about-copy p {color:var(--muted);font-size:14px;line-height:2.2;margin-bottom:18px}
+.about-points {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:28px 0}
+.about-point {display:flex;gap:10px;align-items:flex-start}
+.check-icon {
+  width:23px;height:23px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(8,125,145,.12);color:var(--teal);
+  flex-shrink:0;margin-top:3px;
+}
+.about-point strong {font-size:13px;display:block}
+.about-point small {font-size:11px;color:var(--muted)}
+
+/* Services */
+.services-section {background:var(--surface-2)}
+.services-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card {
+  padding:30px 27px;background:var(--surface);
+  border:1px solid var(--border);border-radius:17px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.service-card:hover {transform:translateY(-7px);box-shadow:var(--shadow);border-color:var(--teal)}
+.service-number {
+  position:absolute;top:20px;left:22px;
+  font:700 12px "DM Sans";color:var(--muted);opacity:.5;
+}
+.service-icon {
+  width:57px;height:57px;border-radius:15px;
+  background:rgba(8,125,145,.1);color:var(--teal);
+  display:grid;place-items:center;margin-bottom:22px;
+}
+.service-icon .icon {width:27px;height:27px}
+.service-card h3 {font-size:17px;margin-bottom:10px}
+.service-card p {font-size:12px;color:var(--muted);line-height:2}
+.service-link {
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:19px;font-size:12px;font-weight:800;color:var(--teal);
+}
+ 
+/* Vision */
+.vision-section {
+  background: #F1F5F8;
+  color: #183B50;
+  position: relative;
+  overflow: hidden;
+}
+
+.vision-section:after {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(36,85,214,.08);
+  border-radius: 50%;
+  top: -230px;
+  left: -100px;
+  box-shadow:
+    0 0 0 55px rgba(36,85,214,.025),
+    0 0 0 110px rgba(36,85,214,.02);
+}
+
+.vision-layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.vision-grid {
+  display: contents;
+}
+
+.vision-card {
+  padding: 35px;
+  border: 1px solid rgba(36,85,214,.12);
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 25px rgba(24,59,80,.07);
+}
+
+.vision-card .icon {
+  width: 35px;
+  height: 35px;
+  color: #2455D6;
+  margin-bottom: 20px;
+}
+
+.vision-card h3 {
+  font-size: 23px;
+  color: #183B50;
+  margin-bottom: 12px;
+}
+
+.vision-card p {
+  font-size: 13px;
+  color: #607487;
+  line-height: 2.2;
+}
+
+/* Section heading */
+.vision-section .section-head h2 {
+  color: #183B50;
+}
+
+.vision-section .section-head p {
+  color: #607487;
+}
+
+  /* Official company slogan */
+.slogan-wrap {
+  position:relative;
+  z-index:2;
+  padding:35px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;
+  background:rgba(255,255,255,.055);
+  height:100%;
+  text-align:start;
+  direction:inherit;
+}
+
+.slogan-symbol {
+  position:static !important;
+  display:block;
+  width:35px;
+  height:35px;
+  color:#8ed3c4;
+  background:transparent;
+  margin-bottom:20px;
+}
+
+.slogan-symbol svg {
+  width:35px;
+  height:35px;
+}
+
+.slogan-copy {
+  width:100%;
+  padding:0;
+  text-align:start;
+  direction:inherit;
+}
+
+.slogan-copy small {
+  display:block;
+  color:white;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:0;
+  margin-bottom:12px;
+}
+
+.slogan-copy p {
+  font-size:13px;
+  color:rgba(255,255,255,.7);
+  line-height:2.2;
+  font-weight:500;
+  margin:0;
+}
+
+.vision-section .section-head {
+  margin-bottom:30px;
+}
+
+.vision-card {
+  height:100%;
+}
+.vision-section .section-head {margin-bottom:30px}
+.vision-card {height:100%}
+
+/* Strategic goals */
+.goals-section {background:var(--surface)}
+.goals-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.goal-card {
+  display:flex;gap:18px;align-items:flex-start;
+  padding:28px;background:var(--surface-2);
+  border:1px solid var(--border);border-radius:17px;
+}
+.goal-icon {
+  width:52px;height:52px;flex:0 0 52px;
+  display:grid;place-items:center;border-radius:14px;
+  color:var(--teal);background:rgba(8,125,145,.1);
+}
+.goal-icon .icon {width:26px;height:26px}
+.goal-card h3 {font-size:16px;margin-bottom:8px}
+.goal-card p {font-size:12px;line-height:2.1;color:var(--muted)}
+
+/* Company policies */
+.policies-section {background:var(--surface-2)}
+.policies-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.policy-card {
+  display:flex;gap:16px;padding:25px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;
+}
+.policy-card .icon {
+  width:28px;height:28px;flex:0 0 28px;color:var(--teal);margin-top:3px;
+}
+.policy-card h3 {font-size:15px;margin-bottom:7px}
+.policy-card p {font-size:12px;color:var(--muted);line-height:2.1}
+
+/* Geographic scope */
+.scope-section {background:var(--surface)}
+.scope-panel {
+  padding:32px;border:1px solid var(--border);
+  border-radius:18px;background:var(--surface-2);
+}
+.scope-intro {max-width:760px;color:var(--muted);font-size:13px;line-height:2;margin-bottom:22px}
+.scope-list {display:flex;flex-wrap:wrap;gap:11px}
+.scope-chip {
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border:1px solid var(--border);
+  border-radius:50px;background:var(--surface);
+  color:var(--text);font-size:12px;font-weight:700;
+}
+.scope-chip .icon {width:16px;height:16px;color:var(--teal)}
+
+/* Projects managed from the admin dashboard */
+.projects-empty {
+  grid-column:1/-1;padding:45px 25px;text-align:center;
+  border:1px dashed var(--border);border-radius:17px;
+  background:var(--surface);color:var(--muted);
+}
+.projects-empty .icon {width:38px;height:38px;color:var(--teal);margin:0 auto 12px}
+.projects-empty h3 {font-size:17px;color:var(--text);margin-bottom:7px}
+.projects-empty p {font-size:12px;line-height:2}
+
+/* Values */
+.values-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.value-card {padding:25px 20px;border:1px solid var(--border);border-radius:15px;background:var(--surface)}
+.value-card .icon {color:var(--teal);width:27px;height:27px;margin-bottom:17px}
+.value-card h3 {font-size:15px;margin-bottom:8px}
+.value-card p {font-size:11px;color:var(--muted);line-height:2}
+
+/* Projects */
+.projects-section {background:var(--surface-2)}
+.projects-top {display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.projects-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.project-card {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:17px;overflow:hidden;transition:.3s;
+}
+.project-card:hover {transform:translateY(-6px);box-shadow:var(--shadow)}
+.project-image {height:230px;position:relative;overflow:hidden;background:#dce5e9}
+.project-image img,.project-image video {width:100%;height:100%;object-fit:cover;display:block}
+.project-gallery-controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none}
+.project-gallery-controls button{pointer-events:auto;border:0;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);color:white;font-size:20px;display:grid;place-items:center}
+.project-media-count{position:absolute;bottom:12px;left:12px;padding:5px 9px;border-radius:20px;background:rgba(0,0,0,.58);color:#fff;font-size:10px}
+
+.project-image img {height:100%;transition:.5s}
+.project-card:hover img {transform:scale(1.06)}
+.project-category {
+  position:absolute;bottom:14px;right:14px;
+  background:var(--teal);color:white;padding:6px 12px;
+  border-radius:5px;font-size:10px;font-weight:800;
+}
+.project-content {padding:22px}
+.project-content h3 {font-size:16px;margin-bottom:9px}
+.project-content p {font-size:12px;color:var(--muted);line-height:2}
+.project-more {display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.project-more span {font-size:11px;color:var(--muted)}
+.project-more a {font-size:12px;font-weight:800;color:var(--teal)}
+
+/* Donation CTA */
+.donation-section {padding:85px 0}
+.donation-box {
+  background:linear-gradient(115deg,#087d91,#075767);
+  color:white;padding:55px;border-radius:22px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:30px;position:relative;overflow:hidden;
+}
+.donation-box:after {
+  content:"";position:absolute;width:300px;height:300px;
+  border:1px solid rgba(255,255,255,.13);border-radius:50%;
+  left:10%;top:-180px;box-shadow:0 0 0 40px rgba(255,255,255,.035),0 0 0 80px rgba(255,255,255,.025);
+}
+.donation-copy {position:relative;z-index:2;max-width:650px}
+.donation-copy span {font-size:12px;color:#b9e9e1;font-weight:800}
+.donation-copy h2 {font-size:clamp(25px,4vw,36px);margin:9px 0}
+.donation-copy p {font-size:13px;color:rgba(255,255,255,.8);line-height:2}
+.donation-box .btn {position:relative;z-index:2;white-space:nowrap;background:white;color:#075767}
+.donation-box .btn:hover {transform:translateY(-3px);background:#e8f4f1}
+
+/* Contact */
+.contact-grid {display:grid;grid-template-columns:.85fr 1.15fr;gap:55px}
+.contact-info p {font-size:13px;color:var(--muted);line-height:2;margin-bottom:25px}
+.contact-line {display:flex;gap:15px;margin:21px 0;align-items:center}
+.contact-line .service-icon {width:44px;height:44px;margin:0;border-radius:11px}
+.contact-line strong {font-size:12px;display:block}
+.contact-line span {font-size:12px;color:var(--muted);direction:ltr;display:block}
+.contact-panel {
+  background:var(--surface-2);padding:32px;border-radius:18px;
+  border:1px solid var(--border);
+}
+.contact-panel h3 {font-size:20px;margin-bottom:8px}
+.contact-panel p {font-size:12px;color:var(--muted);margin-bottom:22px}
+.contact-panel .btn {width:100%;margin-top:10px}
+
+/* Footer */
+ /* Footer */
+footer {
+  background: #202c25;
+  color: white;
+  padding: 35px 0 16px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 30px;
+  padding-bottom: 28px;
+}
+
+.footer-brand p {
+  font-size: 12px;
+  color: #a9b8ae;
+  line-height: 2;
+  margin-top: 12px;
+  max-width: 280px;
+}
+
+.footer-title {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  display: grid;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #a9b8ae;
+  transition: .2s;
+}
+
+.footer-links a:hover {
+  color: #80d0c3;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #91a096;
+  font-size: 11px;
+}
+
+/* Contact icons */
+.footer-links a.footer-contact-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: fit-content;
+  min-height: 38px;
+}
+
+.footer-contact-item > span:last-child {
+  white-space: nowrap;
+}
+
+/* Reveal animation */
+.reveal {opacity:0;transform:translateY(25px);transition:.7s ease}
+.reveal.visible {opacity:1;transform:translateY(0)}
+
+/* Mobile */
+@media(max-width:950px) {
+  .nav-links {gap:15px}
+  .nav-links a {font-size:11px}
+  .about-grid {gap:40px}
+  .values-grid {grid-template-columns:repeat(2,1fr)}
+  .footer-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px) {
+  .topbar-info {gap:12px}
+  .navbar {height:70px}
+  .mobile-toggle {display:grid}
+  .nav-links {
+    position:absolute;top:70px;left:0;right:0;
+    display:none;flex-direction:column;align-items:stretch;
+    gap:0;background:var(--surface);padding:10px 5%;
+    border-bottom:1px solid var(--border);box-shadow:var(--shadow);
+  }
+  .nav-links.open {display:flex}
+  .nav-links a {padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .brand {min-width:auto}
+  .brand-name {font-size:17px}
+  .brand-mark {width:41px;height:41px}
+  .hero {min-height:650px}
+  .hero-bg {
+    background:
+     linear-gradient(90deg,rgba(12,29,24,.88),rgba(12,29,24,.6)),
+     url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1100&q=80") center/cover;
+  }
+  .hero-content {padding:75px 0 125px}
+  .hero h1 {font-size:39px}
+  .hero-desc {font-size:14px}
+  .hero-bottom-inner {padding:12px 0}
+  .hero-bottom p {font-size:10px}
+  .trust-inner {grid-template-columns:repeat(2,1fr);gap:20px}
+  .section {padding:70px 0}
+  .about-grid,.contact-grid {grid-template-columns:1fr;gap:35px}
+  .vision-layout {grid-template-columns:1fr;gap:20px}
+  .about-visual {margin:0 15px 15px 0}
+  .about-main-img {height:360px}
+  .about-small-img {height:140px}
+  .services-grid,.projects-grid {grid-template-columns:1fr 1fr}
+  .service-card {padding:23px 18px}
+  .projects-top {align-items:flex-start;flex-direction:column}
+  .donation-box {padding:35px 25px;align-items:flex-start;flex-direction:column}
+  .donation-box .btn {white-space:normal}
+}
+
+@media(max-width:760px) {
+  .goals-grid,.policies-grid {grid-template-columns:1fr}
+ 
+   
+  .slogan-copy p {font-size:13px}
+  .scope-panel {padding:23px}
+}
+
+@media(max-width:480px) {
+  .topbar {font-size:10px}
+  .topbar-inner {padding:8px 0}
+  .topbar-info {gap:8px}
+  .topbar-info span:nth-child(2) {display:none}
+  .nav-actions {gap:6px}
+  .icon-btn {width:35px;height:35px}
+  .lang-btn {height:35px;padding:0 9px}
+  .hero h1 {font-size:34px}
+  .hero-actions .btn {padding:12px 15px;font-size:12px}
+  .trust-inner {gap:15px}
+  .trust-item {gap:8px}
+  .trust-icon {width:36px;height:36px}
+  .trust-item strong {font-size:11px}
+  .trust-item small {font-size:9px}
+  .about-points {grid-template-columns:1fr}
+  .services-grid,.projects-grid {grid-template-columns:1fr}
+  .service-card {padding:25px}
+  .project-image {height:210px}
+  .values-grid {gap:10px}
+  .value-card {padding:17px 13px}
+  .footer-grid {grid-template-columns:1fr 1fr;gap:30px 20px}
+  .footer-brand {grid-column:1/-1}
+  .contact-panel {padding:23px}
+}
+/* Floating hover effect for all cards */
+.vision-card,
+.slogan-wrap,
+.service-card,
+.project-card,
+.value-card,
+.policy-card,
+.info-card,
+.card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.vision-card:hover,
+.slogan-wrap:hover,
+.service-card:hover,
+.project-card:hover,
+.value-card:hover,
+.policy-card:hover,
+.info-card:hover,
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Geographical Scope - Professional Design */
+.scope-panel {
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface-2);
+}
+
+.scope-intro {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 28px;
+}
+
+.scope-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.scope-country-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease,
+              border-color .35s ease;
+}
+
+.scope-country-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+  border-color: var(--teal);
+}
+
+/* Sudan feature card */
+.scope-feature {
+  display: flex;
+  flex-direction: column;
+}
+
+.scope-feature-visual {
+  min-height: 220px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8eee8, #dce8e2);
+}
+
+[data-theme="dark"] .scope-feature-visual {
+  background: linear-gradient(135deg, #263b32, #1d2c25);
+}
+
+.scope-flag {
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 8px 25px rgba(0,0,0,.13);
+}
+
+.scope-flag-large {
+  width: 180px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.scope-region-label {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-start: 14px;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: var(--teal);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.scope-country-info {
+  padding: 20px;
+}
+
+.scope-country-info h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.scope-country-info p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.scope-country-subtitle {
+  display: block;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+/* Other countries */
+.scope-countries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.scope-countries .scope-country-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+}
+
+.scope-country-visual {
+  width: 88px;
+  height: 65px;
+  flex: 0 0 88px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.scope-country-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scope-countries .scope-country-info {
+  padding: 0;
+}
+
+.scope-countries .scope-country-info h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.scope-countries .scope-country-info span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width:760px) {
+  .scope-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .scope-countries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:480px) {
+  .scope-panel {
+    padding: 17px;
+  }
+
+  .scope-countries {
+    grid-template-columns: 1fr;
+  }
+
+  .scope-countries .scope-country-card {
+    padding: 14px;
+  }
+
+  .scope-feature-visual {
+    min-height: 190px;
+  }
+}
+ 
+/* ================================
+   PREMIUM COMPANY DROPDOWN
+================================ */
+
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Dropdown trigger */
+.nav-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: var(--text, #263449);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all .3s ease;
+}
+
+.nav-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: -4px;
+  transition: transform .3s ease;
+}
+
+.nav-dropdown:hover summary,
+.nav-dropdown[open] summary {
+  color: #2455D6;
+  background: rgba(36,85,214,.08);
+}
+
+.nav-dropdown[open] summary::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+/* Dropdown panel */
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  inset-inline-start: 0;
+  width: 255px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  background: var(--card-bg, #fff);
+  border: 1px solid rgba(36,85,214,.12);
+  border-radius: 15px;
+
+  box-shadow:
+    0 15px 40px rgba(15,35,75,.13),
+    0 3px 10px rgba(15,35,75,.05);
+
+  z-index: 9999;
+  transform-origin: top center;
+}
+
+/* Smooth entrance */
+.nav-dropdown[open] .nav-dropdown-menu {
+  animation: companyMenuIn .28s ease both;
+}
+
+@keyframes companyMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown links */
+.nav-dropdown-menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+
+  border-radius: 9px;
+  color: var(--text, #263449);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background .25s ease,
+    color .25s ease,
+    padding .25s ease;
+}
+
+/* Small accent indicator */
+.nav-dropdown-menu a::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #8ed3c4;
+  transition: all .25s ease;
+}
+
+.nav-dropdown-menu a:hover {
+  color: #2455D6;
+  background: rgba(36,85,214,.07);
+  padding-inline-start: 19px;
+}
+
+.nav-dropdown-menu a:hover::before {
+  background: #2455D6;
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(36,85,214,.10);
+}
+
+/* Keyboard accessibility */
+.nav-dropdown summary:focus-visible,
+.nav-dropdown-menu a:focus-visible {
+  outline: 2px solid #2455D6;
+  outline-offset: 3px;
+}
+
+/* Dark mode */
+[data-theme="dark"] .nav-dropdown-menu {
+  background: #172438;
+  border-color: rgba(255,255,255,.10);
+  box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+[data-theme="dark"] .nav-dropdown summary,
+[data-theme="dark"] .nav-dropdown-menu a {
+  color: #e7edf7;
+}
+
+[data-theme="dark"] .nav-dropdown:hover summary,
+[data-theme="dark"] .nav-dropdown[open] summary {
+  color: #8eb2ff;
+  background: rgba(100,145,255,.12);
+}
+
+/* =====================================
+   AIN COMPANY - VISION & MISSION CARDS
+===================================== */
+
+/* Three cards in one row */
+.vision-section .vision-grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+  margin-top: 35px;
+}
+
+/* Card design */
+.vision-section .vision-grid-three .vision-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  direction: inherit;
+
+  min-width: 0;
+  min-height: 260px;
+  height: 100%;
+  padding: 30px 26px;
+
+  background: linear-gradient(
+    145deg,
+    #1d4659 0%,
+    #123346 100%
+  );
+
+  border: 1px solid rgba(142, 211, 196, .22);
+  border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+
+  transition:
+    border-color .35s ease,
+    box-shadow .35s ease,
+    background .35s ease,
+    transform .35s ease;
+
+  overflow: hidden;
+}
+
+/* Decorative accent */
+.vision-section .vision-grid-three .vision-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 0;
+  height: 3px;
+  background: #8ed3c4;
+  transition: width .4s ease;
+}
+
+/* Hover effect */
+.vision-section .vision-grid-three .vision-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(142, 211, 196, .65);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .22);
+}
+
+.vision-section .vision-grid-three .vision-card:hover::before {
+  width: 100%;
+}
+
+/* Icons */
+.vision-section .vision-grid-three .vision-card .icon {
+  width: 38px;
+  height: 38px;
+  color: #8ed3c4;
+  margin-bottom: 24px;
+  transition: transform .35s ease;
+}
+
+.vision-section .vision-grid-three .vision-card:hover .icon {
+  transform: scale(1.12);
+}
+
+/* Titles */
+.vision-section .vision-grid-three .vision-card h3 {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 15px;
+}
+
+/* Descriptions */
+.vision-section .vision-grid-three .vision-card p {
+  color: rgba(255, 255, 255, .78);
+  font-size: 13px;
+  line-height: 2.1;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .vision-section .vision-grid-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .vision-section .vision-grid-three {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .vision-section .vision-grid-three .vision-card {
+    min-height: auto;
+    padding: 25px 22px;
+  }
+}
+
+/* =================================
+   VISION SECTION - DARK MODE
+================================= */
+
+[data-theme="dark"] .vision-section {
+  background: #101E2B;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .vision-section::after {
+  border-color: rgba(142, 211, 196, .08);
+  box-shadow:
+    0 0 0 55px rgba(142, 211, 196, .025),
+    0 0 0 110px rgba(142, 211, 196, .02);
+}
+
+[data-theme="dark"] .vision-section .section-head h2 {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .vision-section .section-head p {
+  color: #B8C7D5;
+}
+
+[data-theme="dark"] .vision-section .vision-grid-three .vision-card {
+  background: linear-gradient(
+    145deg,
+    #1B3448 0%,
+    #14293A 100%
+  );
+
+  border-color: rgba(142, 211, 196, .18);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+}
+
+[data-theme="dark"] .vision-section .vision-grid-three .vision-card h3 {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .vision-section .vision-grid-three .vision-card p {
+  color: #C0CED9;
+}
+
+[data-theme="dark"] .vision-section .vision-grid-three .vision-card .icon {
+  color: #8ED3C4;
+}
+
+[data-theme="dark"] .vision-section .vision-grid-three .vision-card:hover {
+  border-color: rgba(142, 211, 196, .55);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .3);
+}
+ 
+/* FINAL FOOTER FIX */
+
+footer {
+  padding: 30px 0 14px !important;
+}
+
+footer .footer-grid {
+  gap: 25px;
+  padding-bottom: 22px;
+  align-items: start;
+}
+
+footer .footer-title {
+  margin-bottom: 12px;
+}
+
+footer .footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+footer .footer-contact-links {
+  gap: 12px;
+}
+
+footer .footer-links a.footer-contact-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start;
+  gap: 12px;
+  width: fit-content;
+  min-height: 38px;
+  white-space: nowrap;
+}
+
+footer .footer-contact-item > .footer-contact-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+}
+
+footer .footer-contact-item > span:last-child {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+footer .footer-bottom {
+  padding-top: 12px;
+}
+
+@media (max-width: 480px) {
+  footer .footer-grid {
+    gap: 22px 15px;
+  }
+}
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  background: #087d91;
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(8,125,145,.25);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: .3s ease;
+  z-index: 999;
+}
+
+.back-to-top .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background: #056477;
+  transform: translateY(-5px);
+}
+
+@media (max-width: 480px) {
+  .back-to-top {
+    width: 43px;
+    height: 43px;
+    bottom: 18px;
+    right: 18px;
+  }
+}
+.footer-contact-item[href*="wa.me"] {
+  text-decoration: none;
+  direction: ltr;
+  transition: .3s ease;
+}
+
+.footer-contact-item[href*="wa.me"]:hover {
+  color: #25D366;
+  transform: translateX(-4px);
+}
+
+.footer-contact-item[href*="wa.me"] .footer-contact-icon {
+  transition: .3s ease;
+}
+
+.footer-contact-item[href*="wa.me"]:hover .footer-contact-icon {
+  background: #25D366;
+  color: #fff;
+}
+/* ترتيب واتساب حسب لغة الموقع */
+html[dir="rtl"] .footer-contact-item[href*="wa.me"] {
+  flex-direction: row;
+  direction: rtl;
+}
+
+html[dir="ltr"] .footer-contact-item[href*="wa.me"] {
+  flex-direction: row;
+  direction: ltr;
+}
+
+.footer-contact-item[href*="wa.me"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-contact-item[href*="wa.me"] .footer-contact-icon {
+  order: 0;
+}
+ 
+/* Floating WhatsApp */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  right: auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 9999;
+  box-shadow: 0 6px 22px rgba(37, 211, 102, .4);
+  animation: whatsappFloat 3s ease-in-out infinite,
+             whatsappPulse 2s infinite;
+  transition: .3s ease;
+}
+
+.floating-whatsapp:hover {
+  transform: scale(1.13);
+  background: #1ebe5d;
+}
+
+.floating-whatsapp svg {
+  display: block;
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  left: 75px;
+  right: auto;
+  white-space: nowrap;
+  background: #fff;
+  color: #17324d;
+  padding: 9px 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s;
+  box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+.floating-whatsapp:hover .whatsapp-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes whatsappFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes whatsappPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); }
+  70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+@media (max-width: 600px) {
+  .floating-whatsapp {
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    left: 18px;
+    right: auto;
+  }
+}
+/* WELCOME SCREEN */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #071b35, #123d68, #071b35);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  text-align: center;
+  animation: welcomeAppear 1.2s ease both;
+}
+
+ .welcome-content img {
+  width: 190px;
+  max-width: 65vw;
+  height: auto;
+  object-fit: contain;
+
+  background: #ffffff;
+  padding: 18px;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 18px;
+
+  box-shadow: 0 8px 35px rgba(0,0,0,.25);
+}
+
+.welcome-line {
+  width: 0;
+  height: 2px;
+  margin: 25px auto 18px;
+  background: #25b8b0;
+  animation: welcomeLine 1.2s ease .5s forwards;
+}
+
+.welcome-content p {
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: welcomeText .8s ease 1s forwards;
+}
+
+@keyframes welcomeAppear {
+  from { opacity: 0; transform: translateY(20px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes welcomeLine {
+  to { width: 150px; }
+}
+
+@keyframes welcomeText {
+  to { opacity: .8; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+<!-- WELCOME SCREEN -->
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-content">
+    <img src="assets/images/logo.png" alt="AIN Company Logo">
+    <div class="welcome-line"></div>
+    <p>Engineering for Life</p>
+  </div>
+</div>
+<!-- SVG ICONS -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.08 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.57 2.8.69A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.5-7-12.5Z"/><path d="M9 16a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/></symbol>
+  <symbol id="i-solar" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="m8 13-2 8h12l-2-8H8Zm-4-2-2 1m18-1 2 1M12 1V0M5 5 3 3m16 2 2-2M9 13l-1 8m7-8 1 8M4 16h16"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3.2 3.2-3-3 3.2-3.2Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4c-8 0-15 3-15 11a5 5 0 0 0 5 5c8 0 11-7 10-16Z"/><path d="M3 22c3-6 7-9 13-13"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m8 12 3 3a2 2 0 0 0 3 0l4-4M7 10l-4 4 5 5 3-3M17 10l4 4-4 4-3-3M3 7l4-4 5 3 5-3 4 4-4 4-5-2-5 2-4-4Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24">
+  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+</symbol>
+</svg>
+
+ 
+
+<!-- NAVIGATION -->
+<div class="nav-wrap">
+  <nav class="container navbar">
+    <a class="brand" href="index.html">
+       <img src="assets/images/logo.png" alt="Ain Company Logo" class="brand-logo">
+      <div>
+        <div class="brand-name">AIN COMPANY</div>
+        <div class="brand-sub">ENGINEERING & WATER SOLUTIONS</div>
+      </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+  <a href="#home" class="active" data-i18n="navHome">الرئيسية</a>
+  <a href="#about" data-i18n="navAbout">من نحن</a>
+  <a href="#services" data-i18n="navServices">خدماتنا</a>
+  <a href="#projects" data-i18n="navProjects">مشاريعنا</a>
+
+  <details class="nav-dropdown">
+    <summary data-i18n="companyMenuTitle">عن الشركة</summary>
+    <div class="nav-dropdown-menu">
+      <a href="#vision" data-i18n="navVision">الرؤية والرسالة</a>
+      <a href="#values" data-i18n="navValues">قيمنا</a>
+      <a href="#goals" data-i18n="navGoals">أهدافنا الاستراتيجية</a>
+      <a href="#policies" data-i18n="navPolicies">سياسات الشركة</a>
+      <a href="#scope" data-i18n="navScope">نطاقنا الجغرافي</a>
+    </div>
+  </details>
+
+  <a href="#donate" data-i18n="navDonate">تبرع لنا</a>
+  <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+</div>
+
+    <div class="nav-actions">
+      <button class="lang-btn" id="langToggle" aria-label="Change language">EN</button>
+      <button class="icon-btn" id="themeToggle" aria-label="Change theme">
+        <svg class="icon" id="themeIcon"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="Open menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-tag">
+    </div>
+    <h1 data-i18n="heroTitle">نصنع حلولاً<br><em>للمياه والحياة</em></h1>
+    <p class="hero-desc" data-i18n="heroDesc">
+      شريككم الهندسي في حفر الآبار والمقاولات والبنية التحتية المستدامة، نعمل على تحويل التحديات إلى حلول تنموية ذات أثر مستدام.
+    </p>
+    <div class="hero-actions">
+      <a href="#about" class="btn btn-primary">
+        <span data-i18n="heroButton">اكتشف الشركة</span>
+        <svg class="icon"><use href="#i-arrow"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-outline" data-i18n="contactButton">تواصل معنا</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="container hero-bottom-inner">
+      <strong data-i18n="heroBottomTitle">Ain Company | By Bloom Trading & Services CO LTD</strong>
+      <p data-i18n="heroBottomText">نربط الرؤية بالاحتياج من خلال الشفافية والأثر المستدام</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="container trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon"><svg class="icon"><use href="#i-water"/></svg></div>
+      <div><strong data-i18n="trust1">حلول المياه</strong><small data-i18n="trust1s">أمن مائي مستدام</small></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg class="icon"><use href="#i-building"/></svg></div>
+      <div><strong data-i18n="trust2">الهندسة والمقاولات</strong><small data-i18n="trust2s">تنفيذ وفق معايير الجودة</small></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg class="icon"><use href="#i-solar"/></svg></div>
+      <div><strong data-i18n="trust3">الطاقة النظيفة</strong><small data-i18n="trust3s">حلول للمناطق النائية</small></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><svg class="icon"><use href="#i-leaf"/></svg></div>
+      <div><strong data-i18n="trust4">الاستدامة</strong><small data-i18n="trust4s">أثر طويل الأمد</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal">
+      <img class="about-main-img"
+       src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85"
+       alt="Engineering and construction work" loading="lazy">
+      <img class="about-small-img"
+       src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=85"
+       alt="Water and green landscape" loading="lazy">
+      <div class="about-label" data-i18n="aboutLabel">الهندسة من أجل الحياة</div>
+    </div>
+
+    <div class="about-copy reveal">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="aboutEyebrow">من نحن</span>
+        <h2 data-i18n="aboutTitle">شريك هندسي نحو مستقبل أكثر استدامة</h2>
+      </div>
+      <p data-i18n="aboutText">
+        عين شريك هندسي استراتيجي متخصص في البنية التحتية والحياة المستدامة. نركز على تعزيز الأمن المائي والتنمية المجتمعية من خلال حلول هندسية مبتكرة ومشاريع إنشائية تسهم في تحسين حياة المجتمعات.
+      </p>
+
+      <div class="about-points">
+        <div class="about-point">
+          <div class="check-icon">✓</div>
+          <div><strong data-i18n="aboutPoint1">الشفافية</strong><small data-i18n="aboutPoint1s">وضوح في جميع مراحل العمل</small></div>
+        </div>
+        <div class="about-point">
+          <div class="check-icon">✓</div>
+          <div><strong data-i18n="aboutPoint2">الجودة</strong><small data-i18n="aboutPoint2s">الالتزام بالمعايير الهندسية</small></div>
+        </div>
+        <div class="about-point">
+          <div class="check-icon">✓</div>
+          <div><strong data-i18n="aboutPoint3">الابتكار</strong><small data-i18n="aboutPoint3s">حلول تقنية للتحديات</small></div>
+        </div>
+        <div class="about-point">
+          <div class="check-icon">✓</div>
+          <div><strong data-i18n="aboutPoint4">الاستدامة</strong><small data-i18n="aboutPoint4s">أثر يستمر مع المجتمعات</small></div>
+        </div>
+      </div>
+      <a href="#vision" class="btn btn-primary">
+        <span data-i18n="readMore">اعرف المزيد</span>
+        <svg class="icon"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="servicesEyebrow">ماذا نقدم</span>
+      <h2 data-i18n="servicesTitle">حلول هندسية متكاملة</h2>
+      <p data-i18n="servicesDesc">نقدم خدمات هندسية ومقاولات متخصصة تركز على جودة التنفيذ والاستدامة وتلبية احتياجات المجتمعات.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card reveal">
+       
+        <div class="service-icon"><svg class="icon"><use href="#i-water"/></svg></div>
+        <h3 data-i18n="service1">حفر الآبار وحلول المياه</h3>
+        <p data-i18n="service1d">حفر وتجهيز الآبار وتطوير حلول الوصول إلى مصادر المياه وتعزيز الأمن المائي.</p>
+       
+      </article>
+
+      <article class="service-card reveal">
+         
+        <div class="service-icon"><svg class="icon"><use href="#i-building"/></svg></div>
+        <h3 data-i18n="service2">المقاولات والإنشاءات</h3>
+        <p data-i18n="service2d">تنفيذ الأعمال الإنشائية ومشاريع البنية التحتية وفق متطلبات الجودة والسلامة.</p>
+       
+      </article>
+
+      <article class="service-card reveal">
+         
+        <div class="service-icon"><svg class="icon"><use href="#i-solar"/></svg></div>
+        <h3 data-i18n="service3">حلول الطاقة الشمسية</h3>
+        <p data-i18n="service3d">توظيف الطاقة النظيفة في تشغيل مرافق المياه وخدمة المناطق ذات الموارد المحدودة.</p>
+      
+      </article>
+
+      <article class="service-card reveal">
+         
+        <div class="service-icon"><svg class="icon"><use href="#i-tools"/></svg></div>
+        <h3 data-i18n="service4">الصيانة والتشغيل</h3>
+        <p data-i18n="service4d">برامج الصيانة الدورية والتدريب لضمان استمرارية تشغيل المشاريع.</p>
+        
+      </article>
+
+      <article class="service-card reveal">
+         
+        <div class="service-icon"><svg class="icon"><use href="#i-eye"/></svg></div>
+        <h3 data-i18n="service5">المراقبة والتقارير</h3>
+        <p data-i18n="service5d">تعزيز الشفافية من خلال التوثيق والتقارير ومتابعة مراحل تنفيذ المشاريع.</p>
+        
+      </article>
+
+      <article class="service-card reveal">
+         
+        <div class="service-icon"><svg class="icon"><use href="#i-handshake"/></svg></div>
+        <h3 data-i18n="service6">الشراكات الاستراتيجية</h3>
+        <p data-i18n="service6d">بناء شراكات مع المؤسسات والمنظمات والجهات الحكومية لتوسيع أثر المشاريع.</p>
+       
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section projects-section" id="projects">
+  <div class="container">
+    <div class="projects-top">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="projectsEyebrow">أعمالنا</span>
+        <h2 data-i18n="projectsTitle">مشاريعنا السابقة</h2>
+        <p data-i18n="projectsDesc">تعرف على المشاريع التي تنفذها الشركة ومراحل العمل والتفاصيل والصور.</p>
+      </div>
+      <a href="#projects" class="btn btn-light" style="margin-bottom:45px">
+        <span data-i18n="allProjects">جميع المشاريع</span>
+        <svg class="icon"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+
+    <!-- Projects are added and maintained by the company team through the admin dashboard -->
+    <div class="projects-grid" id="projectsGrid">
+      <div class="projects-empty">
+        <svg class="icon"><use href="#i-building"/></svg>
+        <h3 data-i18n="projectsEmptyTitle">نعمل على تحديث معرض المشاريع</h3>
+        <p data-i18n="projectsEmptyText">ستُعرض هنا المشاريع التي يضيفها فريق الشركة من خلال لوحة الإدارة، مع صورها وتفاصيلها.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- VISION & MISSION -->
+<section class="section vision-section" id="vision">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow" style="color:#9bd6c8" data-i18n="visionEyebrow">وجهتنا</span>
+      <h2 data-i18n="visionHeading">رؤية واضحة ورسالة ذات أثر</h2>
+    </div>
+
+    <div class="vision-grid vision-grid-three">
+
+      <!-- SLOGAN -->
+      <div class="vision-card reveal">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="6" r="3"/>
+          <circle cx="18" cy="18" r="3"/>
+          <path d="M8.7 10.5 15.3 7.5M8.7 13.5l6.6 3"/>
+        </svg>
+        <h3 data-i18n="sloganLabel">شعارنا</h3>
+        <p data-i18n="sloganText">نربط بين رؤية المانحين واحتياجات المستفيدين من خلال الشفافية التامة، لتحقيق أثر مستدام يمتد عبر الأجيال.</p>
+      </div>
+
+      <!-- VISION -->
+      <div class="vision-card reveal">
+        <svg class="icon"><use href="#i-eye"/></svg>
+        <h3 data-i18n="visionTitle">رؤيتنا</h3>
+        <p data-i18n="visionText">الريادة في تمكين المجتمعات من خلال ابتكار حلول مستدامة للمياه والبنية التحتية، وتحويل المناطق الأشد حرمانًا إلى بيئات حيوية ومستقرة.</p>
+      </div>
+
+      <!-- MISSION -->
+      <div class="vision-card reveal">
+        <svg class="icon"><use href="#i-target"/></svg>
+        <h3 data-i18n="missionTitle">رسالتنا</h3>
+        <p data-i18n="missionText">نلتزم بتسخير الخبرات الهندسية المتقدمة والتقنيات الحديثة في حفر الآبار والمقاولات، لتقديم حلول للمياه والإنشاءات تتسم بالنزاهة والاستدامة.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- VALUES -->
+<section class="section" id="values">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="valuesEyebrow">ما نؤمن به</span>
+      <h2 data-i18n="valuesTitle">قيمنا ومبادئنا</h2>
+      <p data-i18n="valuesDesc">المبادئ التي توجه أعمالنا وعلاقاتنا مع شركائنا والمجتمعات.</p>
+    </div>
+
+    <div class="values-grid">
+
+      <div class="value-card reveal">
+        <svg class="icon"><use href="#i-eye"/></svg>
+        <h3 data-i18n="value1">الشفافية</h3>
+        <p data-i18n="value1d">تمكين الشركاء والجهات المانحة من متابعة مراحل العمل بوضوح.</p>
+      </div>
+
+      <div class="value-card reveal">
+        <svg class="icon"><use href="#i-tools"/></svg>
+        <h3 data-i18n="value2">الإتقان</h3>
+        <p data-i18n="value2d">تنفيذ يتجاوز التوقعات ويلتزم بمعايير الجودة الهندسية.</p>
+      </div>
+
+      <div class="value-card reveal">
+        <svg class="icon"><use href="#i-leaf"/></svg>
+        <h3 data-i18n="value3">الاستدامة</h3>
+        <p data-i18n="value3d">إنشاء حلول طويلة الأمد تنمو وتستمر مع المجتمعات.</p>
+      </div>
+
+      <div class="value-card reveal">
+        <svg class="icon"><use href="#i-solar"/></svg>
+        <h3 data-i18n="value4">الابتكار</h3>
+        <p data-i18n="value4d">تطوير حلول تقنية لمواجهة تحديات البيئات المختلفة.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+ 
+<!-- STRATEGIC GOALS -->
+<section class="section goals-section" id="goals">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="goalsEyebrow">طموحاتنا</span>
+      <h2 data-i18n="goalsTitle">أهدافنا الاستراتيجية</h2>
+      <p data-i18n="goalsDesc">نعمل وفق أهداف استراتيجية تعزز الموثوقية وتوطين التكنولوجيا وبناء الثقة وتوسيع الشراكات.</p>
+    </div>
+
+    <div class="goals-grid">
+
+      <!-- Goal 1 -->
+      <article class="goal-card reveal">
+        <div class="goal-icon">
+          <svg class="icon"><use href="#i-shield"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="goal1Title">الموثوقية</h3>
+          <p data-i18n="goal1Text">تنفيذ مشاريع مياه وبنية تحتية صفرية الأعطال خلال السنوات الخمس الأولى.</p>
+        </div>
+      </article>
+
+      <!-- Goal 2 -->
+      <article class="goal-card reveal">
+        <div class="goal-icon">
+          <svg class="icon"><use href="#i-eye"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="goal2Title">توطين التكنولوجيا</h3>
+          <p data-i18n="goal2Text">إدخال تقنيات الاستشعار عن بُعد لمراقبة جودة وعمق المياه الجوفية.</p>
+        </div>
+      </article>
+
+      <!-- Goal 3 -->
+      <article class="goal-card reveal">
+         <div class="goal-icon">
+  <svg class="icon" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor"
+       stroke-width="1.8"
+       stroke-linecap="round"
+       stroke-linejoin="round">
+    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+    <path d="m9 12 2 2 4-4"/>
+  </svg>
+</div>
+        <div>
+          <h3 data-i18n="goal3Title">تعزيز الثقة</h3>
+          <p data-i18n="goal3Text">بناء نظام تقارير رقمي يتيح للمانحين متابعة مشاريعهم لحظياً.</p>
+        </div>
+      </article>
+
+      <!-- Goal 4 -->
+      <article class="goal-card reveal">
+        <div class="goal-icon">
+          <svg class="icon"><use href="#i-handshake"/></svg>
+        </div>
+        <div>
+          <h3 data-i18n="goal4Title">الشراكات الفاعلة</h3>
+          <p data-i18n="goal4Text">عقد شراكات استراتيجية مع المنظمات المحلية والدولية والحكومات لتوسيع نطاق العمل الجغرافي.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPANY POLICIES -->
+<section class="section policies-section" id="policies">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="policiesEyebrow">التزامنا</span>
+      <h2 data-i18n="policiesTitle">سياسات الشركة</h2>
+      <p data-i18n="policiesDesc">أطر عمل نلتزم بها لضمان جودة التنفيذ والشفافية والاستدامة.</p>
+    </div>
+    <div class="policies-grid">
+      <article class="policy-card reveal">
+        <svg class="icon"><use href="#i-shield"/></svg>
+        <div>
+          <h3 data-i18n="policy1Title">سياسة الجودة</h3>
+          <p data-i18n="policy1Text">عدم تسليم أي بئر أو منشأة إلا بعد اجتياز اختبارات السلامة الإنشائية وصلاحية المياه للاستخدام البشري وفق المعايير العالمية.</p>
+        </div>
+      </article>
+      <article class="policy-card reveal">
+        <svg class="icon"><use href="#i-eye"/></svg>
+        <div>
+          <h3 data-i18n="policy2Title">سياسة الشفافية والتقارير</h3>
+          <p data-i18n="policy2Text">اعتماد مبدأ البيانات المفتوحة للمانحين، مع تقارير مالية مدققة وصور جغرافية (GPS) وفيديوهات توثيقية لمراحل الإنجاز.</p>
+        </div>
+      </article>
+      <article class="policy-card reveal">
+        <svg class="icon"><use href="#i-leaf"/></svg>
+        <div>
+          <h3 data-i18n="policy3Title">السياسة البيئية</h3>
+          <p data-i18n="policy3Text">استخدام الطاقة النظيفة في تشغيل الآبار وتقليل البصمة الكربونية في مواقع الإنشاء.</p>
+        </div>
+      </article>
+      <article class="policy-card reveal">
+        <svg class="icon"><use href="#i-tools"/></svg>
+        <div>
+          <h3 data-i18n="policy4Title">سياسة الاستدامة والصيانة</h3>
+          <p data-i18n="policy4Text">برامج صيانة دورية وتدريب فرق محلية لضمان استمرارية تشغيل المرافق بعد انتهاء المشروع.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+ 
+<!-- GEOGRAPHICAL SCOPE -->
+<section class="section scope-section" id="scope">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="scopeEyebrow">نطاقنا الجغرافي</span>
+      <h2 data-i18n="scopeTitle">نطاق أعمالنا الجغرافي</h2>
+    </div>
+
+    <div class="scope-panel reveal">
+
+      <p class="scope-intro" data-i18n="scopeDesc">
+        يمتد النطاق الجغرافي المذكور في الملف التعريفي للشركة ليشمل السودان وعددًا من الدول في أفريقيا وآسيا.
+      </p>
+
+      <div class="scope-layout">
+
+        <!-- Sudan -->
+        <article class="scope-feature scope-country-card">
+          <div class="scope-feature-visual">
+            <img src="https://flagcdn.com/w320/sd.png"
+                 alt="Sudan flag"
+                 class="scope-flag scope-flag-large">
+            <span class="scope-region-label" data-i18n="scopeLocal">
+              النطاق المحلي
+            </span>
+          </div>
+
+          <div class="scope-country-info">
+            <span class="scope-country-subtitle" data-i18n="scopeMain">
+              نطاق العمل الرئيسي
+            </span>
+            <h3 data-i18n="scopeSudan">جميع ولايات السودان</h3>
+            <p data-i18n="scopeSudanDesc">
+              تغطية جغرافية تشمل جميع ولايات السودان.
+            </p>
+          </div>
+        </article>
+
+        <!-- International countries -->
+        <div class="scope-countries">
+
+          <article class="scope-country-card">
+            <div class="scope-country-visual">
+              <img src="https://flagcdn.com/w320/ke.png" alt="Kenya flag">
+            </div>
+            <div class="scope-country-info">
+              <h3 data-i18n="scopeKenya">كينيا</h3>
+              <span data-i18n="scopeAfrica">شرق أفريقيا</span>
+            </div>
+          </article>
+
+          <article class="scope-country-card">
+            <div class="scope-country-visual">
+              <img src="https://flagcdn.com/w320/et.png" alt="Ethiopia flag">
+            </div>
+            <div class="scope-country-info">
+              <h3 data-i18n="scopeEthiopia">إثيوبيا</h3>
+              <span data-i18n="scopeAfrica">شرق أفريقيا</span>
+            </div>
+          </article>
+
+          <article class="scope-country-card">
+            <div class="scope-country-visual">
+              <img src="https://flagcdn.com/w320/ug.png" alt="Uganda flag">
+            </div>
+            <div class="scope-country-info">
+              <h3 data-i18n="scopeUganda">أوغندا</h3>
+              <span data-i18n="scopeAfrica">شرق أفريقيا</span>
+            </div>
+          </article>
+
+          <article class="scope-country-card">
+            <div class="scope-country-visual">
+              <img src="https://flagcdn.com/w320/in.png" alt="India flag">
+            </div>
+            <div class="scope-country-info">
+              <h3 data-i18n="scopeIndia">الهند</h3>
+              <span data-i18n="scopeAsia">جنوب آسيا</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- DONATION -->
+<section class="donation-section" id="donate">
+  <div class="container">
+    <div class="donation-box reveal">
+      <div class="donation-copy">
+        <span data-i18n="donateEyebrow">كن جزءاً من الأثر</span>
+        <h2 data-i18n="donateTitle">ساهم في توفير المياه وصناعة مستقبل أفضل</h2>
+        <p data-i18n="donateDesc">بدعمك ومساهمتك، يمكنك أن تكون جزءاً من المبادرات والمشاريع التي تسهم في خدمة المجتمعات وتحسين الوصول إلى المياه والبنية التحتية.</p>
+      </div>
+      <a href="donate.html" class="btn">
+        <span data-i18n="donateButton">ساهم معنا الآن</span>
+        <svg class="icon"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="contactEyebrow">ابقَ على تواصل</span>
+        <h2 data-i18n="contactTitle">نحن هنا للإجابة عن استفساراتك</h2>
+      </div>
+      <p data-i18n="contactDesc">يسعدنا التواصل معكم بشأن خدماتنا الهندسية وحفر الآبار والمقاولات والشراكات وفرص التعاون.</p>
+
+      <div class="contact-line">
+        <div class="service-icon"><svg class="icon"><use href="#i-phone"/></svg></div>
+        <div><strong data-i18n="phoneLabel">الهاتف</strong><span>+249 112 285 624</span></div>
+      </div>
+      <div class="contact-line">
+        <div class="service-icon"><svg class="icon"><use href="#i-phone"/></svg></div>
+        <div><strong data-i18n="phoneLabel">الهاتف</strong><span>+249 112 079 922</span></div>
+      </div>
+      <div class="contact-line">
+        <div class="service-icon"><svg class="icon"><use href="#i-mail"/></svg></div>
+        <div><strong data-i18n="emailLabel">البريد الإلكتروني</strong><span>Khalidadilhamid@gmail.com</span></div>
+      </div>
+      <div class="contact-line">
+        <div class="service-icon"><svg class="icon"><use href="#i-map"/></svg></div>
+        <div><strong data-i18n="locationLabel">الموقع</strong><span data-i18n="locationText" style="direction:inherit">السودان</span></div>
+      </div>
+    </div>
+
+    <div class="contact-panel reveal">
+      <h3 data-i18n="contactPanelTitle">لديك مشروع أو استفسار؟</h3>
+      <p data-i18n="contactPanelDesc">تواصل معنا مباشرة عبر البريد الإلكتروني أو الهاتف.</p>
+      <a href="mailto:Khalidadilhamid@gmail.com" class="btn btn-primary">
+        <svg class="icon"><use href="#i-mail"/></svg>
+        <span data-i18n="emailUs">راسلنا عبر البريد</span>
+      </a>
+      <a href="https://wa.me/249112285624" target="_blank" rel="noopener" class="btn btn-light">
+        <svg class="icon"><use href="#i-phone"/></svg>
+        <span data-i18n="whatsappUs">تواصل عبر واتساب</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home">
+           <img src="assets/images/logo.png" alt="Ain Company Logo" class="brand-logo">
+          <div>
+            <div class="brand-name" style="color:white">AIN COMPANY</div>
+            <div class="brand-sub" style="color:#a9b8ae">ENGINEERING & WATER SOLUTIONS</div>
+          </div>
+        </a>
+        <p data-i18n="footerAbout">شريك هندسي استراتيجي متخصص في حلول المياه والبنية التحتية والمشاريع المستدامة.</p>
+      </div>
+      <div>
+        <h3 class="footer-title" data-i18n="quickLinks">روابط سريعة</h3>
+        <div class="footer-links">
+          <a href="#about" data-i18n="navAbout">من نحن</a>
+          <a href="#services" data-i18n="navServices">خدماتنا</a>
+          <a href="#projects" data-i18n="navProjects">مشاريعنا</a>
+          <a href="#contact" data-i18n="navContact">تواصل معنا</a>
+        </div>
+      </div>
+ <div>
+  <h3 class="footer-title" data-i18n="ourServices">خدماتنا</h3>
+  <div class="footer-links">
+    <a href="#services" data-i18n="service1">حفر الآبار وحلول المياه</a>
+    <a href="#services" data-i18n="service2">المقاولات والإنشاءات</a>
+    <a href="#services" data-i18n="service3">حلول الطاقة الشمسية</a>
+    <a href="#services" data-i18n="service4">الصيانة والتشغيل</a>
+  </div>
+</div>
+    
+  
+<div>
+  <h3 class="footer-title" data-i18n="contactUs">تواصل معنا</h3>
+
+  <div class="footer-links footer-contact-links">
+
+ <a href="tel:+249112285624" class="footer-contact-item">
+  <span class="footer-contact-icon">
+    <svg class="icon"><use href="#i-phone"/></svg>
+  </span>
+  <span dir="ltr" style="unicode-bidi: isolate;">+249 112 285 624</span>
+</a>
+
+ <a href="tel:+249112079922" class="footer-contact-item">
+  <span class="footer-contact-icon">
+    <svg class="icon"><use href="#i-phone"/></svg>
+  </span>
+  <span dir="ltr" style="unicode-bidi: isolate;">+249 112 079 922</span>
+</a>
+<a
+  href="https://wa.me/249118545990"
+  class="footer-contact-item"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="تواصل معنا عبر واتساب"
+>
+   <span class="footer-contact-icon">
+  <svg viewBox="0 0 32 32" width="25" height="25"
+       xmlns="http://www.w3.org/2000/svg">
+    <path fill="#25D366"
+      d="M16 2.5a13.3 13.3 0 0 0-11.5 20L2.7 29l6.7-1.8A13.5 13.5 0 1 0 16 2.5Z"/>
+    <path fill="#fff"
+      d="M22.8 19.3c-.4-.2-2.2-1.1-2.5-1.2-.4-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.3-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.9 5.2 3.5 1.5 3.5 1 4.1 1 .6-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5Z"/>
+  </svg>
+</span>
+
+  <span dir="ltr">+249 118 545 990</span>
+</a>
+
+    <a href="mailto:Khalidadilhamid@gmail.com" class="footer-contact-item">
+      <span class="footer-contact-icon">
+        <svg class="icon"><use href="#i-mail"/></svg>
+      </span>
+      <span>Khalidadilhamid@gmail.com</span>
+    </a>
+
+    <a href="donate.html" class="footer-contact-item">
+  <span class="footer-contact-icon">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+    </svg>
+  </span>
+
+  <span data-i18n="navDonate">تبرع لنا</span>
+</a>
+</div>
+
+    
+</footer>
+<!-- Back to Top Button -->
+<button id="backToTop" class="back-to-top" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">
+  <svg viewBox="0 0 24 24" class="icon">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/249118545990"
+   class="floating-whatsapp"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="تواصل معنا عبر واتساب">
+
+  <svg xmlns="http://www.w3.org/2000/svg"
+     width="34" height="34"
+     viewBox="0 0 448 512"
+     fill="currentColor">
+  <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32 101.5 32 2 131.5 2 253.9c0 39.1 10.2 77.3 29.6 110.9L0 480l118.1-31c32.5 17.7 69 27 105.6 27h.1c122.3 0 222-99.5 222.1-221.9 0-59.3-23.1-115.1-65-157zM223.8 438.7c-32.9 0-65.2-8.8-93.3-25.5l-6.7-4-70.1 18.4 18.7-68.3-4.4-7C49.5 322.8 40 288.7 40 253.9 40 152.4 122.5 70 223.9 70c49.1 0 95.3 19.2 130 53.9s53.8 80.9 53.8 130c-.1 101.5-82.6 184.8-183.9 184.8zm101.1-138.5c-5.5-2.8-32.7-16.1-37.8-17.9-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 17.9-17.6 21.6-3.2 3.7-6.5 4.2-12 1.4-32.7-16.4-54.2-29.3-75.8-66.5-5.7-9.8 5.7-9.1 16.4-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.7 83.7 35.2 15.2 49 16.5 66.5 13.9 10.7-1.6 32.7-13.4 37.3-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.3-5-3.7-10.5-6.5z"/>
+</svg>
+
+  <span class="whatsapp-tooltip">تواصل معنا</span>
+</a>
+<script>
+/* LANGUAGE SETTINGS */
+const translations = {
+  ar: {
+  companyMenuTitle: "عن الشركة",
+navVision: "الرؤية والرسالة",
+navValues: "قيمنا",
+navGoals: "أهدافنا الاستراتيجية",
+navPolicies: "سياسات الشركة",
+navScope: "نطاقنا الجغرافي",
+  scopeLocal: "النطاق المحلي",
+scopeMain: "نطاق العمل الرئيسي",
+scopeSudanDesc: "تغطية جغرافية تشمل جميع ولايات السودان.",
+scopeAfrica: "شرق أفريقيا",
+scopeAsia: "جنوب آسيا",
+
+goalsDesc: "نعمل وفق أهداف استراتيجية تعزز الموثوقية وتوطين التكنولوجيا وبناء الثقة وتوسيع الشراكات.",
+
+goal1Title: "الموثوقية",
+goal1Text: "تنفيذ مشاريع مياه وبنية تحتية صفرية الأعطال خلال السنوات الخمس الأولى.",
+
+goal2Title: "توطين التكنولوجيا",
+goal2Text: "إدخال تقنيات الاستشعار عن بُعد لمراقبة جودة وعمق المياه الجوفية.",
+
+goal3Title: "تعزيز الثقة",
+goal3Text: "بناء نظام تقارير رقمي يتيح للمانحين متابعة مشاريعهم لحظياً.",
+
+goal4Title: "الشراكات الفاعلة",
+goal4Text: "عقد شراكات استراتيجية مع المنظمات المحلية والدولية والحكومات لتوسيع نطاق العمل الجغرافي.",
+
+    topline:"شريككم الهندسي نحو مستقبل مستدام",
+    navHome:"الرئيسية",navAbout:"من نحن",navServices:"خدماتنا",
+    navProjects:"مشاريعنا",navDonate:"تبرع لنا",navContact:"تواصل معنا",
+    heroTag:"شريك استراتيجي للهندسة والبنية التحتية",
+    heroTitle:'نصنع حلولاً<br><em>للمياه والحياة</em>',
+    heroDesc:"شريككم الهندسي في حفر الآبار والمقاولات والبنية التحتية المستدامة، نعمل على تحويل التحديات إلى حلول تنموية ذات أثر مستدام.",
+    heroButton:"اكتشف الشركة",contactButton:"تواصل معنا",
+    heroBottomTitle:"Ain Company | By Bloom Trading & Services CO LTD",
+    heroBottomText:"نربط الرؤية بالاحتياج من خلال الشفافية والأثر المستدام",
+    trust1:"حلول المياه",trust1s:"أمن مائي مستدام",
+    trust2:"الهندسة والمقاولات",trust2s:"تنفيذ وفق معايير الجودة",
+    trust3:"الطاقة النظيفة",trust3s:"حلول للمناطق النائية",
+    trust4:"الاستدامة",trust4s:"أثر طويل الأمد",
+    aboutLabel:"الهندسة من أجل الحياة",aboutEyebrow:"من نحن",
+    aboutTitle:"شريك هندسي نحو مستقبل أكثر استدامة",
+    aboutText:"عين شريك هندسي استراتيجي متخصص في البنية التحتية والحياة المستدامة. نركز على تعزيز الأمن المائي والتنمية المجتمعية من خلال حلول هندسية مبتكرة ومشاريع إنشائية تسهم في تحسين حياة المجتمعات.",
+    aboutText2:"نؤمن بأن الهندسة ليست مجرد تنفيذ للمشاريع، بل مسؤولية تجاه الإنسان والبيئة والمستقبل.",
+    aboutPoint1:"الشفافية",aboutPoint1s:"وضوح في جميع مراحل العمل",
+    aboutPoint2:"الجودة",aboutPoint2s:"الالتزام بالمعايير الهندسية",
+    aboutPoint3:"الابتكار",aboutPoint3s:"حلول تقنية للتحديات",
+    aboutPoint4:"الاستدامة",aboutPoint4s:"أثر يستمر مع المجتمعات",
+    readMore:"اعرف المزيد",
+    servicesEyebrow:"ماذا نقدم",servicesTitle:"حلول هندسية متكاملة",
+    servicesDesc:"نقدم خدمات هندسية ومقاولات متخصصة تركز على جودة التنفيذ والاستدامة وتلبية احتياجات المجتمعات.",
+    service1:"حفر الآبار وحلول المياه",service1d:"حفر وتجهيز الآبار وتطوير حلول الوصول إلى مصادر المياه وتعزيز الأمن المائي.",
+    service2:"المقاولات والإنشاءات",service2d:"تنفيذ الأعمال الإنشائية ومشاريع البنية التحتية وفق متطلبات الجودة والسلامة.",
+    service3:"حلول الطاقة الشمسية",service3d:"توظيف الطاقة النظيفة في تشغيل مرافق المياه وخدمة المناطق ذات الموارد المحدودة.",
+    service4:"الصيانة والتشغيل",service4d:"برامج الصيانة الدورية والتدريب لضمان استمرارية تشغيل المشاريع.",
+    service5:"المراقبة والتقارير",service5d:"تعزيز الشفافية من خلال التوثيق والتقارير ومتابعة مراحل تنفيذ المشاريع.",
+    service6:"الشراكات الاستراتيجية",service6d:"بناء شراكات مع المؤسسات والمنظمات والجهات الحكومية لتوسيع أثر المشاريع.",
+    details:"اكتشف التفاصيل ←",
+    sloganLabel:"شعارنا",
+    sloganText:"نربط بين رؤية المانحين واحتياجات المستفيدين من خلال الشفافية التامة، لتحقيق أثر مستدام يمتد عبر الأجيال.",
+    sloganEnglish:"Connecting donor vision with beneficiary needs through total transparency, for an enduring impact across generations.",
+    visionEyebrow:"وجهتنا",visionHeading:"رؤية واضحة ورسالة ذات أثر",
+    visionTitle:"رؤيتنا",visionText:"الريادة في تمكين المجتمعات من خلال ابتكار حلول مستدامة للمياه والبنية التحتية، وتحويل المناطق الأقل خدمة إلى بيئات مستقرة وحيوية.",
+    missionTitle:"رسالتنا",missionText:"تسخير الخبرات الهندسية المتقدمة والتقنيات الحديثة في حفر الآبار والمقاولات لتقديم حلول للمياه والإنشاءات تقوم على النزاهة والاستدامة.",
+    valuesEyebrow:"ما نؤمن به",valuesTitle:"قيمنا ومبادئنا",
+    valuesDesc:"المبادئ التي توجه أعمالنا وعلاقاتنا مع شركائنا والمجتمعات.",
+    value1:"الشفافية",value1d:"صون حق كل شريك وجهة مانحة في تتبع رحلة كل قطرة ماء وكل لبنة بناء.",
+    value2:"الإتقان",value2d:"تنفيذ متقن يتجاوز التوقعات الهندسية والمعايير المعتادة.",
+    value3:"الاستدامة",value3d:"لا نقدم حلولًا مؤقتة؛ بل ننشئ مشاريع تعيش وتنمو مع المجتمع.",
+    value4:"الابتكار",value4d:"ابتكار حلول تقنية، مثل الطاقة الشمسية، لتجاوز تحديات البيئات القاسية.",
+    goalsEyebrow:"طموحاتنا",goalsTitle:"أهدافنا الاستراتيجية",
+    goalsDesc:"نعمل وفق أهداف استراتيجية تعزز موثوقية مشاريع المياه والبنية التحتية وتوظيف التقنيات الحديثة.",
+    goal1Title:"الموثوقية",goal1Text:"تنفيذ مشاريع مياه وبنية تحتية «صفرية الأعطال» خلال السنوات الخمس الأولى.",
+    goal2Title:"توطين التكنولوجيا",goal2Text:"إدخال تقنيات الاستشعار عن بُعد لمراقبة جودة المياه الجوفية وعمقها.",
+    policiesEyebrow:"التزامنا",policiesTitle:"سياسات الشركة",
+    policiesDesc:"أطر عمل نلتزم بها لضمان جودة التنفيذ والشفافية والاستدامة.",
+    policy1Title:"سياسة الجودة",policy1Text:"عدم تسليم أي بئر أو منشأة إلا بعد اجتياز اختبارات السلامة الإنشائية وصلاحية المياه للاستخدام البشري وفق المعايير العالمية.",
+    policy2Title:"سياسة الشفافية والتقارير",policy2Text:"اعتماد مبدأ البيانات المفتوحة للمانحين، مع تقارير مالية مدققة وصور جغرافية (GPS) وفيديوهات توثيقية لمراحل الإنجاز.",
+    policy3Title:"السياسة البيئية",policy3Text:"استخدام الطاقة النظيفة في تشغيل الآبار وتقليل البصمة الكربونية في مواقع الإنشاء.",
+    policy4Title:"سياسة الاستدامة والصيانة",policy4Text:"برامج صيانة دورية وتدريب فرق محلية لضمان استمرارية تشغيل المرافق بعد انتهاء المشروع.",
+    scopeEyebrow:"نطاقنا الجغرافي",scopeTitle:"نطاق أعمالنا الجغرافي",
+    scopeDesc:"يشمل النطاق الجغرافي الوارد في الملف التعريفي جميع ولايات السودان، إلى جانب كينيا وإثيوبيا وأوغندا والهند.",
+    scopeSudan:"جميع ولايات السودان",scopeKenya:"كينيا",scopeEthiopia:"إثيوبيا",scopeUganda:"أوغندا",scopeIndia:"الهند",
+    projectsEmptyTitle:"نعمل على تحديث معرض المشاريع",
+    projectsEmptyText:"ستُعرض هنا المشاريع التي يضيفها فريق الشركة من خلال لوحة الإدارة، مع صورها وتفاصيلها.",
+    projectsEyebrow:"أعمالنا",projectsTitle:"مشاريعنا السابقة",
+    projectsDesc:"تعرف على المشاريع التي تنفذها الشركة ومراحل العمل والتفاصيل والصور.",
+    allProjects:"جميع المشاريع",
+    projectCat1:"المياه والبنية التحتية",projectCat2:"الطاقة المستدامة",projectCat3:"المقاولات",
+    projectSample1:"مشاريع المياه والبنية التحتية",
+    projectSampleDesc:"حلول هندسية تهدف إلى تحسين الوصول إلى خدمات المياه والبنية التحتية.",
+    projectSample2:"حلول الطاقة النظيفة",
+    projectSampleDesc2:"توظيف تقنيات الطاقة الشمسية لدعم تشغيل مرافق المياه والمشاريع.",
+    projectSample3:"أعمال الإنشاءات والمقاولات",
+    projectSampleDesc3:"أعمال إنشائية وهندسية تركز على جودة التنفيذ والسلامة.",
+    expertiseLabel:"مجال خبرتنا",learnMore:"اعرف المزيد ←",
+    donateEyebrow:"كن جزءاً من الأثر",
+    donateTitle:"ساهم في توفير المياه وصناعة مستقبل أفضل",
+    donateDesc:"بدعمك ومساهمتك، يمكنك أن تكون جزءاً من المبادرات والمشاريع التي تسهم في خدمة المجتمعات وتحسين الوصول إلى المياه والبنية التحتية.",
+    donateButton:"ساهم معنا الآن",
+    contactEyebrow:"ابقَ على تواصل",contactTitle:"نحن هنا للإجابة عن استفساراتك",
+    contactDesc:"يسعدنا التواصل معكم بشأن خدماتنا الهندسية وحفر الآبار والمقاولات والشراكات وفرص التعاون.",
+    phoneLabel:"الهاتف",emailLabel:"البريد الإلكتروني",
+    locationLabel:"الموقع",locationText:"السودان",
+    contactPanelTitle:"لديك مشروع أو استفسار؟",
+    contactPanelDesc:"تواصل معنا مباشرة عبر البريد الإلكتروني أو الهاتف.",
+    emailUs:"راسلنا عبر البريد",whatsappUs:"تواصل عبر واتساب",
+    footerAbout:"شريك هندسي استراتيجي متخصص في حلول المياه والبنية التحتية والمشاريع المستدامة.",
+    quickLinks:"روابط سريعة",ourServices:"خدماتنا",contactUs:"تواصل معنا",
+    copyright:"© 2026 Ain Company. جميع الحقوق محفوظة."
+  },
+
+  en: {
+     companyMenuTitle: " About Company",
+navVision: "Vision & Mission",
+navValues: "Our Values",
+navGoals: "Strategic Goals",
+navPolicies: "Company Policies",
+navScope: "Geographical Scope",
+scopeLocal: "Local Coverage",
+scopeMain: "Main Area of Operation",
+scopeSudanDesc: "Geographical coverage across all states of Sudan.",
+scopeAfrica: "East Africa",
+scopeAsia: "South Asia",
+goalsDesc: "We pursue strategic goals that strengthen reliability, localize technology, build trust, and expand partnerships.",
+
+goal1Title: "Reliability",
+goal1Text: 'Implementing "zero-failure" water and infrastructure projects within the first five years.',
+
+goal2Title: "Tech Localization",
+goal2Text: "Introducing remote sensing technologies to monitor the quality and depth of groundwater.",
+
+goal3Title: "Enhancing Trust",
+goal3Text: "Building a digital reporting system (Live Tracking) that allows donors to monitor their projects in real-time.",
+
+goal4Title: "Effective Partnerships",
+goal4Text: "Forging strategic alliances with local and international organizations and governments to expand our geographical footprint.",
+
+    topline:"Your engineering partner for a sustainable future",
+    navHome:"Home",navAbout:"About Us",navServices:"Services",
+    navProjects:"Projects",navDonate:"Donate",navContact:"Contact",
+    heroTag:"A Strategic Partner in Engineering & Infrastructure",
+    heroTitle:'Engineering<br><em>Water & Life</em>',
+    heroDesc:"Your engineering partner in well drilling, contracting and sustainable infrastructure. We transform challenges into development solutions with lasting impact.",
+    heroButton:"Discover Our Company",contactButton:"Contact Us",
+    heroBottomTitle:"Ain Company | By Bloom Trading & Services CO LTD",
+    heroBottomText:"Connecting vision with needs through transparency and sustainable impact",
+    trust1:"Water Solutions",trust1s:"Sustainable water security",
+    trust2:"Engineering & Contracting",trust2s:"Quality-driven execution",
+    trust3:"Clean Energy",trust3s:"Solutions for remote areas",
+    trust4:"Sustainability",trust4s:"Long-term impact",
+    aboutLabel:"Engineering for Life",aboutEyebrow:"WHO WE ARE",
+    aboutTitle:"An Engineering Partner for a More Sustainable Future",
+    aboutText:"Ayn is a strategic engineering partner dedicated to infrastructure and sustainable living. We focus on strengthening water security and community development through innovative engineering solutions and construction projects that improve people's lives.",
+    aboutText2:"We believe engineering is more than project execution; it is a responsibility towards people, the environment and the future.",
+    aboutPoint1:"Transparency",aboutPoint1s:"Clarity throughout every stage",
+    aboutPoint2:"Quality",aboutPoint2s:"Commitment to engineering standards",
+    aboutPoint3:"Innovation",aboutPoint3s:"Technical solutions to challenges",
+    aboutPoint4:"Sustainability",aboutPoint4s:"Lasting community impact",
+    readMore:"Learn More",
+    servicesEyebrow:"WHAT WE DO",servicesTitle:"Integrated Engineering Solutions",
+    servicesDesc:"We provide specialized engineering and contracting services focused on quality, sustainability and community needs.",
+    service1:"Well Drilling & Water Solutions",service1d:"Drilling and equipping wells, developing access to water sources and strengthening water security.",
+    service2:"Contracting & Construction",service2d:"Delivering construction and infrastructure projects in line with quality and safety requirements.",
+    service3:"Solar Energy Solutions",service3d:"Applying clean energy to operate water facilities and serve resource-limited areas.",
+    service4:"Maintenance & Operations",service4d:"Periodic maintenance and training programs to ensure long-term project operation.",
+    service5:"Monitoring & Reporting",service5d:"Promoting transparency through documentation, reporting and project progress monitoring.",
+    service6:"Strategic Partnerships",service6d:"Building alliances with institutions, organizations and governments to expand project impact.",
+    details:"Explore Details →",
+    sloganLabel:"OUR SLOGAN",
+    sloganText:"Connecting donor vision with beneficiary needs through total transparency, for an enduring impact across generations.",
+    sloganEnglish:"Connecting donor vision with beneficiary needs through total transparency, for an enduring impact across generations.",
+    visionEyebrow:"OUR DIRECTION",visionHeading:"A Clear Vision. A Meaningful Mission.",
+    visionTitle:"Our Vision",visionText:"To lead in empowering communities through innovative sustainable water and infrastructure solutions, transforming underserved areas into stable and vibrant environments.",
+    missionTitle:"Our Mission",missionText:"To harness advanced engineering expertise and modern technologies in well drilling and contracting to provide water and construction solutions defined by integrity and sustainability.",
+    valuesEyebrow:"WHAT WE BELIEVE",valuesTitle:"Our Values",
+    valuesDesc:"The principles that guide our work and relationships with partners and communities.",
+    value1:"Transparency",value1d:"Upholding every partner and donor’s right to track every drop of water and every brick laid.",
+    value2:"Excellence",value2d:"Masterful execution that exceeds standard engineering expectations.",
+    value3:"Sustainability",value3d:"We do not build temporary fixes; we establish projects that live and grow with the community.",
+    value4:"Innovation",value4d:"Creating technical solutions, such as solar power, to overcome harsh-environment challenges.",
+    goalsEyebrow:"OUR AMBITION",goalsTitle:"Strategic Goals",
+    goalsDesc:"Our strategic goals strengthen the reliability of water and infrastructure projects and the use of modern technologies.",
+    goal1Title:"Reliability",goal1Text:'Implementing "zero-failure" water and infrastructure projects within the first five years.',
+    goal2Title:"Technology Localization",goal2Text:"Introducing remote sensing technologies to monitor groundwater quality and depth.",
+    policiesEyebrow:"OUR COMMITMENT",policiesTitle:"Company Policies",
+    policiesDesc:"Our working principles support quality implementation, transparency and sustainability.",
+    policy1Title:"Quality Policy",policy1Text:"No well or facility is handed over until it passes structural safety tests and water suitability tests for human use in accordance with international standards.",
+    policy2Title:"Transparency & Reporting Policy",policy2Text:"Adopting open data for donors, supported by audited financial reports, GPS-tagged photos and video documentation of project stages.",
+    policy3Title:"Environmental Policy",policy3Text:"Using clean energy to operate wells and reducing the carbon footprint at construction sites.",
+    policy4Title:"Sustainability & Maintenance Policy",policy4Text:"Providing periodic maintenance programs and training local teams to ensure facilities continue operating after project completion.",
+    scopeEyebrow:"OUR GEOGRAPHICAL REACH",scopeTitle:"Geographical Scope",
+    scopeDesc:"The geographical scope stated in the company profile includes all states of Sudan, as well as Kenya, Ethiopia, Uganda and India.",
+    scopeSudan:"All states of Sudan",scopeKenya:"Kenya",scopeEthiopia:"Ethiopia",scopeUganda:"Uganda",scopeIndia:"India",
+    projectsEmptyTitle:"Our project gallery is being updated",
+    projectsEmptyText:"Projects added by the company team through the admin dashboard, along with their photos and details, will appear here.",
+    projectsEyebrow:"OUR WORK",projectsTitle:"Our Projects",
+    projectsDesc:"Explore our projects, implementation stages, details and photographs.",
+    allProjects:"All Projects",
+    projectCat1:"Water & Infrastructure",projectCat2:"Sustainable Energy",projectCat3:"Contracting",
+    projectSample1:"Water & Infrastructure Solutions",
+    projectSampleDesc:"Engineering solutions designed to improve access to water and infrastructure services.",
+    projectSample2:"Clean Energy Solutions",
+    projectSampleDesc2:"Applying solar technologies to support water facilities and projects.",
+    projectSample3:"Construction & Contracting",
+    projectSampleDesc3:"Engineering and construction work focused on quality and safety.",
+    expertiseLabel:"Our Expertise",learnMore:"Learn More →",
+    donateEyebrow:"BE PART OF THE IMPACT",
+    donateTitle:"Help Provide Water. Help Build a Better Future.",
+    donateDesc:"Your support can help advance initiatives and projects that serve communities and improve access to water and infrastructure.",
+    donateButton:"Support Our Work",
+    contactEyebrow:"GET IN TOUCH",contactTitle:"We Are Here to Answer Your Questions",
+    contactDesc:"We welcome inquiries about our engineering services, well drilling, contracting, partnerships and collaboration opportunities.",
+    phoneLabel:"Phone",emailLabel:"Email",
+    locationLabel:"Location",locationText:"Sudan",
+    contactPanelTitle:"Have a project or inquiry?",
+    contactPanelDesc:"Contact us directly by email or phone.",
+    emailUs:"Email Us",whatsappUs:"Contact via WhatsApp",
+    footerAbout:"A strategic engineering partner specializing in water solutions, infrastructure and sustainable projects.",
+    quickLinks:"Quick Links",ourServices:"Our Services",contactUs:"Contact Us",
+    copyright:"© 2026 Ain Company. All rights reserved."
+  }
+};
+
+let currentLang = localStorage.getItem("ain_language") || "ar";
+let currentTheme = localStorage.getItem("ain_theme") || "light";
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  const isArabic = lang === "ar";
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isArabic ? "rtl" : "ltr";
+  document.body.classList.toggle("en", !isArabic);
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (translations[lang][key] !== undefined) {
+      element.innerHTML = translations[lang][key];
+    }
+  });
+
+  document.getElementById("langToggle").textContent = isArabic ? "EN" : "AR";
+  localStorage.setItem("ain_language", lang);
+}
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  applyLanguage(currentLang === "ar" ? "en" : "ar");
+});
+
+/* THEME */
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.dataset.theme = theme;
+
+  document.querySelector("#themeIcon use").setAttribute(
+    "href", theme === "dark" ? "#i-sun" : "#i-moon"
+  );
+
+  document.querySelector('meta[name="theme-color"]').content =
+    theme === "dark" ? "#111916" : "#f7f8f5";
+
+  localStorage.setItem("ain_theme", theme);
+}
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  applyTheme(currentTheme === "light" ? "dark" : "light");
+});
+
+/* MOBILE MENU */
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+/* REVEAL ANIMATION */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+/* INITIALIZATION */
+// WELCOME SCREEN
+ 
+// WELCOME SCREEN + SOUND
+window.addEventListener("load", () => {
+  const welcome = document.getElementById("welcomeScreen");
+  if (!welcome) return;
+
+  let soundPlayed = false;
+ 
+function playWelcomeSound() {
+  if (soundPlayed) return;
+  soundPlayed = true;
+
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) return;
+
+  const audioContext = new AudioContextClass();
+
+  audioContext.resume().then(() => {
+    const now = audioContext.currentTime;
+
+    function tone(frequency, start, duration, volume) {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, now + start);
+
+      gain.gain.setValueAtTime(0.0001, now + start);
+      gain.gain.linearRampToValueAtTime(volume, now + start + 0.15);
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        now + start + duration
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(now + start);
+      oscillator.stop(now + start + duration);
+    }
+
+    tone(440, 0, 2.2, 0.35);
+    tone(554.37, 0.25, 2.2, 0.25);
+    tone(659.25, 0.55, 2.5, 0.20);
+
+    setTimeout(() => audioContext.close(), 3500);
+  });
+}
+
+  welcome.addEventListener("click", playWelcomeSound, { once: true });
+
+  setTimeout(() => {
+    welcome.classList.add("hide");
+    setTimeout(() => welcome.remove(), 900);
+  }, 3500);
+});
+
+applyLanguage(currentLang);
+applyTheme(currentTheme);
+
+document.querySelectorAll('.footer-links a[data-i18n^="service"]').forEach(link => {
+  link.addEventListener('click', function (event) {
+    const serviceKey = this.dataset.i18n;
+    const serviceNumber = Number(serviceKey.replace('service', ''));
+
+    if (serviceNumber < 1 || serviceNumber > 4) return;
+
+    const cards = document.querySelectorAll('.service-card');
+    const card = cards[serviceNumber - 1];
+
+    if (!card) return;
+
+    cards.forEach(item => item.classList.remove('service-highlight'));
+
+    setTimeout(() => {
+      card.classList.remove('service-highlight');
+      void card.offsetWidth;
+      card.classList.add('service-highlight');
+
+      setTimeout(() => {
+        card.classList.remove('service-highlight');
+      }, 2500);
+    }, 400);
+  });
+});
+// ===== DYNAMIC CONTENT FROM SUPABASE =====
+const AIN_SUPABASE_URL = "https://tsboipmicxioeeulrypw.supabase.co";
+const AIN_SUPABASE_KEY = "sb_publishable_wXKMWSsiJ9EDc6XS0Y0GnQ_gzkiMltX";
+const ainDb = window.supabase.createClient(AIN_SUPABASE_URL, AIN_SUPABASE_KEY);
+
+function normalizeSiteMedia(items, legacyUrl, legacyType="image") {
+  if (Array.isArray(items) && items.length) return items.filter(x => x && x.url);
+  return legacyUrl ? [{url:legacyUrl,type:legacyType || "image"}] : [];
+}
+
+async function getSiteContent(section) {
+  const {data,error} = await ainDb.from("site_content").select("content").eq("section",section).maybeSingle();
+  if (error) throw error;
+  if (!data?.content) return {};
+  return typeof data.content === "string" ? JSON.parse(data.content) : data.content;
+}
+ async function loadDynamicHero() {
+  const content = await getSiteContent("hero");
+  const images = normalizeSiteMedia(content.images, content.image_url);
+
+  if (!images.length) return;
+
+  const hero = document.querySelector(".hero-bg");
+  if (!hero) return;
+
+  let index = 0;
+
+  const show = () => {
+    const url = images[index].url.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+    hero.style.backgroundImage =
+      `linear-gradient(90deg,rgba(12,29,24,.87),rgba(12,29,24,.55) 55%,rgba(12,29,24,.2)),url('${url}')`;
+
+    hero.style.backgroundPosition = "center";
+    hero.style.backgroundSize = "cover";
+  };
+
+  // عرض الصورة الأولى مباشرة
+  show();
+
+  // تحميل الصورة التالية مسبقًا
+  const preloadNext = () => {
+    const nextIndex = (index + 1) % images.length;
+    const img = new Image();
+    img.src = images[nextIndex].url;
+  };
+
+  preloadNext();
+
+  if (images.length > 1) {
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      show();
+      preloadNext();
+    }, 5500);
+  }
+}
+
+async function loadDynamicAbout() {
+  const content = await getSiteContent("about");
+  const label = document.querySelector(".about-label");
+if (label && content.label) {
+  label.textContent = content.label;
+}
+  const mainUrl = content.main_image || content.image_url;
+  const smallUrl = content.small_image;
+  const main = document.querySelector(".about-main-img");
+  const small = document.querySelector(".about-small-img");
+ if (main) {
+  if (mainUrl) {
+    main.loading = "lazy";
+    main.decoding = "async";
+    main.src = mainUrl;
+    main.style.display = "block";
+  } else {
+    main.style.display = "none";
+  }
+}
+
+if (small) {
+  if (smallUrl) {
+    small.loading = "lazy";
+    small.decoding = "async";
+    small.src = smallUrl;
+    small.style.display = "block";
+  } else {
+    small.style.display = "none";
+  }
+}
+  const description = content.description || content.description_ar || content.description_en;
+  const paragraph = document.querySelector('[data-i18n="aboutText"]');
+  if (description && paragraph) {
+    paragraph.textContent = description;
+    paragraph.removeAttribute("data-i18n");
+  }
+}
+
+function renderPublicProjects(projects) {
+  const grid = document.getElementById("projectsGrid");
+  grid.innerHTML = "";
+  if (!projects.length) {
+    grid.innerHTML = `<div class="projects-empty"><h3>${currentLang === "ar" ? "نعمل على تحديث معرض المشاريع" : "Our project gallery is being updated"}</h3><p>${currentLang === "ar" ? "ستُعرض هنا المشاريع التي يضيفها فريق الشركة من خلال لوحة الإدارة، مع صورها وتفاصيلها." : "Projects added by the company team will appear here."}</p></div>`;
+    return;
+  }
+  projects.forEach(project => {
+    const media = normalizeSiteMedia(project.media_items,project.media_url,project.media_type);
+    const card = document.createElement("article");
+    card.className = "project-card reveal visible";
+    const mediaBox = document.createElement("div");
+    mediaBox.className = "project-image";
+    let current = 0;
+    const showMedia = () => {
+      mediaBox.innerHTML = "";
+      if (!media.length) {
+        mediaBox.textContent = currentLang === "ar" ? "لا توجد صور" : "No media";
+        return;
+      }
+      const item = media[current];
+
+const element = item.type === "video"
+  ? document.createElement("video")
+  : document.createElement("img");
+
+if (element.tagName === "VIDEO") {
+  element.controls = true;
+  element.playsInline = true;
+  element.preload = "none";
+  element.setAttribute("preload", "none");
+} else {
+  element.alt = project.name || "AIN project";
+  element.loading = "lazy";
+  element.decoding = "async";
+}
+
+ if (element.tagName === "IMG") {
+  element.loading = "lazy";
+  element.decoding = "async";
+}
+
+element.src = item.url;
+mediaBox.appendChild(element);
+       
+      if (media.length > 1) {
+        const controls = document.createElement("div");
+        controls.className = "project-gallery-controls";
+        const prev = document.createElement("button"); prev.type = "button"; prev.textContent = "‹"; prev.setAttribute("aria-label","Previous media");
+        const next = document.createElement("button"); next.type = "button"; next.textContent = "›"; next.setAttribute("aria-label","Next media");
+        prev.addEventListener("click",() => { current = (current - 1 + media.length) % media.length; showMedia(); });
+        next.addEventListener("click",() => { current = (current + 1) % media.length; showMedia(); });
+        controls.append(prev,next); mediaBox.appendChild(controls);
+        const count = document.createElement("span"); count.className = "project-media-count"; count.textContent = `${current+1} / ${media.length}`; mediaBox.appendChild(count);
+      }
+    };
+    showMedia();
+    const content = document.createElement("div"); content.className = "project-content";
+    const title = document.createElement("h3"); title.textContent = project.name || "";
+    const desc = document.createElement("p"); desc.textContent = project.description || "";
+    content.append(title,desc);
+    card.append(mediaBox,content); grid.appendChild(card);
+  });
+}
+
+async function loadDynamicProjects() {
+  const {data,error} = await ainDb.from("projects").select("id,name,description,media_url,media_type,media_items,is_published,created_at").eq("is_published",true).order("created_at",{ascending:false});
+  if (error) throw error;
+  renderPublicProjects(data || []);
+}
+
+Promise.all([loadDynamicHero(),loadDynamicAbout(),loadDynamicProjects()]).catch(error => {
+  console.error("AIN dynamic content error:",error);
+});
+
+// Back to Top
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 350) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script>
+
+</body>
+</html>

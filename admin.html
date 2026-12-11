@@ -1,0 +1,1533 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIN COMPANY | لوحة الإدارة</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+ :root {
+  --primary:#164b83;
+  --primary-dark:#10365f;
+  --accent:#16a6a1;
+  --bg:#f3f6fb;
+  --white:#fff;
+  --text:#1d2b3a;
+  --muted:#718096;
+  --border:#e4eaf1;
+  --danger:#dc4545;
+  --shadow:0 8px 30px rgba(20,55,90,.07);
+}
+
+body.dark-mode {
+  --primary:#5b9de0;
+  --primary-dark:#397bbd;
+  --accent:#32c7bc;
+  --bg:#111923;
+  --white:#1b2735;
+  --text:#edf3fa;
+  --muted:#a4b2c2;
+  --border:#344354;
+  --danger:#ff7777;
+  --shadow:0 8px 30px rgba(0,0,0,.2);
+}
+*{box-sizing:border-box}
+ body {
+  margin:0;
+  font-family:'Cairo',Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .3s,color .3s;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:255px;
+  background:linear-gradient(180deg,#123c68,#0d2948);
+  color:white;
+  padding:25px 17px;
+  position:fixed;
+  right:0;top:0;bottom:0;
+  z-index:10;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  padding:8px 9px 25px;
+  border-bottom:1px solid #ffffff20;
+  margin-bottom:25px;
+}
+.brand-logo{
+  width:45px;height:45px;
+  border-radius:12px;
+  background:white;
+  display:grid;place-items:center;
+  overflow:hidden;
+}
+.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand strong{display:block;font-size:16px}
+.brand small{font-size:10px;color:#b9d2e9}
+.nav-title{
+  color:#9bb8d3;font-size:11px;
+  padding:10px 12px;
+}
+.nav-btn{
+  width:100%;border:0;background:transparent;
+  color:#dce9f5;text-align:right;
+  padding:14px 13px;border-radius:10px;
+  margin:4px 0;transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{
+  background:#ffffff18;color:white;
+}
+.nav-btn.active{border-right:3px solid #36c4ba}
+.sidebar-bottom{
+  position:absolute;bottom:22px;right:17px;left:17px;
+}
+.logout{
+  width:100%;padding:12px;border-radius:9px;
+  background:#ffffff12;color:white;
+  border:1px solid #ffffff25;
+}
+.main{
+  width:calc(100% - 255px);
+  margin-right:255px;
+  padding:30px;
+}
+.topbar{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:15px;margin-bottom:28px;
+}
+.topbar h1{font-size:23px;margin:0 0 7px}
+.topbar p{color:var(--muted);margin:0;font-size:13px}
+.admin-chip{
+  background:white;padding:11px 16px;
+  border-radius:12px;box-shadow:var(--shadow);
+  font-size:13px;
+}
+.view{display:none}
+.view.active{display:block}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;margin-bottom:25px;
+}
+.stat-card,.panel{
+  background:white;border-radius:15px;
+  padding:22px;box-shadow:var(--shadow);
+}
+.stat-card small{color:var(--muted)}
+.stat-card strong{
+  display:block;font-size:29px;
+  color:var(--primary);margin-top:12px;
+}
+.panel{margin-bottom:20px}
+.panel-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:20px;
+}
+.panel h2{font-size:17px;margin:0}
+.panel-desc{font-size:13px;color:var(--muted);margin-top:7px}
+.field{margin-bottom:17px}
+.field label{
+  display:block;font-size:13px;
+  font-weight:bold;margin-bottom:8px;
+}
+.field input,.field textarea{
+  width:100%;padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:9px;outline:none;
+  background:#fbfcfe;color:var(--text);
+}
+.field input:focus,.field textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px #164b8310;
+}
+.field textarea{min-height:105px;resize:vertical}
+.two-cols{
+  display:grid;grid-template-columns:1fr 1fr;gap:15px;
+}
+.btn{
+  border:0;border-radius:9px;
+  padding:12px 19px;font-weight:bold;
+}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:#eaf1f8;color:var(--primary)}
+.btn-danger{background:#fff0f0;color:var(--danger)}
+.btn-small{padding:8px 11px;font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.upload-box{
+  border:2px dashed #cbd8e6;
+  background:#f8fbff;border-radius:12px;
+  padding:20px;text-align:center;
+}
+.upload-box input{max-width:100%;margin-top:12px}
+.upload-box p{font-size:12px;color:var(--muted)}
+.preview{
+  display:none;max-width:100%;
+  max-height:230px;object-fit:contain;
+  margin:15px auto 0;border-radius:10px;
+}
+.progress-wrap{display:none;margin-top:15px;text-align:right}
+.progress-track{
+  height:9px;background:#e7edf4;
+  border-radius:20px;overflow:hidden;margin-top:8px;
+}
+.progress-fill{
+  height:100%;width:0;background:var(--accent);
+  transition:width .15s;
+}
+.progress-label{font-size:12px;color:var(--muted)}
+.media-manager{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.media-entry{width:145px;border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--white)}
+.media-entry img,.media-entry video{width:100%;height:95px;object-fit:cover;border-radius:7px;display:block}
+.media-entry button{width:100%;margin-top:7px}
+.media-entry small{display:block;font-size:11px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.media-preview-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.media-preview-item{width:125px}
+.media-preview-item img,.media-preview-item video{width:125px;height:90px;object-fit:cover;border-radius:8px}
+
+.projects-list{display:grid;gap:13px}
+.project-item{
+  display:flex;align-items:center;gap:15px;
+  border:1px solid var(--border);
+  padding:12px;border-radius:12px;
+}
+.project-thumb{
+  width:90px;height:75px;flex-shrink:0;
+  background:#edf2f7;border-radius:9px;
+  display:grid;place-items:center;overflow:hidden;
+}
+.project-thumb img,.project-thumb video{
+  width:100%;height:100%;object-fit:cover;
+}
+.project-info{flex:1;min-width:0}
+.project-info strong{display:block;margin-bottom:7px}
+.project-info small{color:var(--muted)}
+.status{
+  display:inline-block;padding:5px 9px;
+  border-radius:20px;font-size:11px;
+  background:#e8f8f1;color:#188453;
+  margin-top:6px;
+}
+.status.hidden{background:#fff4df;color:#9b6b15}
+.empty{
+  text-align:center;color:var(--muted);
+  padding:30px;
+}
+.notice{
+  padding:13px 15px;border-radius:9px;
+  margin-bottom:15px;font-size:13px;display:none;
+}
+.notice.success{display:block;background:#e9f8f0;color:#16794c}
+.notice.error{display:block;background:#fff0f0;color:#b52d2d}
+.check-row{display:flex;align-items:center;gap:9px;font-size:13px}
+.check-row input{width:17px;height:17px}
+@media(max-width:850px){
+  .sidebar{width:205px}
+  .main{width:calc(100% - 205px);margin-right:205px;padding:20px}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .layout{display:block}
+  .sidebar{
+    position:relative;width:100%;
+    padding:12px;bottom:auto;
+  }
+  .brand{padding:5px 8px 12px;margin-bottom:8px}
+  .nav-title,.sidebar-bottom{display:none}
+  .nav-btn{
+    display:inline-block;width:auto;
+    padding:10px;margin:2px;font-size:12px;
+  }
+  .main{width:100%;margin:0;padding:16px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-card,.panel{padding:15px}
+  .two-cols{grid-template-columns:1fr}
+  .topbar h1{font-size:19px}
+  .project-item{align-items:flex-start;flex-wrap:wrap}
+  .project-info{min-width:calc(100% - 110px)}
+  .project-item .actions{width:100%}
+}
+body.dark-mode .stat-card,
+body.dark-mode .panel,
+body.dark-mode .admin-chip {
+  background:var(--white);
+  color:var(--text);
+}
+
+body.dark-mode .field input,
+body.dark-mode .field textarea {
+  background:#253344;
+  color:#fff;
+  border-color:var(--border);
+}
+
+body.dark-mode .upload-box {
+  background:#202e3d;
+  border-color:#45586d;
+}
+
+body.dark-mode .btn-secondary {
+  background:#2a3c50;
+  color:#dcecff;
+}
+
+body.dark-mode .project-item {
+  border-color:var(--border);
+}
+
+body.dark-mode .sidebar {
+  background:linear-gradient(180deg,#101e30,#091522);
+}
+.topbar-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.topbar-control svg {
+  flex-shrink: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.topbar-control {
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.topbar-control:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+ /* Sidebar position for Arabic */
+html[dir="rtl"] .sidebar {
+  right: 0;
+  left: auto;
+}
+
+html[dir="rtl"] .main {
+  margin-right: 255px;
+  margin-left: 0;
+}
+
+/* Sidebar position for English */
+html[dir="ltr"] .sidebar {
+  left: 0;
+  right: auto;
+}
+
+html[dir="ltr"] .main {
+  margin-left: 255px;
+  margin-right: 0;
+}
+
+/* Tablet */
+@media(max-width:850px) {
+  html[dir="ltr"] .main {
+    margin-left: 205px;
+    margin-right: 0;
+  }
+
+  html[dir="rtl"] .main {
+    margin-right: 205px;
+    margin-left: 0;
+  }
+}
+
+/* Mobile */
+@media(max-width:600px) {
+  html[dir="ltr"] .main,
+  html[dir="rtl"] .main {
+    margin: 0;
+    width: 100%;
+  }
+
+  html[dir="ltr"] .sidebar,
+  html[dir="rtl"] .sidebar {
+    left: auto;
+    right: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">
+      <img src="assets/images/logo.png" alt="AIN">
+    </div>
+    <div>
+      <strong>AIN COMPANY</strong>
+      <small>ADMINISTRATION PANEL</small>
+    </div>
+  </div>
+
+  <div class="nav-title">القائمة الرئيسية</div>
+
+  <button class="nav-btn active" data-view="home">▦ الرئيسية</button>
+  <button class="nav-btn" data-view="hero">◈ الواجهة الرئيسية</button>
+  <button class="nav-btn" data-view="about">▣ عن الشركة</button>
+  <button class="nav-btn" data-view="projects">▤ إدارة المشاريع</button>
+
+  <div class="sidebar-bottom">
+    <button class="logout" id="logoutBtn">↪ تسجيل الخروج</button>
+  </div>
+</aside>
+
+<main class="main">
+ 
+<header class="topbar">
+  <div class="topbar-heading">
+    <h1 id="pageTitle">لوحة التحكم</h1>
+    <p id="topbarDescription">إدارة محتوى ومشاريع AIN COMPANY</p>
+  </div>
+
+  <div class="topbar-actions">
+    <div class="admin-chip" id="adminChip">● المدير المسؤول</div>
+
+    
+<button type="button" class="topbar-control" id="themeToggle" aria-label="تغيير الوضع">
+  <svg id="themeIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+  </svg>
+  <span id="themeText">الوضع الليلي</span>
+</button>
+
+<button type="button" class="topbar-control" id="languageToggle">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+  </svg>
+  <span>EN</span>
+</button>
+
+  </div>
+</header>
+
+<div id="notice" class="notice"></div>
+
+<!-- HOME -->
+<section class="view active" id="view-home">
+  <div class="grid">
+    <div class="stat-card">
+      <small>إجمالي المشاريع</small>
+      <strong id="totalProjects">0</strong>
+    </div>
+    <div class="stat-card">
+      <small>المشاريع المنشورة</small>
+      <strong id="publishedProjects">0</strong>
+    </div>
+    <div class="stat-card">
+      <small>المشاريع المخفية</small>
+      <strong id="hiddenProjects">0</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>مرحباً بك في لوحة الإدارة</h2>
+    <p class="panel-desc">
+      من هنا يمكنك التحكم في محتوى الموقع وإدارة المشاريع والصور والفيديوهات.
+    </p>
+    <br>
+    <div class="actions">
+      <button class="btn btn-primary" data-goto="hero">تعديل الواجهة الرئيسية</button>
+      <button class="btn btn-secondary" data-goto="projects">إدارة المشاريع</button>
+    </div>
+  </div>
+</section>
+
+<!-- HERO -->
+<section class="view" id="view-hero">
+  <div class="panel">
+    <h2>صور الواجهة الرئيسية</h2>
+    <p class="panel-desc">أضف عدة صور أو احذف الصور الحالية. ستظهر الصور في معرض متحرك بالموقع.</p>
+    <form id="heroForm">
+      <div class="upload-box">
+        <strong>صور الواجهة الرئيسية</strong>
+        <p>يمكنك اختيار عدة صور دفعة واحدة.</p>
+        <input type="file" id="heroFiles" accept="image/*" multiple>
+        <div id="heroNewPreviews" class="media-preview-grid"></div>
+        <div id="heroMediaList" class="media-manager"></div>
+      </div>
+      <br>
+      <button class="btn btn-primary" type="submit">حفظ صور الواجهة</button>
+    </form>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="view-about">
+  <div class="panel">
+    <h2>إدارة قسم عن الشركة</h2>
+    <p class="panel-desc">تحكم في الصورة الكبيرة والصورة الصغيرة والوصف الواحد الظاهر بجانبهما.</p>
+    <form id="aboutForm">
+       <div class="field">
+  <label>العبارة التعريفية</label>
+  <input
+    type="text"
+    id="aboutLabel"
+    placeholder="مثال: الهندسة من أجل الحياة"
+  >
+</div>
+
+ 
+      <div class="two-cols">
+        <div class="upload-box">
+          <strong>الصورة الكبيرة</strong>
+          <p>اختر صورة واحدة للصورة الرئيسية.</p>
+          <input type="file" id="aboutMainFile" accept="image/*">
+          <div id="aboutMainMedia" class="media-manager"></div>
+          <div id="aboutMainNewPreview" class="media-preview-grid"></div>
+        </div>
+        <div class="upload-box">
+          <strong>الصورة الصغيرة</strong>
+          <p>اختر صورة واحدة للصورة المتداخلة.</p>
+          <input type="file" id="aboutSmallFile" accept="image/*">
+          <div id="aboutSmallMedia" class="media-manager"></div>
+          <div id="aboutSmallNewPreview" class="media-preview-grid"></div>
+        </div>
+      </div>
+      <br>
+      <button class="btn btn-primary" type="submit">حفظ معلومات الشركة</button>
+    </form>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="view" id="view-projects">
+
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h2 id="projectFormTitle">إضافة مشروع جديد</h2>
+        <p class="panel-desc">أدخل اسم المشروع وتفاصيله وارفع صورة أو فيديو.</p>
+      </div>
+    </div>
+
+    <form id="projectForm">
+      <div class="field">
+        <label>اسم المشروع</label>
+        <input id="projectName" required placeholder="اكتب اسم المشروع">
+      </div>
+
+      <div class="field">
+        <label>تفاصيل المشروع</label>
+        <textarea id="projectDescription" placeholder="اكتب تفاصيل المشروع"></textarea>
+      </div>
+
+      <div class="upload-box">
+        <strong>صور وفيديوهات المشروع</strong>
+        <p>يمكنك اختيار عدة صور وفيديوهات للمشروع الواحد، وحذف أي وسيط محفوظ.</p>
+        <input type="file" id="projectFile" accept="image/*,video/*" multiple>
+        <div id="projectMediaPreviews" class="media-preview-grid"></div>
+        <div id="projectSavedMedia" class="media-manager"></div>
+        <div class="progress-wrap" id="projectProgressWrap">
+          <div class="progress-label" id="projectProgressLabel">0%</div>
+          <div class="progress-track"><div class="progress-fill" id="projectProgressFill"></div></div>
+        </div>
+      </div>
+
+      <br>
+      <label class="check-row">
+        <input type="checkbox" id="projectPublished" checked>
+        نشر المشروع على الموقع
+      </label>
+
+      <br><br>
+      <div class="actions">
+        <button class="btn btn-primary" id="saveProjectBtn" type="submit">حفظ المشروع</button>
+        <button class="btn btn-secondary" id="cancelEditBtn" type="button" style="display:none">إلغاء التعديل</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>المشاريع الحالية</h2>
+      <button class="btn btn-secondary btn-small" id="refreshProjects">تحديث القائمة</button>
+    </div>
+    <div id="projectsList" class="projects-list">
+      <div class="empty">جارٍ تحميل المشاريع...</div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+</div>
+ 
+<script>
+const SUPABASE_URL = "https://tsboipmicxioeeulrypw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wXKMWSsiJ9EDc6XS0Y0GnQ_gzkiMltX";
+const ADMIN_ID = "8dd090b5-d63d-46b8-8bce-ad4aafdc42de";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentProjectId = null;
+let currentProjectMedia = [];
+let removedProjectMedia = [];
+let heroMedia = [];
+let removedHeroMedia = [];
+let aboutMainMedia = null;
+let aboutSmallMedia = null;
+let removeAboutMain = false;
+let removeAboutSmall = false;
+let removedAboutAssets = [];
+
+const $ = id => document.getElementById(id);
+
+// ===== LANGUAGE SYSTEM =====
+
+const languageToggle = $("languageToggle");
+let currentLanguage = localStorage.getItem("ain_language") || "ar";
+
+const translations = {
+  "القائمة الرئيسية": "Main Menu",
+  "▦ الرئيسية": "Dashboard",
+  "◈ الواجهة الرئيسية": "Main Banner",
+  "▣ عن الشركة": "About Company",
+  "▤ إدارة المشاريع": "Projects Management",
+  "↪ تسجيل الخروج": "Logout",
+  "لوحة التحكم": "Dashboard",
+  "إدارة محتوى ومشاريع AIN COMPANY": "Manage AIN COMPANY content and projects",
+  "● المدير المسؤول": "● Administrator",
+  "الوضع الليلي": "Dark Mode",
+  "الوضع النهاري": "Light Mode",
+
+  "إجمالي المشاريع": "Total Projects",
+  "المشاريع المنشورة": "Published Projects",
+  "المشاريع المخفية": "Hidden Projects",
+  "مرحباً بك في لوحة الإدارة": "Welcome to the Admin Dashboard",
+  "من هنا يمكنك التحكم في محتوى الموقع وإدارة المشاريع والصور والفيديوهات.": "Manage website content, projects, images and videos from here.",
+  "تعديل الواجهة الرئيسية": "Edit Main Banner",
+  "إدارة المشاريع": "Manage Projects",
+
+  "إدارة الواجهة الرئيسية": "Main Banner Management",
+  "تعديل العناوين والوصف والصورة الرئيسية.": "Edit the main title, description and image.",
+  "العنوان بالعربية": "Arabic Title",
+  "العنوان بالإنجليزية": "English Title",
+  "الوصف بالعربية": "Arabic Description",
+  "الوصف بالإنجليزية": "English Description",
+  "رابط الصورة الحالية": "Current Image URL",
+  "يتم تعبئته تلقائياً عند الرفع": "Automatically filled after upload",
+  "تغيير صورة الواجهة الرئيسية": "Change Main Banner Image",
+  "اختر صورة من جهازك لمعاينتها ثم رفعها.": "Choose an image from your device to preview and upload.",
+  "حفظ تغييرات الواجهة": "Save Banner Changes",
+
+  "إدارة قسم عن الشركة": "About Company Management",
+  "تعديل معلومات الشركة وصورتها.": "Edit company information and image.",
+  "عنوان القسم بالعربية": "Arabic Section Title",
+  "عنوان القسم بالإنجليزية": "English Section Title",
+  "رابط صورة قسم عن الشركة": "About Section Image URL",
+  "تغيير صورة القسم": "Change Section Image",
+  "اختر صورة لمعاينتها ورفعها.": "Choose an image to preview and upload.",
+  "حفظ معلومات الشركة": "Save Company Information",
+
+  "إضافة مشروع جديد": "Add New Project",
+  "أدخل اسم المشروع وتفاصيله وارفع صورة أو فيديو.": "Enter project details and upload an image or video.",
+  "اسم المشروع": "Project Name",
+  "اكتب اسم المشروع": "Enter project name",
+  "تفاصيل المشروع": "Project Details",
+  "اكتب تفاصيل المشروع": "Enter project details",
+  "صورة أو فيديو المشروع": "Project Image or Video",
+  "يمكنك اختيار صورة أو فيديو من جهازك.": "Choose an image or video from your device.",
+  "نشر المشروع على الموقع": "Publish project on website",
+  "حفظ المشروع": "Save Project",
+  "إلغاء التعديل": "Cancel Editing",
+  "حفظ التعديلات": "Save Changes",
+  "المشاريع الحالية": "Current Projects",
+  "تحديث القائمة": "Refresh List",
+  "جارٍ تحميل المشاريع...": "Loading projects...",
+  "لا توجد مشاريع حتى الآن.": "No projects yet.",
+  "بدون صورة": "No Image",
+  "لا توجد تفاصيل": "No details",
+  "منشور": "Published",
+  "مخفي": "Hidden",
+  "تعديل": "Edit",
+  "إخفاء": "Hide",
+  "نشر": "Publish",
+  "حذف": "Delete",
+  "تعديل المشروع": "Edit Project",
+
+  "تم حفظ محتوى الواجهة الرئيسية بنجاح": "Main banner content saved successfully.",
+  "تم حفظ معلومات الشركة بنجاح": "Company information saved successfully.",
+  "تمت إضافة المشروع بنجاح": "Project added successfully.",
+  "تم تحديث المشروع": "Project updated successfully.",
+  "تم تحديث حالة المشروع": "Project status updated.",
+  "تم حذف المشروع": "Project deleted successfully.",
+  "اكتمل الرفع 100%": "Upload completed 100%",
+  "جاري الرفع:": "Uploading:",
+  "انتهت جلسة الدخول. سجل الدخول مجدداً.": "Your session has expired. Please log in again.",
+  "فشل رفع الملف": "File upload failed",
+  "حدث خطأ في الاتصال أثناء رفع الملف": "A connection error occurred during upload.",
+  "تعذر تحميل المشاريع": "Unable to load projects",
+  "هل أنت متأكد من حذف المشروع": "Are you sure you want to delete this project?"
+};
+
+// يحتفظ بالنص العربي الأصلي حتى يمكن الرجوع إليه
+const originalTextNodes = new WeakMap();
+const originalPlaceholders = new WeakMap();
+
+function tr(text) {
+  if (currentLanguage === "ar") return text;
+  return translations[text] || text;
+}
+
+function translatePage() {
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === "ar" ? "rtl" : "ltr";
+
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let node;
+
+  while ((node = walker.nextNode())) {
+    const currentText = node.nodeValue;
+    const trimmed = currentText.trim();
+
+    if (!trimmed) continue;
+
+    if (!originalTextNodes.has(node)) {
+      originalTextNodes.set(node, currentText);
+    }
+
+    const original = originalTextNodes.get(node);
+    const originalTrimmed = original.trim();
+    const translated = tr(originalTrimmed);
+
+    const leading = original.match(/^\s*/)[0];
+    const trailing = original.match(/\s*$/)[0];
+
+    node.nodeValue = leading + translated + trailing;
+  }
+
+  document.querySelectorAll("[placeholder]").forEach(input => {
+    if (!originalPlaceholders.has(input)) {
+      originalPlaceholders.set(
+        input,
+        input.getAttribute("placeholder")
+      );
+    }
+
+    const original = originalPlaceholders.get(input);
+    input.setAttribute("placeholder", tr(original));
+  });
+
+  languageToggle.querySelector("span").textContent =
+    currentLanguage === "ar" ? "EN" : "AR";
+
+  $("themeText").textContent = tr(
+    document.body.classList.contains("dark-mode")
+      ? "الوضع النهاري"
+      : "الوضع الليلي"
+  );
+
+  localStorage.setItem("ain_language", currentLanguage);
+}
+
+function applyLanguage(lang) {
+  currentLanguage = lang;
+  translatePage();
+}
+
+languageToggle.addEventListener("click", () => {
+  applyLanguage(currentLanguage === "ar" ? "en" : "ar");
+});
+
+// ===== GENERAL FUNCTIONS =====
+
+function showNotice(message, type = "success") {
+  const box = $("notice");
+  box.textContent = tr(message);
+  box.className = "notice " + type;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  setTimeout(() => {
+    box.className = "notice";
+  }, 5000);
+}
+
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v =>
+    v.classList.remove("active")
+  );
+
+  $("view-" + name).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.view === name);
+  });
+
+  const titles = {
+    home: "لوحة التحكم",
+    hero: "إدارة الواجهة الرئيسية",
+    about: "إدارة عن الشركة",
+    projects: "إدارة المشاريع"
+  };
+
+  $("pageTitle").textContent = tr(titles[name]);
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => showView(btn.dataset.view));
+});
+
+document.querySelectorAll("[data-goto]").forEach(btn => {
+  btn.addEventListener("click", () => showView(btn.dataset.goto));
+});
+
+// ===== AUTHENTICATION =====
+
+async function checkAdmin() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  if (error || !data.user || data.user.id !== ADMIN_ID) {
+    await supabaseClient.auth.signOut();
+    window.location.replace("admin-login.html");
+    return false;
+  }
+
+  return true;
+}
+
+$("logoutBtn").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  window.location.replace("admin-login.html");
+});
+// ===== IMAGE COMPRESSION =====
+
+async function compressImage(file) {
+  if (!file || !file.type.startsWith("image/")) {
+    return file;
+  }
+
+  // تجاهل ملفات GIF و SVG للحفاظ على طبيعتها
+  if (["image/gif", "image/svg+xml"].includes(file.type)) {
+    return file;
+  }
+
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    image.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+
+      const maxWidth = 1920;
+      const maxHeight = 1920;
+
+      let width = image.width;
+      let height = image.height;
+
+      const scale = Math.min(
+        1,
+        maxWidth / width,
+        maxHeight / height
+      );
+
+      width = Math.round(width * scale);
+      height = Math.round(height * scale);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0, width, height);
+
+      canvas.toBlob(blob => {
+        if (!blob) {
+          reject(new Error("فشل ضغط الصورة"));
+          return;
+        }
+
+        const compressedFile = new File(
+          [blob],
+          file.name.replace(/\.[^.]+$/, ".webp"),
+          {
+            type: "image/webp",
+            lastModified: Date.now()
+          }
+        );
+
+        resolve(compressedFile);
+      }, "image/webp", 0.80);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("تعذر قراءة الصورة"));
+    };
+
+    image.src = objectUrl;
+  });
+}
+// ===== FILE UPLOAD =====
+
+ async function uploadFile(file, progressPrefix) {
+  if (!file) return null;
+
+  file = await compressImage(file);
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  const token = sessionData.session?.access_token;
+
+  if (!token) {
+    throw new Error("انتهت جلسة الدخول. سجل الدخول مجدداً.");
+  }
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath =
+    Date.now() + "-" + crypto.randomUUID() + "-" + safeName;
+
+  const url =
+    SUPABASE_URL + "/storage/v1/object/site-media/" + filePath;
+
+ const progressWrap = $(progressPrefix + "ProgressWrap");
+const progressFill = $(progressPrefix + "ProgressFill");
+const progressLabel = $(progressPrefix + "ProgressLabel");
+
+if (progressWrap) progressWrap.style.display = "block";
+if (progressFill) progressFill.style.width = "0%";
+if (progressLabel) progressLabel.textContent = "0%";
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+
+    xhr.open("POST", url, true);
+    xhr.setRequestHeader("Authorization", "Bearer " + token);
+    xhr.setRequestHeader("apikey", SUPABASE_KEY);
+    xhr.setRequestHeader(
+      "Content-Type",
+      file.type || "application/octet-stream"
+    );
+    xhr.setRequestHeader("x-upsert", "true");
+
+    xhr.upload.onprogress = e => {
+      if (e.lengthComputable) {
+        const percent = Math.round((e.loaded / e.total) * 100);
+
+        if (progressFill) {
+  progressFill.style.width = percent + "%";
+}
+
+if (progressLabel) {
+  progressLabel.textContent =
+    tr("جاري الرفع:") + " " + percent + "%";
+}
+      }
+    };
+
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+         if (progressFill) progressFill.style.width = "100%";
+
+if (progressLabel) {
+  progressLabel.textContent = tr("اكتمل الرفع 100%");
+}
+
+        const { data } = supabaseClient.storage
+          .from("site-media")
+          .getPublicUrl(filePath);
+
+        resolve(data.publicUrl);
+      } else {
+        let message = "فشل رفع الملف";
+
+        try {
+          message = JSON.parse(xhr.responseText).message || message;
+        } catch (e) {}
+
+        reject(new Error(message));
+      }
+    };
+
+    xhr.onerror = () => {
+      reject(
+        new Error("حدث خطأ في الاتصال أثناء رفع الملف")
+      );
+    };
+
+    xhr.send(file);
+  });
+}
+
+// ===== CONTENT MANAGEMENT =====
+ 
+async function loadContent(section) {
+  const { data, error } = await supabaseClient
+    .from("site_content")
+    .select("content")
+    .eq("section", section)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Load content error:", error);
+    throw error;
+  }
+
+  if (!data || !data.content) return {};
+
+  return typeof data.content === "string"
+    ? JSON.parse(data.content)
+    : data.content;
+}
+
+async function saveContent(section, content) {
+  const { data, error } = await supabaseClient
+    .from("site_content")
+    .upsert(
+      {
+        section: section,
+        content: content,
+        updated_at: new Date().toISOString()
+      },
+      {
+        onConflict: "section"
+      }
+    )
+    .select();
+
+  if (error) {
+    console.error("Save content error:", error);
+    throw error;
+  }
+
+  return data;
+}
+
+
+// ===== MEDIA HELPERS =====
+function normalizeMedia(items, legacyUrl, legacyType = "image") {
+  if (Array.isArray(items) && items.length) return items.filter(x => x && x.url);
+  if (legacyUrl) return [{ url: legacyUrl, type: legacyType || "image" }];
+  return [];
+}
+
+function renderMediaList(containerId, items, onRemove, allowVideo = false) {
+  const box = $(containerId);
+  box.innerHTML = "";
+  items.forEach((media, index) => {
+    const card = document.createElement("div");
+    card.className = "media-entry";
+    let element;
+    if ((media.type || "image") === "video" && allowVideo) {
+      element = document.createElement("video");
+      element.controls = true;
+      element.preload = "metadata";
+    } else {
+      element = document.createElement("img");
+      element.alt = "Media";
+    }
+    element.src = media.url;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-danger btn-small";
+    remove.textContent = tr("حذف");
+    remove.addEventListener("click", () => onRemove(index));
+    card.append(element, remove);
+    box.appendChild(card);
+  });
+}
+
+function previewSelectedFiles(inputId, containerId) {
+  const box = $(containerId);
+  box.innerHTML = "";
+  Array.from($(inputId).files || []).forEach(file => {
+    const wrap = document.createElement("div");
+    wrap.className = "media-preview-item";
+    const url = URL.createObjectURL(file);
+    const el = file.type.startsWith("video/") ? document.createElement("video") : document.createElement("img");
+    el.src = url;
+    if (el.tagName === "VIDEO") el.controls = true;
+    wrap.appendChild(el);
+    box.appendChild(wrap);
+  });
+}
+
+function storagePathFromPublicUrl(url) {
+  const marker = "/storage/v1/object/public/site-media/";
+  const i = (url || "").indexOf(marker);
+  return i >= 0 ? decodeURIComponent(url.slice(i + marker.length).split("?")[0]) : null;
+}
+ async function deleteStoredMedia(items) {
+  if (!Array.isArray(items) || !items.length) return;
+
+  const paths = items
+    .map(item => storagePathFromPublicUrl(item.url))
+    .filter(Boolean);
+
+  if (!paths.length) return;
+
+  const { data, error } = await supabaseClient
+    .storage
+    .from("site-media")
+    .remove(paths);
+
+  if (error) {
+    console.error("Storage deletion failed:", error);
+    throw new Error("تعذر حذف بعض الملفات من التخزين: " + error.message);
+  }
+
+  console.log("Deleted files:", data);
+}
+
+// ===== HERO =====
+async function loadHero() {
+  const c = await loadContent("hero");
+  heroMedia = normalizeMedia(c.images, c.image_url, "image");
+  removedHeroMedia = [];
+  renderHeroMedia();
+}
+
+function renderHeroMedia() {
+  renderMediaList("heroMediaList", heroMedia, index => {
+    removedHeroMedia.push(heroMedia[index]);
+    heroMedia.splice(index, 1);
+    renderHeroMedia();
+  });
+}
+ async function loadAbout() {
+  const c = await loadContent("about");
+
+  $("aboutLabel").value = c.label || "الهندسة من أجل الحياة";
+
+  aboutMainMedia = c.main_image ? {url:c.main_image,type:"image"} : (c.image_url ? {url:c.image_url,type:"image"} : null);
+  aboutSmallMedia = c.small_image ? {url:c.small_image,type:"image"} : null;
+
+  removeAboutMain = false;
+  removeAboutSmall = false;
+  removedAboutAssets = [];
+
+  renderAboutMedia();
+}
+
+function renderAboutMedia() {
+  renderMediaList("aboutMainMedia", aboutMainMedia ? [aboutMainMedia] : [], () => {
+    if (aboutMainMedia) removedAboutAssets.push(aboutMainMedia);
+    removeAboutMain = true; aboutMainMedia = null; renderAboutMedia();
+  });
+  renderMediaList("aboutSmallMedia", aboutSmallMedia ? [aboutSmallMedia] : [], () => {
+    if (aboutSmallMedia) removedAboutAssets.push(aboutSmallMedia);
+    removeAboutSmall = true; aboutSmallMedia = null; renderAboutMedia();
+  });
+}
+
+$("heroFiles").addEventListener("change", () => previewSelectedFiles("heroFiles", "heroNewPreviews"));
+$("aboutMainFile").addEventListener("change", () => previewSelectedFiles("aboutMainFile", "aboutMainNewPreview"));
+$("aboutSmallFile").addEventListener("change", () => previewSelectedFiles("aboutSmallFile", "aboutSmallNewPreview"));
+
+$("heroForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.submitter; btn.disabled = true;
+  try {
+    const uploaded = [];
+    for (const file of Array.from($("heroFiles").files || [])) {
+      if (!file.type.startsWith("image/")) throw new Error("الواجهة الرئيسية تقبل الصور فقط.");
+      uploaded.push({url:await uploadFile(file,"hero"),type:"image"});
+    }
+    const next = [...heroMedia, ...uploaded];
+    await saveContent("hero", {images:next, image_url:next[0]?.url || null});
+    await deleteStoredMedia(removedHeroMedia);
+    heroMedia = next; removedHeroMedia = [];
+    $("heroFiles").value = ""; $("heroNewPreviews").innerHTML = "";
+    renderHeroMedia(); showNotice("تم حفظ محتوى الواجهة الرئيسية بنجاح");
+  } catch(error) { showNotice(error.message,"error"); }
+  finally { btn.disabled = false; }
+});
+
+$("aboutForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.submitter; btn.disabled = true;
+  try {
+    const oldMain = aboutMainMedia;
+    const oldSmall = aboutSmallMedia;
+    const mainFile = $("aboutMainFile").files[0];
+    const smallFile = $("aboutSmallFile").files[0];
+    if (mainFile) aboutMainMedia = {url:await uploadFile(mainFile,"about"),type:"image"};
+    if (smallFile) aboutSmallMedia = {url:await uploadFile(smallFile,"about"),type:"image"};
+ const content = {
+  label: $("aboutLabel").value.trim(),
+  main_image: aboutMainMedia?.url || null,
+  small_image: aboutSmallMedia?.url || null,
+  image_url: aboutMainMedia?.url || null
+};
+    await saveContent("about",content);
+    const removed = [...removedAboutAssets];
+    if (mainFile && oldMain) removed.push(oldMain);
+    if (smallFile && oldSmall) removed.push(oldSmall);
+    await deleteStoredMedia(removed);
+    removedAboutAssets = [];
+    removeAboutMain = false; removeAboutSmall = false;
+    $("aboutMainFile").value = ""; $("aboutSmallFile").value = "";
+    $("aboutMainNewPreview").innerHTML = ""; $("aboutSmallNewPreview").innerHTML = "";
+    renderAboutMedia(); showNotice("تم حفظ معلومات الشركة بنجاح");
+  } catch(error) { showNotice(error.message,"error"); }
+  finally { btn.disabled = false; }
+});
+
+// ===== PROJECT FORM =====
+function renderProjectMedia() {
+  renderMediaList("projectSavedMedia", currentProjectMedia, index => {
+    removedProjectMedia.push(currentProjectMedia[index]);
+    currentProjectMedia.splice(index,1);
+    renderProjectMedia();
+  }, true);
+}
+
+$("projectFile").addEventListener("change", () => previewSelectedFiles("projectFile", "projectMediaPreviews"));
+
+function resetProjectForm() {
+  currentProjectId = null;
+  currentProjectMedia = [];
+  removedProjectMedia = [];
+  $("projectForm").reset();
+  $("projectFormTitle").textContent = tr("إضافة مشروع جديد");
+  $("saveProjectBtn").textContent = tr("حفظ المشروع");
+  $("cancelEditBtn").style.display = "none";
+  $("projectMediaPreviews").innerHTML = "";
+  $("projectSavedMedia").innerHTML = "";
+  $("projectProgressWrap").style.display = "none";
+}
+$("cancelEditBtn").addEventListener("click", resetProjectForm);
+
+// ===== SAVE PROJECT =====
+$("projectForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = $("saveProjectBtn"); btn.disabled = true;
+  try {
+    const name = $("projectName").value.trim();
+    const description = $("projectDescription").value.trim();
+    const uploaded = [];
+    for (const file of Array.from($("projectFile").files || [])) {
+      const url = await uploadFile(file,"project");
+      uploaded.push({url,type:file.type.startsWith("video/") ? "video" : "image"});
+    }
+    const mediaItems = [...currentProjectMedia,...uploaded];
+    const first = mediaItems[0] || null;
+    const project = {
+      name, description,
+      media_items: mediaItems,
+      media_url: first?.url || null,
+      media_type: first?.type || "image",
+      is_published: $("projectPublished").checked,
+      updated_at: new Date().toISOString()
+    };
+    let result;
+    if (currentProjectId) result = await supabaseClient.from("projects").update(project).eq("id",currentProjectId);
+    else result = await supabaseClient.from("projects").insert(project);
+    if (result.error) throw result.error;
+    await deleteStoredMedia(removedProjectMedia);
+    showNotice(currentProjectId ? "تم تحديث المشروع" : "تمت إضافة المشروع بنجاح");
+    resetProjectForm(); await loadProjects();
+  } catch(error) {
+    console.error("Save project error:",error);
+    showNotice(error.message,"error");
+  } finally { btn.disabled = false; }
+});
+
+// ===== LOAD PROJECTS =====
+
+async function loadProjects() {
+  const list = $("projectsList");
+
+  list.innerHTML =
+    '<div class="empty">' + tr("جارٍ تحميل المشاريع...") + "</div>";
+
+  const { data, error } = await supabaseClient
+    .from("projects")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Load projects error:", error);
+    list.textContent =
+      tr("تعذر تحميل المشاريع") + ": " + error.message;
+    return;
+  }
+
+  const projects = data || [];
+
+  $("totalProjects").textContent = projects.length;
+
+  $("publishedProjects").textContent =
+    projects.filter(p => p.is_published).length;
+
+  $("hiddenProjects").textContent =
+    projects.filter(p => !p.is_published).length;
+
+  list.innerHTML = "";
+
+  if (!projects.length) {
+    list.innerHTML =
+      '<div class="empty">' + tr("لا توجد مشاريع حتى الآن.") + "</div>";
+    return;
+  }
+
+  projects.forEach(project => {
+   const mediaItems = normalizeMedia(project.media_items, project.media_url, project.media_type);
+   const mediaUrl = mediaItems[0]?.url || "";
+   const mediaType = mediaItems[0]?.type || "image";
+   const projectName = project.name || "";
+const projectDescription = project.description || "";
+
+    const item = document.createElement("div");
+    item.className = "project-item";
+
+    const thumb = document.createElement("div");
+    thumb.className = "project-thumb";
+
+    if (mediaUrl && mediaType === "video") {
+      const video = document.createElement("video");
+      video.src = mediaUrl;
+      video.muted = true;
+      thumb.appendChild(video);
+    } else if (mediaUrl) {
+      const img = document.createElement("img");
+      img.src = mediaUrl;
+      img.alt = projectName;
+      thumb.appendChild(img);
+    } else {
+      thumb.textContent = tr("بدون صورة");
+    }
+
+    const info = document.createElement("div");
+    info.className = "project-info";
+
+    const title = document.createElement("strong");
+    title.textContent = projectName;
+
+    const description = document.createElement("small");
+    description.textContent =
+      projectDescription || tr("لا توجد تفاصيل");
+
+    const mediaCount = document.createElement("small");
+    mediaCount.textContent = mediaItems.length + " وسائط";
+
+    const status = document.createElement("span");
+    status.className =
+      "status " + (project.is_published ? "" : "hidden");
+
+    status.textContent = project.is_published
+      ? tr("منشور")
+      : tr("مخفي");
+
+    info.append(
+      title,
+      description,
+      document.createElement("br"),
+      mediaCount,
+      document.createElement("br"),
+      status
+    );
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "btn btn-secondary btn-small";
+    edit.textContent = tr("تعديل");
+    edit.addEventListener("click", () => editProject(project));
+
+    const toggle = document.createElement("button");
+    toggle.className = "btn btn-secondary btn-small";
+    toggle.textContent = project.is_published
+      ? tr("إخفاء")
+      : tr("نشر");
+    toggle.addEventListener("click", () => toggleProject(project));
+
+    const remove = document.createElement("button");
+    remove.className = "btn btn-danger btn-small";
+    remove.textContent = tr("حذف");
+    remove.addEventListener("click", () => deleteProject(project));
+
+    actions.append(edit, toggle, remove);
+
+    item.append(thumb, info, actions);
+    list.appendChild(item);
+  });
+}
+
+// ===== EDIT PROJECT =====
+ 
+function editProject(project) {
+  currentProjectId = project.id;
+  currentProjectMedia = normalizeMedia(project.media_items,project.media_url,project.media_type);
+  removedProjectMedia = [];
+  $("projectName").value = project.name || "";
+  $("projectDescription").value = project.description || "";
+  $("projectPublished").checked = !!project.is_published;
+  $("projectFormTitle").textContent = tr("تعديل المشروع");
+  $("saveProjectBtn").textContent = tr("حفظ التعديلات");
+  $("cancelEditBtn").style.display = "inline-block";
+  $("projectFile").value = "";
+  $("projectMediaPreviews").innerHTML = "";
+  renderProjectMedia();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ===== TOGGLE PROJECT =====
+
+async function toggleProject(project) {
+  const { error } = await supabaseClient
+    .from("projects")
+    .update({
+      is_published: !project.is_published,
+      updated_at: new Date().toISOString()
+    })
+    .eq("id", project.id);
+
+  if (error) {
+    showNotice(error.message, "error");
+    return;
+  }
+
+  showNotice("تم تحديث حالة المشروع");
+  await loadProjects();
+}
+
+// ===== DELETE PROJECT =====
+
+async function deleteProject(project) {
+  const projectName = project.name || "";
+
+  if (!confirm(
+    tr("هل أنت متأكد من حذف المشروع") + ": " +
+    projectName + "؟"
+  )) return;
+
+  const { error } = await supabaseClient
+    .from("projects")
+    .delete()
+    .eq("id", project.id);
+
+  if (error) {
+    showNotice(error.message, "error");
+    return;
+  }
+
+  await deleteStoredMedia(normalizeMedia(project.media_items,project.media_url,project.media_type));
+
+  if (currentProjectId === project.id) {
+    resetProjectForm();
+  }
+
+  showNotice("تم حذف المشروع");
+  await loadProjects();
+}
+
+$("refreshProjects").addEventListener("click", loadProjects);
+
+// ===== THEME TOGGLE =====
+
+const themeToggle = $("themeToggle");
+const themeIcon = $("themeIcon");
+const themeText = $("themeText");
+
+function applyTheme(theme) {
+  document.body.classList.toggle("dark-mode", theme === "dark");
+
+  if (theme === "dark") {
+    themeIcon.innerHTML = `
+      <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5
+      8.5 8.5 0 1 0 20.5 14.5Z"/>
+    `;
+    themeText.textContent = tr("الوضع النهاري");
+  } else {
+    themeIcon.innerHTML = `
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42
+      m11.3 11.3 1.42 1.42M2 12h2m16 0h2
+      M4.93 19.07l1.42-1.42m11.3-11.3
+      1.42-1.42"/>
+    `;
+    themeText.textContent = tr("الوضع الليلي");
+  }
+
+  localStorage.setItem("ain_theme", theme);
+}
+
+themeToggle.addEventListener("click", () => {
+  const newTheme = document.body.classList.contains("dark-mode")
+    ? "light"
+    : "dark";
+
+  applyTheme(newTheme);
+});
+
+// ===== START DASHBOARD =====
+
+async function startDashboard() {
+  const allowed = await checkAdmin();
+
+  if (!allowed) return;
+
+  try {
+    await Promise.all([
+      loadHero(),
+      loadAbout(),
+      loadProjects()
+    ]);
+  } catch (error) {
+    showNotice(error.message, "error");
+  }
+}
+
+// Apply saved settings and start
+
+applyTheme(localStorage.getItem("ain_theme") || "light");
+applyLanguage(currentLanguage);
+startDashboard();
+
+</script>
+
+
+</body>
+</html>
