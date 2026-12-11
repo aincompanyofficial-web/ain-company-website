@@ -1505,6 +1505,15 @@ html[dir="ltr"] .footer-contact-item[href*="wa.me"] {
 @keyframes welcomeText {
   to { opacity: .8; }
 }
+
+
+/* Prevent layout shaking during theme changes */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -2493,6 +2502,8 @@ document.getElementById("langToggle").addEventListener("click", () => {
 
 /* THEME */
 function applyTheme(theme) {
+  document.documentElement.classList.add("theme-switching");
+
   currentTheme = theme;
   document.documentElement.dataset.theme = theme;
 
@@ -2504,6 +2515,12 @@ function applyTheme(theme) {
     theme === "dark" ? "#111916" : "#f7f8f5";
 
   localStorage.setItem("ain_theme", theme);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.documentElement.classList.remove("theme-switching");
+    });
+  });
 }
 
 document.getElementById("themeToggle").addEventListener("click", () => {
