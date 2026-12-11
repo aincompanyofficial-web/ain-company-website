@@ -593,6 +593,16 @@ footer {
 .reveal {opacity:0;transform:translateY(25px);transition:.7s ease}
 .reveal.visible {opacity:1;transform:translateY(0)}
 
+/* Mobile rendering fix: avoid scroll-triggered transform/opacity repaint issues */
+@media (max-width:760px) {
+  .reveal,
+  .reveal.visible {
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}
+
 /* Mobile */
 @media(max-width:950px) {
   .nav-links {gap:15px}
@@ -2049,7 +2059,7 @@ html[dir="ltr"] .footer-contact-item[href*="wa.me"] {
 <!-- DONATION -->
 <section class="donation-section" id="donate">
   <div class="container">
-    <div class="donation-box reveal">
+    <div class="donation-box">
       <div class="donation-copy">
         <span data-i18n="donateEyebrow">كن جزءاً من الأثر</span>
         <h2 data-i18n="donateTitle">ساهم في توفير المياه وصناعة مستقبل أفضل</h2>
