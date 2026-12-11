@@ -2510,6 +2510,17 @@ function applyLanguage(lang) {
 
   document.getElementById("langToggle").textContent = isArabic ? "EN" : "AR";
   localStorage.setItem("ain_language", lang);
+
+  // Recalculate layout after changing text direction and preserve scroll position.
+  const savedScrollY = window.scrollY;
+  requestAnimationFrame(() => {
+    document.documentElement.getBoundingClientRect();
+    window.scrollTo({
+      left: 0,
+      top: savedScrollY,
+      behavior: "auto"
+    });
+  });
 }
 
 document.getElementById("langToggle").addEventListener("click", () => {
