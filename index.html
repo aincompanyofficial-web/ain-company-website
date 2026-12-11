@@ -1514,6 +1514,22 @@ html.theme-switching *::after {
   animation-play-state: paused !important;
   transition: none !important;
 }
+
+
+/* Keep the page within the viewport in both languages */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+body.en {
+  direction: ltr;
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
