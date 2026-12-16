@@ -408,13 +408,30 @@ html[dir="ltr"] .main {
 .donation-status.confirmed{background:#e8f8f1;color:#188453}.donation-status.rejected{background:#fff0f0;color:#b52d2d}
 .donation-receipts-heading{margin:20px 0 8px}
 .donation-receipts-heading h3{margin:0 0 4px;font-size:16px}
-.donation-receipt-card{padding:14px;border:1px solid var(--border);border-radius:12px;margin:12px 0;background:var(--white)}
-.donation-receipt-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;color:var(--muted);font-size:13px}
-.donation-receipt-preview{display:block;width:100%;max-width:760px;max-height:680px;object-fit:contain;object-position:right center;border:1px solid var(--border);border-radius:9px;background:#f5f5f5}
-.donation-receipt-pdf{display:block;width:100%;max-width:900px;height:560px;border:1px solid var(--border);border-radius:9px;background:#fff}
+.donation-receipt-card{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(150px,1fr) minmax(130px,.9fr) minmax(190px,1.2fr) auto;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:10px;margin:9px 0;background:var(--white)}
+.donation-receipt-meta{display:contents;color:var(--text);font-size:13px}
+.donation-receipt-meta span{display:block;min-width:0;line-height:1.8;overflow-wrap:anywhere}
+.donation-receipt-meta span::first-letter{font-weight:600}
+.donation-receipt-card .donation-alert-actions{margin:0;justify-content:flex-end;white-space:nowrap}
+@media(max-width:1050px){.donation-receipt-card{grid-template-columns:repeat(2,minmax(0,1fr))}.donation-receipt-card .donation-alert-actions{grid-column:1/-1;justify-content:flex-start}}
+@media(max-width:560px){.donation-receipt-card{grid-template-columns:1fr;gap:5px}.donation-receipt-card .donation-alert-actions{grid-column:auto;margin-top:8px}}
+.donation-receipt-preview{display:block;width:100%;max-width:min(760px,100%);max-height:72vh;object-fit:contain;border:1px solid var(--border);border-radius:9px;background:#f5f5f5}
+.donation-receipt-pdf{display:block;width:100%;height:72vh;min-height:360px;border:1px solid var(--border);border-radius:9px;background:#fff}
 .donation-receipt-error{color:#b52d2d;font-size:13px;margin-top:8px}
-.donation-notice-item{padding:14px;border:1px solid var(--border);border-radius:11px;margin-top:10px;background:var(--white)}
-.donation-notice-item strong{display:block;margin-bottom:5px}.donation-notice-item small{color:var(--muted)}
+.donation-receipt-card,.donation-notice-item{padding:14px;border:1px solid var(--border);border-radius:11px;margin-top:10px;background:var(--white)}
+.donation-receipt-card strong,.donation-notice-item strong{display:block;margin-bottom:5px}
+.donation-notice-item small,.donation-receipt-card small{color:var(--muted)}
+.donation-notice-summary{color:var(--muted);font-size:13px;line-height:1.8;margin:6px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.donation-alert-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.donation-detail-modal{position:fixed;inset:0;z-index:9999;background:rgba(7,18,31,.68);display:none;align-items:center;justify-content:center;padding:18px}
+.donation-detail-modal.open{display:flex}
+.donation-detail-dialog{position:relative;width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--white);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 20px 70px #0004}
+.donation-detail-close{position:absolute;top:10px;left:12px;width:38px;height:38px;border:0;border-radius:50%;background:var(--bg);color:var(--text);font-size:25px;line-height:1}
+.donation-detail-title{margin:0 45px 16px 0;font-size:18px}
+.donation-detail-content{line-height:1.9;overflow-wrap:anywhere}
+.donation-detail-content p{white-space:pre-wrap}
+.donation-detail-content img{display:block;max-width:100%;max-height:68vh;object-fit:contain;margin:14px auto;border-radius:10px}
+@media(max-width:560px){.donation-detail-modal{padding:8px}.donation-detail-dialog{padding:18px 14px;max-height:94vh}.donation-receipt-pdf{min-height:300px;height:65vh}}
 @media(max-width:850px){.donation-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.donation-form-grid{grid-template-columns:1fr}.donation-form-grid .field.full{grid-column:auto}.donation-admin-grid{grid-template-columns:1fr 1fr}.donation-tab{flex:1 1 calc(50% - 9px)}.donation-filter{grid-template-columns:1fr}}
 body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select{background:#253344;color:#fff;border-color:var(--border)}
@@ -831,7 +848,7 @@ body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select
   <div class="donation-pane" id="donation-alerts">
     <div class="panel"><div class="donation-section-title"><div><h2>مركز إشعارات التبرعات</h2><p class="donation-subtitle">الإشعارات المسجلة في قاعدة البيانات.</p></div><button class="btn btn-secondary btn-small" id="refreshDonationAlertsBtn" type="button">تحديث الإشعارات</button></div>
       <div class="donation-filter"><select id="notificationProjectFilter"><option value="">كل المشاريع</option></select><select id="notificationReadFilter"><option value="">كل الإشعارات</option><option value="false">غير مقروءة</option><option value="true">مقروءة</option></select><button class="btn btn-secondary" id="applyNotificationFiltersBtn" type="button">تصفية</button></div>
-      <div class="donation-receipts-heading"><h3>إيصالات التحويل</h3><p class="donation-subtitle">تظهر الإيصالات هنا كمعاينة مباشرة داخل لوحة الإدارة، ولا تُعرض للزوار.</p></div>
+      <div class="donation-receipts-heading"><h3>إيصالات التحويل</h3><p class="donation-subtitle">تظهر الإيصالات كإشعارات مختصرة، ويمكن عرض الإيصال عند الضغط على زر عرض الإشعار.</p></div>
       <div id="donationNotificationProofs"><div class="donation-empty">جارٍ تحميل إيصالات التحويل...</div></div>
       <div class="donation-receipts-heading"><h3>الإشعارات</h3></div>
       <div id="donationNotificationsList"><div class="donation-empty">جارٍ تحميل الإشعارات...</div></div>
@@ -1990,6 +2007,81 @@ async function reviewDonation(donation, action) {
   }
 }
 
+function getDonationDetailModal() {
+  let modal = $("donationDetailModal");
+  if (modal) return modal;
+
+  modal = document.createElement("div");
+  modal.id = "donationDetailModal";
+  modal.className = "donation-detail-modal";
+  modal.innerHTML = `
+    <div class="donation-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="donationDetailTitle">
+      <button type="button" class="donation-detail-close" aria-label="إغلاق">×</button>
+      <h3 class="donation-detail-title" id="donationDetailTitle">التفاصيل</h3>
+      <div class="donation-detail-content" id="donationDetailContent"></div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  const close = () => {
+    modal.classList.remove("open");
+    $("donationDetailContent").replaceChildren();
+  };
+  modal.querySelector(".donation-detail-close").addEventListener("click", close);
+  modal.addEventListener("click", event => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("open")) close();
+  });
+  return modal;
+}
+
+function openDonationDetail(title, contentNode) {
+  const modal = getDonationDetailModal();
+  $("donationDetailTitle").textContent = title || "التفاصيل";
+  const content = $("donationDetailContent");
+  content.replaceChildren(contentNode);
+  modal.classList.add("open");
+  modal.querySelector(".donation-detail-close").focus();
+}
+
+async function showDonationReceipt(donation) {
+  const content = document.createElement("div");
+  content.textContent = "جارٍ تجهيز معاينة الإيصال...";
+  openDonationDetail("إيصال التحويل — " + (donation.donor_name || "متبرع"), content);
+
+  try {
+    const { data: signed, error } = await supabaseClient.storage
+      .from("donation-proofs")
+      .createSignedUrl(donation.proof_storage_path, 60);
+    if (error) throw error;
+    if (!signed?.signedUrl) throw new Error("تعذر إنشاء معاينة مؤقتة للإيصال");
+
+    content.replaceChildren();
+    const isPdf = /\.pdf$/i.test(donation.proof_storage_path || "");
+    if (isPdf) {
+      const preview = document.createElement("iframe");
+      preview.className = "donation-receipt-pdf";
+      preview.src = signed.signedUrl;
+      preview.title = "معاينة إيصال التحويل";
+      preview.referrerPolicy = "no-referrer";
+      content.appendChild(preview);
+    } else {
+      const preview = document.createElement("img");
+      preview.className = "donation-receipt-preview";
+      preview.src = signed.signedUrl;
+      preview.alt = "إيصال التحويل المرفوع من " + (donation.donor_name || "المتبرع");
+      preview.referrerPolicy = "no-referrer";
+      preview.addEventListener("error", () => {
+        content.textContent = "تعذر تحميل صورة الإيصال. تحقق من صلاحية الملف وسياسة التخزين.";
+      }, { once: true });
+      content.appendChild(preview);
+    }
+  } catch (error) {
+    content.textContent = "تعذر عرض الإيصال: " + (error.message || "خطأ غير معروف");
+  }
+}
+
 async function loadDonationNotificationProofs() {
   const container = $("donationNotificationProofs");
   if (!container) return;
@@ -2026,19 +2118,16 @@ async function loadDonationNotificationProofs() {
       (donationProjectsCache || []).map(project => [project.id, donationProjectLabel(project)])
     );
 
-    for (const donation of data) {
+    data.forEach(donation => {
       const card = document.createElement("article");
       card.className = "donation-receipt-card";
 
-      const heading = document.createElement("strong");
-      heading.textContent = donation.donor_name || "متبرع";
       const meta = document.createElement("div");
       meta.className = "donation-receipt-meta";
-
       const project = document.createElement("span");
       project.textContent = "المشروع: " + (projectMap.get(donation.project_id) || "—");
       const amount = document.createElement("span");
-      amount.textContent = "المبلغ المرسل: " + donationFormatAmount(donation.donor_amount) + " " + (donation.donor_currency || "SDG");
+      amount.textContent = "المبلغ المرسل: " + donationFormatAmount(donation.donor_amount);
       const status = document.createElement("span");
       status.textContent = "الحالة: " + (donation.status === "pending" ? "قيد المراجعة" : donation.status === "confirmed" ? "مؤكد" : "مرفوض");
       const date = document.createElement("span");
@@ -2046,53 +2135,19 @@ async function loadDonationNotificationProofs() {
         ? new Date(donation.created_at).toLocaleString(currentLanguage === "ar" ? "ar" : "en")
         : "—";
       meta.append(project, amount, status, date);
-      card.append(heading, meta);
 
-      const previewMessage = document.createElement("div");
-      previewMessage.className = "donation-empty";
-      previewMessage.textContent = "جارٍ تجهيز معاينة الإيصال...";
-      card.appendChild(previewMessage);
+      const actions = document.createElement("div");
+      actions.className = "donation-alert-actions";
+      const view = document.createElement("button");
+      view.type = "button";
+      view.className = "btn btn-primary btn-small";
+      view.textContent = currentLanguage === "en" ? "View receipt" : "عرض الإشعار";
+      view.addEventListener("click", () => showDonationReceipt(donation));
+      actions.appendChild(view);
+
+      card.append(meta, actions);
       container.appendChild(card);
-
-      try {
-        // The bucket remains private. This short-lived URL is assigned only to an
-        // inline preview element; it is never presented as a clickable link.
-        const { data: signed, error: signedError } = await supabaseClient.storage
-          .from("donation-proofs")
-          .createSignedUrl(donation.proof_storage_path, 60);
-        if (signedError) throw signedError;
-        if (!signed?.signedUrl) throw new Error("تعذر إنشاء معاينة مؤقتة للإيصال");
-
-        previewMessage.remove();
-        const isPdf = /\.pdf$/i.test(donation.proof_storage_path);
-        if (isPdf) {
-          const preview = document.createElement("iframe");
-          preview.className = "donation-receipt-pdf";
-          preview.src = signed.signedUrl;
-          preview.title = "معاينة إيصال التحويل";
-          preview.loading = "lazy";
-          preview.referrerPolicy = "no-referrer";
-          card.appendChild(preview);
-        } else {
-          const preview = document.createElement("img");
-          preview.className = "donation-receipt-preview";
-          preview.src = signed.signedUrl;
-          preview.alt = "إيصال التحويل المرفوع من " + (donation.donor_name || "المتبرع");
-          preview.loading = "lazy";
-          preview.decoding = "async";
-          preview.addEventListener("error", () => {
-            const errorText = document.createElement("div");
-            errorText.className = "donation-receipt-error";
-            errorText.textContent = "تعذر تحميل صورة الإيصال. تحقق من صلاحية الملف وسياسة التخزين.";
-            preview.replaceWith(errorText);
-          }, { once: true });
-          card.appendChild(preview);
-        }
-      } catch (previewError) {
-        previewMessage.className = "donation-receipt-error";
-        previewMessage.textContent = "تعذر عرض الإيصال: " + (previewError.message || "خطأ غير معروف");
-      }
-    }
+    });
   } catch (error) {
     console.error("Load donation receipt previews:", error);
     container.replaceChildren();
@@ -2119,23 +2174,71 @@ async function loadDonationNotifications() {
     if (error) throw error;
     list.replaceChildren();
     if (!data?.length) {
-      const empty = document.createElement("div"); empty.className = "donation-empty"; empty.textContent = "لا توجد إشعارات مطابقة."; list.appendChild(empty); return;
+      const empty = document.createElement("div");
+      empty.className = "donation-empty";
+      empty.textContent = "لا توجد إشعارات مطابقة.";
+      list.appendChild(empty);
+      return;
     }
+
     data.forEach(notification => {
-      const item = document.createElement("div"); item.className = "donation-notice-item";
-      const title = document.createElement("strong"); title.textContent = currentLanguage === "en" ? (notification.title_en || notification.title_ar) : notification.title_ar;
-      const message = document.createElement("p"); message.textContent = currentLanguage === "en" ? (notification.message_en || notification.message_ar || "") : (notification.message_ar || notification.message_en || "");
-      const meta = document.createElement("small"); meta.textContent = (notification.created_at ? new Date(notification.created_at).toLocaleString(currentLanguage === "ar" ? "ar" : "en") : "") + " · " + (notification.is_read ? "مقروء" : "غير مقروء");
-      item.append(title, message, meta);
+      const item = document.createElement("div");
+      item.className = "donation-notice-item";
+
+      const titleText = currentLanguage === "en"
+        ? (notification.title_en || notification.title_ar)
+        : (notification.title_ar || notification.title_en);
+      const messageText = currentLanguage === "en"
+        ? (notification.message_en || notification.message_ar || "")
+        : (notification.message_ar || notification.message_en || "");
+
+      const title = document.createElement("strong");
+      title.textContent = titleText || "إشعار تبرع";
+
+      const summary = document.createElement("p");
+      summary.className = "donation-notice-summary";
+      summary.textContent = messageText;
+
+      const meta = document.createElement("small");
+      meta.textContent = (notification.created_at
+        ? new Date(notification.created_at).toLocaleString(currentLanguage === "ar" ? "ar" : "en")
+        : "") + " · " + (notification.is_read ? "مقروء" : "غير مقروء");
+
+      const actions = document.createElement("div");
+      actions.className = "donation-alert-actions";
+
+      const view = document.createElement("button");
+      view.type = "button";
+      view.className = "btn btn-primary btn-small";
+      view.textContent = currentLanguage === "en" ? "View notification" : "عرض الإشعار";
+      view.addEventListener("click", () => {
+        const detail = document.createElement("div");
+        const message = document.createElement("p");
+        message.textContent = messageText || "—";
+        const detailMeta = document.createElement("small");
+        detailMeta.textContent = meta.textContent;
+        detail.append(message, detailMeta);
+        openDonationDetail(titleText || "إشعار تبرع", detail);
+      });
+      actions.appendChild(view);
+
       if (!notification.is_read) {
-        const mark = document.createElement("button"); mark.type = "button"; mark.className = "btn btn-secondary btn-small"; mark.style.marginTop = "10px"; mark.textContent = "تحديد كمقروء";
+        const mark = document.createElement("button");
+        mark.type = "button";
+        mark.className = "btn btn-secondary btn-small";
+        mark.textContent = currentLanguage === "en" ? "Mark as read" : "تحديد كمقروء";
         mark.addEventListener("click", async () => {
-          const { error: updateError } = await supabaseClient.from("donation_notifications").update({ is_read: true }).eq("id", notification.id);
+          const { error: updateError } = await supabaseClient
+            .from("donation_notifications")
+            .update({ is_read: true })
+            .eq("id", notification.id);
           if (updateError) return showNotice(updateError.message, "error");
           await loadDonationNotifications();
         });
-        item.appendChild(mark);
+        actions.appendChild(mark);
       }
+
+      item.append(title, summary, meta, actions);
       list.appendChild(item);
     });
   } catch (error) {
