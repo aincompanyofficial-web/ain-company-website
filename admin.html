@@ -1823,12 +1823,51 @@ function renderDonationCategories() {
     donationAddCell(row, category.name_en || "—");
     donationAddCell(row, category.is_active ? "مفعّل" : "متوقف");
     const cell = document.createElement("td");
+    const actions = document.createElement("div");
+    actions.style.display = "flex";
+    actions.style.gap = "6px";
+    actions.style.flexWrap = "wrap";
+
     const toggle = document.createElement("button");
     toggle.className = "btn btn-secondary btn-small";
     toggle.textContent = category.is_active ? "إيقاف" : "تفعيل";
     toggle.addEventListener("click", () => toggleDonationCategory(category));
-    cell.appendChild(toggle); row.appendChild(cell); tbody.appendChild(row);
+
+    const remove = document.createElement("button");
+    remove.className = "btn btn-danger btn-small";
+    remove.textContent = "حذف";
+    remove.title = "حذف التصنيف";
+    remove.addEventListener("click", () => deleteDonationCategory(category));
+
+    actions.append(toggle, remove);
+    cell.appendChild(actions); row.appendChild(cell); tbody.appendChild(row);
   });
+}
+
+async function deleteDonationCategory(category) {
+  const confirmed = confirm(`هل أنت متأكد من حذف التصنيف "${category.name_ar}"؟ لا يمكن التراجع عن هذا الإجراء.`);
+  if (!confirmed) return;
+
+  // Prevent deletion when any donation project still uses this category.
+  const { data: linkedProjects, error: checkError } = await supabaseClient
+    .from("donation_projects")
+    .select("id")
+    .eq("category_id", category.id)
+    .limit(1);
+
+  if (checkError) return showNotice("تعذر التحقق من ارتباط التصنيف بالمشاريع: " + checkError.message, "error");
+  if (linkedProjects && linkedProjects.length) {
+    return showNotice("لا يمكن حذف هذا التصنيف لأنه مرتبط بمشروع تبرع. أوقفه بدلاً من حذفه أو غيّر تصنيف المشروع أولاً.", "error");
+  }
+
+  const { error } = await supabaseClient
+    .from("donation_categories")
+    .delete()
+    .eq("id", category.id);
+
+  if (error) return showNotice("تعذر حذف التصنيف: " + error.message, "error");
+  showNotice("تم حذف التصنيف بنجاح");
+  await loadDonationCategories();
 }
 
 async function toggleDonationCategory(category) {
