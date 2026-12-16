@@ -12,6 +12,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+/* Keep the admin interface hidden until Supabase confirms the administrator session. */
+body{visibility:hidden}
+
  :root {
   --primary:#164b83;
   --primary-dark:#10365f;
@@ -1150,10 +1153,12 @@ async function checkAdmin() {
 
   if (error || !data.user || data.user.id !== ADMIN_ID) {
     await supabaseClient.auth.signOut();
-    window.location.replace("admin-login.html");
+    window.location.replace("login.html");
     return false;
   }
 
+  // Reveal the dashboard only after the authenticated user is verified as the designated admin.
+  document.body.style.visibility = "visible";
   return true;
 }
 
