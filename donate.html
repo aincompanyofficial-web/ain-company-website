@@ -142,6 +142,13 @@ footer{background:#202c25;color:#fff;padding:30px 0 16px}.foot{display:flex;just
 .amount-presets{display:flex;gap:8px;flex-wrap:wrap}.amount-presets button{padding:7px 13px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:9px;font-size:11px;font-weight:800}
 .payment-box{border:1px dashed var(--border);border-radius:12px;padding:14px;background:var(--surface2);margin:5px 0 15px}
 .payment-box strong{font-size:12px;display:block;margin-bottom:4px}.payment-box p{font-size:11px;color:var(--muted)}
+.payment-method-list{display:grid;gap:10px;margin-top:12px}
+.payment-method-card{border:1px solid var(--border);border-radius:11px;padding:12px;background:var(--surface);display:grid;gap:7px}
+.payment-method-card.selected{border-color:var(--teal);box-shadow:0 0 0 2px #087d9118}
+.payment-method-head{display:flex;align-items:center;gap:8px;font-weight:800}
+.payment-method-card p{margin:0;overflow-wrap:anywhere}
+.payment-method-copy{justify-self:start;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--text);padding:6px 10px;font-size:11px;cursor:pointer}
+.payment-method-empty{padding:10px;border-radius:9px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.9}
 .hint{font-size:10px;color:var(--muted);margin-top:5px}.submit{width:100%;border:0;margin-top:6px}.submit:disabled{opacity:.65;cursor:wait}
 .notice{font-size:10px;color:var(--muted);line-height:1.9;margin-top:12px}
 .toast{position:fixed;bottom:22px;inset-inline:20px;margin:auto;width:fit-content;max-width:90%;background:#17251f;color:white;padding:12px 18px;border-radius:10px;font-size:12px;z-index:200;display:none;text-align:center}
@@ -208,7 +215,7 @@ footer{background:#202c25;color:#fff;padding:30px 0 16px}.foot{display:flex;just
 <div class="field full"><label data-ar="مبالغ مقترحة (جنيه سوداني)" data-en="Suggested amounts (SDG)">مبالغ مقترحة (جنيه سوداني)</label><div class="amount-presets"><button type="button" data-amount="5000">5,000</button><button type="button" data-amount="10000">10,000</button><button type="button" data-amount="25000">25,000</button><button type="button" data-amount="50000">50,000</button></div></div>
 <div class="field full"><label for="proof" data-ar="إشعار التحويل (إجباري)" data-en="Transfer receipt (required)">إشعار التحويل (إجباري)</label><input id="proof" name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><span class="hint" data-ar="ارفق صورة أو ملف PDF لإشعار التحويل. الحد الأقصى 10 ميجابايت." data-en="Attach a transfer receipt image or PDF. Maximum size: 10 MB.">ارفق صورة أو ملف PDF لإشعار التحويل. الحد الأقصى 10 ميجابايت.</span></div>
 </div>
-<div class="payment-box"><strong data-ar="بيانات التحويل" data-en="Transfer details">بيانات التحويل</strong><p data-ar="ستظهر بيانات الحساب المعتمدة هنا بعد إضافتها من لوحة الإدارة. لا تحوّل إلى أي حساب قبل التأكد من بياناته." data-en="Verified account details will appear here once added by the admin. Do not transfer before checking the account information.">ستظهر بيانات الحساب المعتمدة هنا بعد إضافتها من لوحة الإدارة. لا تحوّل إلى أي حساب قبل التأكد من بياناته.</p></div>
+<div class="payment-box"><strong data-ar="بيانات التحويل" data-en="Transfer details">بيانات التحويل</strong><div id="paymentMethodsContent" aria-live="polite"><p>Loading...</p></div></div>
 <button class="btn primary submit" id="submitDonation" type="submit" data-ar="إرسال بيانات المساهمة" data-en="Submit contribution details">إرسال بيانات المساهمة</button>
 <p class="notice" data-ar="لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة." data-en="Your contribution will only be confirmed after the team reviews and approves the transfer receipt.">لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة.</p>
 </form></div></div></div>
@@ -224,12 +231,14 @@ const $ = selector => document.querySelector(selector);
 let currentProject = "", currentProjectEn = "", currentProjectId = "";
 let lang = "ar", isSubmitting = false, toastTimer = null;
 let loadedProjects = [];
+let loadedPaymentMethods = [];
+let selectedPaymentMethodId = "";
 const projectImageIndexes = new Map();
 $("#year").textContent = new Date().getFullYear();
 
 const messages = {
- ar:{missingProject:"هذا المشروع غير مربوط بقاعدة البيانات حتى الآن.",missingKey:"يجب إعداد مفتاح Supabase العام أولاً.",invalidFile:"نوع الملف غير مدعوم. استخدم JPG أو PNG أو WebP أو PDF.",largeFile:"حجم الملف يتجاوز 10 ميجابايت.",sending:"جارٍ إرسال المساهمة...",success:"تم استلام طلب مساهمتك بنجاح. ستتم مراجعته من الإدارة.",failed:"تعذر إرسال المساهمة. حاول مرة أخرى.",invalidData:"يرجى التأكد من صحة البيانات وإرفاق إشعار التحويل.",unavailable:"المشروع غير متاح حالياً لاستقبال المساهمات.",serverError:"حدث خطأ أثناء معالجة الطلب. يرجى المحاولة لاحقاً.",loadError:"تعذر الاتصال بقاعدة البيانات. تحقق من الاتصال وسياسات القراءة العامة."},
- en:{missingProject:"This project is not connected to the database yet.",missingKey:"Please configure the Supabase publishable key first.",invalidFile:"Unsupported file. Use JPG, PNG, WebP or PDF.",largeFile:"The file exceeds the 10 MB limit.",sending:"Submitting your contribution...",success:"Your contribution request was received successfully and will be reviewed.",failed:"Unable to submit your contribution. Please try again.",invalidData:"Please check your information and attach the transfer receipt.",unavailable:"This project is currently unavailable for contributions.",serverError:"An error occurred while processing your request. Please try again.",loadError:"Unable to connect to the database. Check your connection and public read policies."}
+ ar:{paymentLoading:"جارٍ تحميل الحسابات المعتمدة لهذا المشروع...",paymentNone:"لا توجد حسابات بنكية مفعّلة لهذا المشروع حالياً. يرجى التواصل مع الإدارة.",paymentLoadError:"تعذر تحميل بيانات التحويل. يرجى المحاولة لاحقاً أو التواصل مع الإدارة.",choosePayment:"يرجى اختيار الحساب الذي ستُحوّل إليه.",accountOwner:"صاحب الحساب",accountNumber:"رقم الحساب",instructions:"تعليمات التحويل",copy:"نسخ الرقم",copied:"تم نسخ رقم الحساب",copyFailed:"تعذر النسخ، يرجى نسخ الرقم يدوياً.",missingProject:"هذا المشروع غير مربوط بقاعدة البيانات حتى الآن.",missingKey:"يجب إعداد مفتاح Supabase العام أولاً.",invalidFile:"نوع الملف غير مدعوم. استخدم JPG أو PNG أو WebP أو PDF.",largeFile:"حجم الملف يتجاوز 10 ميجابايت.",sending:"جارٍ إرسال المساهمة...",success:"تم استلام طلب مساهمتك بنجاح. ستتم مراجعته من الإدارة.",failed:"تعذر إرسال المساهمة. حاول مرة أخرى.",invalidData:"يرجى التأكد من صحة البيانات وإرفاق إشعار التحويل.",unavailable:"المشروع غير متاح حالياً لاستقبال المساهمات.",serverError:"حدث خطأ أثناء معالجة الطلب. يرجى المحاولة لاحقاً.",loadError:"تعذر الاتصال بقاعدة البيانات. تحقق من الاتصال وسياسات القراءة العامة."},
+ en:{paymentLoading:"Loading verified accounts for this project...",paymentNone:"No active bank accounts are currently available for this project. Please contact the administration.",paymentLoadError:"Unable to load transfer details. Please try again or contact the administration.",choosePayment:"Please select the account you will transfer to.",accountOwner:"Account holder",accountNumber:"Account number",instructions:"Transfer instructions",copy:"Copy number",copied:"Account number copied",copyFailed:"Unable to copy. Please copy the number manually.",missingProject:"This project is not connected to the database yet.",missingKey:"Please configure the Supabase publishable key first.",invalidFile:"Unsupported file. Use JPG, PNG, WebP or PDF.",largeFile:"The file exceeds the 10 MB limit.",sending:"Submitting your contribution...",success:"Your contribution request was received successfully and will be reviewed.",failed:"Unable to submit your contribution. Please try again.",invalidData:"Please check your information and attach the transfer receipt.",unavailable:"This project is currently unavailable for contributions.",serverError:"An error occurred while processing your request. Please try again.",loadError:"Unable to connect to the database. Check your connection and public read policies."}
 };
 function message(key){return messages[lang][key]||key}
 function showToast(text,type=""){const toast=$("#toast");clearTimeout(toastTimer);toast.textContent=text;toast.className=`toast show ${type}`;toastTimer=setTimeout(()=>toast.className="toast",4500)}
@@ -350,11 +359,41 @@ async function loadDonationProjects(){
   button.dataset.projectId
  );
 });
+function renderPaymentMethods(){
+ const container=$("#paymentMethodsContent");if(!container)return;
+ if(!loadedPaymentMethods.length){container.innerHTML='<p class="payment-method-empty">'+escapeHTML(message("paymentNone"))+'</p>';return;}
+ container.innerHTML='<div class="payment-method-list">'+loadedPaymentMethods.map(method=>{
+  const checked=method.id===selectedPaymentMethodId;
+  const instructions=lang==="ar"?(method.instructions_ar||method.instructions_en):(method.instructions_en||method.instructions_ar);
+  return '<label class="payment-method-card '+(checked?"selected":"")+'">'+
+   '<span class="payment-method-head"><input type="radio" name="donationPaymentMethod" value="'+escapeHTML(method.id)+'" '+(checked?"checked":"")+' required><span>'+escapeHTML(method.bank_name||"")+'</span></span>'+
+   '<p><strong>'+escapeHTML(message("accountOwner"))+':</strong> '+escapeHTML(method.account_holder||"—")+'</p>'+
+   '<p><strong>'+escapeHTML(message("accountNumber"))+':</strong> <bdi>'+escapeHTML(method.account_number||"—")+'</bdi></p>'+
+   (method.account_number?'<button type="button" class="payment-method-copy" data-copy-account="'+escapeHTML(method.account_number)+'">'+escapeHTML(message("copy"))+'</button>':"")+
+   (instructions?'<p><strong>'+escapeHTML(message("instructions"))+':</strong> '+escapeHTML(instructions)+'</p>':"")+
+  '</label>';
+ }).join("")+'</div>';
+ container.querySelectorAll('input[name="donationPaymentMethod"]').forEach(input=>input.addEventListener("change",()=>{selectedPaymentMethodId=input.value;renderPaymentMethods();}));
+ container.querySelectorAll("[data-copy-account]").forEach(button=>button.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(button.dataset.copyAccount);showToast(message("copied"),"success");}
+  catch(error){showToast(message("copyFailed"),"error");}
+ }));
+}
+async function loadDonationPaymentMethods(projectId){
+ const container=$("#paymentMethodsContent");loadedPaymentMethods=[];selectedPaymentMethodId="";
+ if(container)container.innerHTML='<p>'+escapeHTML(message("paymentLoading"))+'</p>';
+ try{
+  const rows=await supabasePublicGet('donation_payment_methods?select=id,project_id,bank_name,account_holder,account_number,account_currency,instructions_ar,instructions_en,display_order&project_id=eq.'+encodeURIComponent(projectId)+'&is_active=eq.true&order=display_order.asc');
+  loadedPaymentMethods=rows.filter(row=>row.project_id===projectId);
+  selectedPaymentMethodId=loadedPaymentMethods[0]?.id||"";renderPaymentMethods();
+ }catch(error){console.error("Loading donation payment methods failed:",error);if(container)container.innerHTML='<p class="payment-method-empty">'+escapeHTML(message("paymentLoadError"))+'</p>';}
+}
 function openDonation(ar,en,projectId){
  if(isSubmitting)return;
  currentProject=ar||"";currentProjectEn=en||"";currentProjectId=projectId||"";
  $("#selectedProject").textContent=lang==="ar"?currentProject:currentProjectEn;
  $("#donationModal").classList.add("open");document.body.style.overflow="hidden";
+ loadDonationPaymentMethods(currentProjectId);
  setTimeout(()=>$("#donorName").focus(),100);
 }
 function closeDonation(){
@@ -378,13 +417,14 @@ $("#donationForm").addEventListener("submit",async event=>{
  const form=event.currentTarget,submitButton=$("#submitDonation");
  if(!form.reportValidity())return;
  if(!currentProjectId){showToast(message("missingProject"),"error");return}
+ if(!selectedPaymentMethodId||!loadedPaymentMethods.some(method=>method.id===selectedPaymentMethodId)){showToast(message("choosePayment"),"error");return}
  if(!SUPABASE_PUBLISHABLE_KEY||SUPABASE_PUBLISHABLE_KEY.startsWith("sb_secret_")){showToast(message("missingKey"),"error");return}
  const donorName=$("#donorName").value.trim(),donorPhone=$("#donorPhone").value.trim();
  const amount=Number($("#donationAmount").value),proof=$("#proof").files[0];
  if(!donorName||donorName.length>150||!Number.isFinite(amount)||amount<=0){showToast(message("invalidData"),"error");return}
  if(!validateProof(proof))return;
  const formData=new FormData();
- formData.set("project_id",currentProjectId);formData.set("donor_name",donorName);
+ formData.set("project_id",currentProjectId);formData.set("payment_method_id",selectedPaymentMethodId);formData.set("donor_name",donorName);
  formData.set("donor_amount",String(amount));formData.set("proof",proof);
  if(donorPhone)formData.set("donor_phone",donorPhone);
  isSubmitting=true;submitButton.disabled=true;
@@ -419,6 +459,7 @@ $("#langBtn").addEventListener("click",()=>{
   if(element.tagName==="H1")element.innerHTML=value;else element.textContent=value;
  });
  $("#selectedProject").textContent=english?currentProjectEn:currentProject;
+ if($("#donationModal").classList.contains("open"))renderPaymentMethods();
  if(!isSubmitting)$("#submitDonation").textContent=english?"Submit contribution details":"إرسال بيانات المساهمة";
  renderProjects(loadedProjects);
  if(!$("#projectsError").hidden)$("#projectsErrorMessage").textContent=message("loadError");
