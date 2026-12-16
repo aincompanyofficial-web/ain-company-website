@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -380,6 +380,46 @@ html[dir="ltr"] .main {
     right: auto;
   }
 }
+
+
+/* ===== DONATIONS ADMIN - REFINED UI ===== */
+.donation-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}
+.donation-tab{border:1px solid var(--border);background:var(--white);color:var(--text);padding:10px 15px;border-radius:11px;cursor:pointer;font:inherit;font-weight:700;transition:.2s}
+.donation-tab:hover{border-color:var(--accent);transform:translateY(-1px)}
+.donation-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.donation-pane{display:none}.donation-pane.active{display:block}
+.donation-admin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.donation-admin-stat{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:17px;box-shadow:var(--shadow)}
+.donation-admin-stat small{display:block;color:var(--muted);margin-bottom:8px}.donation-admin-stat strong{font-size:23px;color:var(--primary)}
+.donation-empty{border:1px dashed var(--border);border-radius:13px;padding:28px;text-align:center;color:var(--muted);background:var(--bg);line-height:1.9}
+.donation-warning{padding:13px 15px;border-radius:12px;background:#fff7e6;color:#805400;border:1px solid #f1d79b;margin-bottom:16px;line-height:1.9;font-size:13px}
+.donation-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.donation-form-grid .field{margin:0}.donation-form-grid .field.full{grid-column:1/-1}
+.donation-form-grid select,.donation-filter select{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:9px;background:var(--white);color:var(--text);font:inherit}
+.donation-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.donation-section-title h2{margin:0}.donation-subtitle{font-size:12px;color:var(--muted);line-height:1.8;margin:6px 0 0}
+.donation-inline-note{font-size:12px;color:var(--muted);padding:10px 12px;border-radius:9px;background:var(--bg);line-height:1.8;margin-top:12px}
+.donation-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.donation-table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+.donation-table th,.donation-table td{padding:13px 14px;text-align:right;border-bottom:1px solid var(--border)}
+.donation-table th{background:var(--bg);color:var(--muted);font-weight:700}.donation-table tr:last-child td{border-bottom:0}
+.donation-filter{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin:16px 0}
+.donation-status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#fff4df;color:#946514}
+.donation-status.confirmed{background:#e8f8f1;color:#188453}.donation-status.rejected{background:#fff0f0;color:#b52d2d}
+.donation-receipts-heading{margin:20px 0 8px}
+.donation-receipts-heading h3{margin:0 0 4px;font-size:16px}
+.donation-receipt-card{padding:14px;border:1px solid var(--border);border-radius:12px;margin:12px 0;background:var(--white)}
+.donation-receipt-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;color:var(--muted);font-size:13px}
+.donation-receipt-preview{display:block;width:100%;max-width:760px;max-height:680px;object-fit:contain;object-position:right center;border:1px solid var(--border);border-radius:9px;background:#f5f5f5}
+.donation-receipt-pdf{display:block;width:100%;max-width:900px;height:560px;border:1px solid var(--border);border-radius:9px;background:#fff}
+.donation-receipt-error{color:#b52d2d;font-size:13px;margin-top:8px}
+.donation-notice-item{padding:14px;border:1px solid var(--border);border-radius:11px;margin-top:10px;background:var(--white)}
+.donation-notice-item strong{display:block;margin-bottom:5px}.donation-notice-item small{color:var(--muted)}
+@media(max-width:850px){.donation-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.donation-form-grid{grid-template-columns:1fr}.donation-form-grid .field.full{grid-column:auto}.donation-admin-grid{grid-template-columns:1fr 1fr}.donation-tab{flex:1 1 calc(50% - 9px)}.donation-filter{grid-template-columns:1fr}}
+body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select{background:#253344;color:#fff;border-color:var(--border)}
+
+
 </style>
 </head>
 
@@ -404,6 +444,7 @@ html[dir="ltr"] .main {
   <button class="nav-btn" data-view="hero">◈ الواجهة الرئيسية</button>
   <button class="nav-btn" data-view="about">▣ عن الشركة</button>
   <button class="nav-btn" data-view="projects">▤ إدارة المشاريع</button>
+  <button class="nav-btn" data-view="donations">♥ إدارة التبرعات</button>
 
   <div class="sidebar-bottom">
     <button class="logout" id="logoutBtn">↪ تسجيل الخروج</button>
@@ -590,6 +631,214 @@ html[dir="ltr"] .main {
 
 </section>
 
+<!-- DONATIONS ADMIN -->
+<section class="view" id="view-donations">
+   
+  <div class="donation-admin-grid">
+    <div class="donation-admin-stat"><small>إجمالي التبرعات المؤكدة</small><strong id="donationConfirmedTotal">—</strong></div>
+    <div class="donation-admin-stat"><small>طلبات قيد المراجعة</small><strong id="donationPendingCount">—</strong></div>
+    <div class="donation-admin-stat"><small>عدد المتبرعين</small><strong id="donationDonorCount">—</strong></div>
+    <div class="donation-admin-stat"><small>مشاريع التبرع المنشورة</small><strong id="donationActiveProjects">—</strong></div>
+  </div>
+  <div class="donation-tabs" role="tablist" aria-label="إدارة التبرعات">
+    <button class="donation-tab active" type="button" data-donation-tab="donation-projects">مشاريع التبرع</button>
+    <button class="donation-tab" type="button" data-donation-tab="donation-categories">التصنيفات</button>
+    <button class="donation-tab" type="button" data-donation-tab="donation-payments">الحسابات البنكية</button>
+    <button class="donation-tab" type="button" data-donation-tab="donation-records">طلبات التبرع</button>
+    <button class="donation-tab" type="button" data-donation-tab="donation-alerts">الإشعارات</button>
+  </div>
+
+  <div class="donation-pane active" id="donation-projects">
+    <div class="panel">
+      <div class="donation-section-title"><div><h2>إضافة مشروع تبرع</h2><p class="donation-subtitle">يحفظ المشروع والهدف المالي معاً في عملية واحدة آمنة.</p></div></div>
+      
+<form id="donationProjectForm">
+  <div class="donation-form-grid">
+
+    <div class="field">
+      <label for="donationProjectName">اسم المشروع</label>
+      <input
+        id="donationProjectName"
+        type="text"
+        placeholder="مثال: دعم الأسر المتعففة"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label for="donationProjectCategory">التصنيف</label>
+      <select id="donationProjectCategory">
+        <option value="">اختر التصنيف</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="donationProjectGoal">الهدف المالي (SDG)</label>
+      <input
+        id="donationProjectGoal"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder="أدخل المبلغ المستهدف"
+        required
+      >
+    </div>
+
+    <div class="field">
+      <label>عملة الهدف</label>
+      <input type="text" value="SDG" readonly>
+    </div>
+
+    <div class="field full">
+      <label for="donationProjectDescription">وصف المشروع</label>
+      <textarea
+        id="donationProjectDescription"
+        placeholder="اكتب تفاصيل المشروع وهدفه"
+      ></textarea>
+    </div>
+
+    <div class="field full">
+      <label for="donationProjectMedia">صور المشروع</label>
+      <input
+        id="donationProjectMedia"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+      >
+      <p class="donation-subtitle">
+        يمكن إضافة أكثر من صورة للمشروع.
+      </p>
+    </div>
+
+    <div class="field">
+      <label for="donationGoalBehavior">عند بلوغ الهدف</label>
+      <select id="donationGoalBehavior">
+        <option value="pending">يستمر حتى قرار الإدارة</option>
+        <option value="stop">إيقاف استقبال التبرعات</option>
+        <option value="continue">يستمر استقبال التبرعات</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>حالة النشر</label>
+      <label class="check-row">
+        <input id="donationProjectPublish" type="checkbox">
+        نشر المشروع بعد الحفظ
+      </label>
+    </div>
+
+  </div>
+
+  <div class="donation-inline-note">
+    المبلغ المحصل لن يُكتب يدوياً؛ سيُحتسب لاحقاً من التبرعات المؤكدة المرتبطة بهذا المشروع فقط.
+  </div>
+
+  <br>
+
+  <button class="btn btn-primary" id="saveDonationProjectBtn" type="submit">حفظ مشروع التبرع</button>
+</form>
+
+    </div>
+     
+<div class="panel">
+  <div class="donation-section-title">
+    <div>
+      <h2>مشاريع التبرع الحالية</h2>
+      <p class="donation-subtitle">عرض المشاريع وتصنيفاتها وأهدافها وحالة استقبال التبرعات.</p>
+    </div>
+    <button class="btn btn-secondary btn-small" type="button" id="refreshDonationProjectsBtn">
+      تحديث
+    </button>
+  </div>
+
+  <div class="donation-table-wrap">
+    <table class="donation-table">
+      <thead>
+        <tr>
+          <th>المشروع</th>
+          <th>التصنيف</th>
+          <th>الهدف (SDG)</th>
+          <th>حالة النشر</th>
+          <th>استقبال التبرعات</th>
+        </tr>
+      </thead>
+      <tbody id="donationProjectsTableBody">
+        <tr>
+          <td colspan="5" class="empty">جارٍ تحميل مشاريع التبرع...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="donation-inline-note">
+    هذه المشاريع مستقلة عن مشاريع الشركة الموجودة في جدول projects.
+    جميع الأهداف بالجنيه السوداني SDG.
+  </div>
+</div>
+
+  </div>
+
+  <div class="donation-pane" id="donation-categories">
+    <div class="panel">
+      <div class="donation-section-title"><div><h2>إضافة تصنيف</h2><p class="donation-subtitle">يمكن تفعيل التصنيف أو إيقافه. التصنيفات المرتبطة بمشاريع لا تُحذف.</p></div></div>
+      <form id="donationCategoryForm">
+        <div class="donation-form-grid">
+          <div class="field"><label for="donationCategoryAr">اسم التصنيف بالعربية</label><input id="donationCategoryAr" maxlength="120" required placeholder="مثال: التعليم"></div>
+          <div class="field"><label for="donationCategoryEn">اسم التصنيف بالإنجليزية (اختياري)</label><input id="donationCategoryEn" maxlength="120" placeholder="Education"></div>
+        </div>
+        <br><button class="btn btn-primary" type="submit">إضافة التصنيف</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="donation-section-title"><div><h2>التصنيفات المسجلة</h2></div><button class="btn btn-secondary btn-small" id="refreshDonationCategoriesBtn" type="button">تحديث</button></div>
+      <div class="donation-table-wrap"><table class="donation-table"><thead><tr><th>التصنيف</th><th>الاسم الإنجليزي</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="donationCategoriesTableBody"><tr><td colspan="4" class="empty">جارٍ التحميل...</td></tr></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="donation-pane" id="donation-payments">
+    <div class="panel">
+      <div class="donation-section-title"><div><h2 id="paymentFormHeading">إضافة حساب بنكي لمشروع</h2><p class="donation-subtitle">كل حساب مرتبط بمشروع واحد، والعملة المعتمدة SDG فقط.</p></div></div>
+      <form id="donationPaymentForm">
+        <input type="hidden" id="paymentMethodId">
+        <div class="donation-form-grid">
+          <div class="field full"><label for="paymentProject">مشروع التبرع المرتبط بالحساب</label><select id="paymentProject" required><option value="">اختر مشروع التبرع</option></select></div>
+          <div class="field"><label for="paymentBank">اسم البنك</label><input id="paymentBank" maxlength="160" required></div>
+          <div class="field"><label for="paymentOwner">اسم صاحب الحساب</label><input id="paymentOwner" maxlength="160" required></div>
+          <div class="field"><label for="paymentAccountNumber">رقم الحساب (اختياري)</label><input id="paymentAccountNumber" maxlength="100"></div>
+          <div class="field"><label>العملة</label><input value="SDG — جنيه سوداني" readonly></div>
+          <div class="field full"><label for="paymentInstructionsAr">تعليمات التحويل بالعربية</label><textarea id="paymentInstructionsAr" maxlength="2000"></textarea></div>
+          <div class="field full"><label for="paymentInstructionsEn">تعليمات التحويل بالإنجليزية (اختياري)</label><textarea id="paymentInstructionsEn" maxlength="2000"></textarea></div>
+          <div class="field"><label for="paymentDisplayOrder">ترتيب العرض</label><input id="paymentDisplayOrder" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label class="check-row"><input id="paymentIsActive" type="checkbox" checked> تفعيل هذا الحساب لاستقبال التبرعات</label></div>
+        </div>
+        <div class="actions"><button class="btn btn-primary" id="savePaymentMethodBtn" type="submit">حفظ الحساب البنكي</button><button class="btn btn-secondary" id="cancelPaymentEditBtn" type="button" hidden>إلغاء التعديل</button></div>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="donation-section-title"><div><h2>الحسابات البنكية المسجلة</h2></div><button class="btn btn-secondary btn-small" id="refreshDonationPaymentsBtn" type="button">تحديث</button></div>
+      <div class="donation-table-wrap"><table class="donation-table"><thead><tr><th>البنك</th><th>صاحب الحساب</th><th>رقم الحساب</th><th>المشروع</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="donationPaymentsTableBody"><tr><td colspan="6" class="empty">جارٍ التحميل...</td></tr></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="donation-pane" id="donation-records">
+    <div class="panel"><div class="donation-section-title"><div><h2>طلبات التبرع</h2><p class="donation-subtitle">افحص التحويل من البنك قبل التأكيد. تظهر معاينات الإيصالات داخل قسم الإشعارات للمدير فقط.</p></div><button class="btn btn-secondary btn-small" id="refreshDonationsBtn" type="button">تحديث الطلبات</button></div>
+      <div class="donation-filter"><select id="donationProjectFilter"><option value="">كل مشاريع التبرع</option></select><select id="donationStatusFilter"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="confirmed">مؤكد</option><option value="rejected">مرفوض</option></select><button class="btn btn-secondary" id="applyDonationFiltersBtn" type="button">تصفية</button></div>
+      <div class="donation-table-wrap"><table class="donation-table"><thead><tr><th>المتبرع</th><th>المشروع</th><th>المبلغ المرسل</th><th>المبلغ المستلم</th><th>التاريخ</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="donationRecordsTableBody"><tr><td colspan="7" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody></table></div>
+      <div class="donation-inline-note">عند التأكيد أدخل المبلغ الذي وصل فعلياً إلى الحساب، وليس المبلغ المكتوب على الإيصال إلا إذا تطابق مع التحويل. لا يمكن مراجعة الطلب أكثر من مرة.</div>
+    </div>
+  </div>
+
+  <div class="donation-pane" id="donation-alerts">
+    <div class="panel"><div class="donation-section-title"><div><h2>مركز إشعارات التبرعات</h2><p class="donation-subtitle">الإشعارات المسجلة في قاعدة البيانات.</p></div><button class="btn btn-secondary btn-small" id="refreshDonationAlertsBtn" type="button">تحديث الإشعارات</button></div>
+      <div class="donation-filter"><select id="notificationProjectFilter"><option value="">كل المشاريع</option></select><select id="notificationReadFilter"><option value="">كل الإشعارات</option><option value="false">غير مقروءة</option><option value="true">مقروءة</option></select><button class="btn btn-secondary" id="applyNotificationFiltersBtn" type="button">تصفية</button></div>
+      <div class="donation-receipts-heading"><h3>إيصالات التحويل</h3><p class="donation-subtitle">تظهر الإيصالات هنا كمعاينة مباشرة داخل لوحة الإدارة، ولا تُعرض للزوار.</p></div>
+      <div id="donationNotificationProofs"><div class="donation-empty">جارٍ تحميل إيصالات التحويل...</div></div>
+      <div class="donation-receipts-heading"><h3>الإشعارات</h3></div>
+      <div id="donationNotificationsList"><div class="donation-empty">جارٍ تحميل الإشعارات...</div></div>
+    </div>
+  </div>
+</section>
+
 </main>
 </div>
  
@@ -627,6 +876,28 @@ const translations = {
   "◈ الواجهة الرئيسية": "Main Banner",
   "▣ عن الشركة": "About Company",
   "▤ إدارة المشاريع": "Projects Management",
+  "♥ إدارة التبرعات": "Donations Management",
+  "إدارة التبرعات": "Donations Management",
+  "مشاريع التبرع": "Donation Projects",
+  "التصنيفات": "Categories",
+  "الحسابات البنكية": "Bank Accounts",
+  "طلبات التبرع": "Donation Requests",
+  "الإشعارات": "Notifications",
+  "اسم المشروع": "Project Name",
+  "الهدف المالي": "Funding Goal",
+  "عملة الهدف": "Goal Currency",
+  "وصف المشروع": "Project Description",
+  "صور المشروع": "Project Images",
+  "اسم البنك": "Bank Name",
+  "اسم صاحب الحساب": "Account Holder",
+  "رقم الحساب": "Account Number",
+  "العملة": "Currency",
+  "المتبرع": "Donor",
+  "المبلغ": "Amount",
+  "طريقة الدفع": "Payment Method",
+  "التاريخ": "Date",
+  "الحالة": "Status",
+  "الإجراء": "Action",
   "↪ تسجيل الخروج": "Logout",
   "لوحة التحكم": "Dashboard",
   "إدارة محتوى ومشاريع AIN COMPANY": "Manage AIN COMPANY content and projects",
@@ -701,6 +972,15 @@ const translations = {
   "فشل رفع الملف": "File upload failed",
   "حدث خطأ في الاتصال أثناء رفع الملف": "A connection error occurred during upload.",
   "تعذر تحميل المشاريع": "Unable to load projects",
+  "جارٍ تحميل مشاريع التبرع...": "Loading donation projects...",
+"لا توجد مشاريع تبرع مسجلة حالياً": "No donation projects registered yet.",
+"بدون تصنيف": "Uncategorized",
+"لم يحدد": "Not specified",
+"عملة غير متوقعة": "Unexpected currency",
+"مفعّل": "Enabled",
+"متوقف": "Disabled",
+"منشور": "Published",
+"تعذر تحميل مشاريع التبرع": "Unable to load donation projects",
   "هل أنت متأكد من حذف المشروع": "Are you sure you want to delete this project?"
 };
 
@@ -807,7 +1087,8 @@ function showView(name) {
     home: "لوحة التحكم",
     hero: "إدارة الواجهة الرئيسية",
     about: "إدارة عن الشركة",
-    projects: "إدارة المشاريع"
+    projects: "إدارة المشاريع",
+    donations: "إدارة التبرعات"
   };
 
   $("pageTitle").textContent = tr(titles[name]);
@@ -819,6 +1100,19 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
 
 document.querySelectorAll("[data-goto]").forEach(btn => {
   btn.addEventListener("click", () => showView(btn.dataset.goto));
+});
+
+// ===== DONATIONS ADMIN TABS =====
+document.querySelectorAll("[data-donation-tab]").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll("[data-donation-tab]").forEach(item => item.classList.toggle("active", item === tab));
+    document.querySelectorAll(".donation-pane").forEach(pane => pane.classList.toggle("active", pane.id === tab.dataset.donationTab));
+    const pane = tab.dataset.donationTab;
+    if (pane === "donation-categories") loadDonationCategories();
+    if (pane === "donation-payments") Promise.all([loadDonationProjectsForSelects(), loadDonationPayments()]).catch(e => showNotice(e.message, "error"));
+    if (pane === "donation-records") loadDonationRecords();
+    if (pane === "donation-alerts") loadDonationNotifications();
+  });
 });
 
 // ===== AUTHENTICATION =====
@@ -1395,6 +1689,765 @@ const projectDescription = project.description || "";
   });
 }
 
+// ===== DONATION ADMIN DATA =====
+let donationProjectsCache = [];
+let donationCategoriesCache = [];
+let donationPaymentMethodsCache = [];
+let donationRecordsCache = [];
+
+function donationSetEmpty(tbody, colspan, message) {
+  tbody.replaceChildren();
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
+  cell.colSpan = colspan;
+  cell.className = "empty";
+  cell.textContent = message;
+  row.appendChild(cell);
+  tbody.appendChild(row);
+}
+
+function donationAddCell(row, value) {
+  const cell = document.createElement("td");
+  cell.textContent = value == null || value === "" ? "—" : String(value);
+  row.appendChild(cell);
+  return cell;
+}
+
+function donationFormatAmount(value) {
+  const amount = Number(value);
+  return Number.isFinite(amount)
+    ? new Intl.NumberFormat(currentLanguage === "ar" ? "ar" : "en", { maximumFractionDigits: 2 }).format(amount) + " SDG"
+    : "—";
+}
+
+function donationProjectLabel(project) {
+  return currentLanguage === "en"
+    ? (project.title_en || project.title_ar || "—")
+    : (project.title_ar || project.title_en || "—");
+}
+
+async function loadDonationProjectsForSelects() {
+  const { data, error } = await supabaseClient
+    .from("donation_projects")
+    .select("id,title_ar,title_en,status")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  donationProjectsCache = data || [];
+  ["paymentProject", "donationProjectFilter", "notificationProjectFilter"].forEach(id => {
+    const select = $(id);
+    if (!select) return;
+    const first = select.options[0];
+    select.replaceChildren(first);
+    donationProjectsCache.forEach(project => {
+      const option = document.createElement("option");
+      option.value = project.id;
+      option.textContent = donationProjectLabel(project);
+      select.appendChild(option);
+    });
+  });
+}
+
+async function loadDonationCategories() {
+  const select = $("donationProjectCategory");
+  try {
+    const { data, error } = await supabaseClient
+      .from("donation_categories")
+      .select("id,name_ar,name_en,slug,is_active")
+      .order("name_ar", { ascending: true });
+    if (error) throw error;
+    donationCategoriesCache = data || [];
+
+    if (select) {
+      const selected = select.value;
+      select.replaceChildren();
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = tr("اختر التصنيف");
+      select.appendChild(option);
+      donationCategoriesCache.filter(c => c.is_active).forEach(category => {
+        const item = document.createElement("option");
+        item.value = category.id;
+        item.textContent = currentLanguage === "en" ? (category.name_en || category.name_ar) : category.name_ar;
+        select.appendChild(item);
+      });
+      if (selected) select.value = selected;
+    }
+    renderDonationCategories();
+  } catch (error) {
+    console.error("Load donation categories error:", error);
+    showNotice("تعذر تحميل التصنيفات: " + error.message, "error");
+  }
+}
+
+function renderDonationCategories() {
+  const tbody = $("donationCategoriesTableBody");
+  if (!tbody) return;
+  tbody.replaceChildren();
+  if (!donationCategoriesCache.length) return donationSetEmpty(tbody, 4, "لا توجد تصنيفات مسجلة.");
+  donationCategoriesCache.forEach(category => {
+    const row = document.createElement("tr");
+    donationAddCell(row, category.name_ar);
+    donationAddCell(row, category.name_en || "—");
+    donationAddCell(row, category.is_active ? "مفعّل" : "متوقف");
+    const cell = document.createElement("td");
+    const toggle = document.createElement("button");
+    toggle.className = "btn btn-secondary btn-small";
+    toggle.textContent = category.is_active ? "إيقاف" : "تفعيل";
+    toggle.addEventListener("click", () => toggleDonationCategory(category));
+    cell.appendChild(toggle); row.appendChild(cell); tbody.appendChild(row);
+  });
+}
+
+async function toggleDonationCategory(category) {
+  const { error } = await supabaseClient.from("donation_categories")
+    .update({ is_active: !category.is_active }).eq("id", category.id);
+  if (error) return showNotice(error.message, "error");
+  showNotice("تم تحديث حالة التصنيف");
+  await loadDonationCategories();
+}
+
+$("donationCategoryForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const nameAr = $("donationCategoryAr").value.trim();
+  const nameEn = $("donationCategoryEn").value.trim();
+  if (!nameAr) return showNotice("اسم التصنيف بالعربية مطلوب", "error");
+  const slug = "category-" + crypto.randomUUID();
+  const { error } = await supabaseClient.from("donation_categories").insert({
+    name_ar: nameAr, name_en: nameEn || null, slug, is_active: true
+  });
+  if (error) return showNotice("تعذر إضافة التصنيف: " + error.message, "error");
+  event.target.reset();
+  showNotice("تمت إضافة التصنيف");
+  await loadDonationCategories();
+});
+
+function resetDonationPaymentForm() {
+  $("donationPaymentForm").reset();
+  $("paymentMethodId").value = "";
+  $("paymentDisplayOrder").value = "0";
+  $("paymentIsActive").checked = true;
+  $("paymentFormHeading").textContent = "إضافة حساب بنكي لمشروع";
+  $("savePaymentMethodBtn").textContent = "حفظ الحساب البنكي";
+  $("cancelPaymentEditBtn").hidden = true;
+}
+
+async function loadDonationPayments() {
+  const tbody = $("donationPaymentsTableBody");
+  donationSetEmpty(tbody, 6, "جارٍ تحميل الحسابات...");
+  try {
+    const { data, error } = await supabaseClient.from("donation_payment_methods")
+      .select("id,project_id,bank_name,account_holder,account_number,account_currency,instructions_ar,instructions_en,is_active,display_order")
+      .order("display_order", { ascending: true });
+    if (error) throw error;
+    donationPaymentMethodsCache = data || [];
+    tbody.replaceChildren();
+    if (!donationPaymentMethodsCache.length) return donationSetEmpty(tbody, 6, "لا توجد حسابات بنكية مسجلة.");
+    const projectMap = new Map(donationProjectsCache.map(p => [p.id, donationProjectLabel(p)]));
+    donationPaymentMethodsCache.forEach(method => {
+      const row = document.createElement("tr");
+      donationAddCell(row, method.bank_name);
+      donationAddCell(row, method.account_holder);
+      donationAddCell(row, method.account_number || "—");
+      donationAddCell(row, projectMap.get(method.project_id) || "مشروع غير متاح");
+      donationAddCell(row, method.is_active ? "مفعّل" : "متوقف");
+      const cell = document.createElement("td");
+      const edit = document.createElement("button");
+      edit.className = "btn btn-secondary btn-small"; edit.textContent = "تعديل";
+      edit.addEventListener("click", () => editDonationPayment(method));
+      const toggle = document.createElement("button");
+      toggle.className = "btn btn-secondary btn-small"; toggle.style.marginInlineStart = "6px";
+      toggle.textContent = method.is_active ? "إيقاف" : "تفعيل";
+      toggle.addEventListener("click", () => toggleDonationPayment(method));
+      cell.append(edit, toggle); row.appendChild(cell); tbody.appendChild(row);
+    });
+  } catch (error) {
+    console.error("Load donation payment methods:", error);
+    donationSetEmpty(tbody, 6, "تعذر تحميل الحسابات: " + error.message);
+  }
+}
+
+function editDonationPayment(method) {
+  $("paymentMethodId").value = method.id;
+  $("paymentProject").value = method.project_id;
+  $("paymentBank").value = method.bank_name || "";
+  $("paymentOwner").value = method.account_holder || "";
+  $("paymentAccountNumber").value = method.account_number || "";
+  $("paymentInstructionsAr").value = method.instructions_ar || "";
+  $("paymentInstructionsEn").value = method.instructions_en || "";
+  $("paymentDisplayOrder").value = method.display_order ?? 0;
+  $("paymentIsActive").checked = !!method.is_active;
+  $("paymentFormHeading").textContent = "تعديل الحساب البنكي";
+  $("savePaymentMethodBtn").textContent = "حفظ التعديلات";
+  $("cancelPaymentEditBtn").hidden = false;
+  $("donationPaymentForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function toggleDonationPayment(method) {
+  const { error } = await supabaseClient.from("donation_payment_methods")
+    .update({ is_active: !method.is_active }).eq("id", method.id);
+  if (error) return showNotice(error.message, "error");
+  showNotice("تم تحديث حالة الحساب البنكي");
+  await loadDonationPayments();
+}
+
+$("cancelPaymentEditBtn").addEventListener("click", resetDonationPaymentForm);
+$("donationPaymentForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const projectId = $("paymentProject").value;
+  const bankName = $("paymentBank").value.trim();
+  const accountHolder = $("paymentOwner").value.trim();
+  if (!projectId || !bankName || !accountHolder) return showNotice("حدد المشروع واسم البنك وصاحب الحساب", "error");
+  const payload = {
+    project_id: projectId,
+    bank_name: bankName,
+    account_holder: accountHolder,
+    account_number: $("paymentAccountNumber").value.trim() || null,
+    account_currency: "SDG",
+    instructions_ar: $("paymentInstructionsAr").value.trim() || null,
+    instructions_en: $("paymentInstructionsEn").value.trim() || null,
+    is_active: $("paymentIsActive").checked,
+    display_order: Math.max(0, Number.parseInt($("paymentDisplayOrder").value || "0", 10) || 0)
+  };
+  const id = $("paymentMethodId").value;
+  const result = id
+    ? await supabaseClient.from("donation_payment_methods").update(payload).eq("id", id)
+    : await supabaseClient.from("donation_payment_methods").insert(payload);
+  if (result.error) return showNotice("تعذر حفظ الحساب: " + result.error.message, "error");
+  resetDonationPaymentForm();
+  showNotice(id ? "تم تحديث الحساب البنكي" : "تمت إضافة الحساب البنكي");
+  await loadDonationPayments();
+});
+
+async function loadDonationRecords() {
+  const tbody = $("donationRecordsTableBody");
+  donationSetEmpty(tbody, 7, "جارٍ تحميل الطلبات...");
+  try {
+    let query = supabaseClient.from("donations")
+      .select("id,project_id,payment_method_id,donor_name,donor_phone,donor_amount,donor_currency,proof_storage_path,received_amount,status,created_at")
+      .order("created_at", { ascending: false }).limit(300);
+    const projectId = $("donationProjectFilter").value;
+    const status = $("donationStatusFilter").value;
+    if (projectId) query = query.eq("project_id", projectId);
+    if (status) query = query.eq("status", status);
+    const { data, error } = await query;
+    if (error) throw error;
+    donationRecordsCache = data || [];
+    const projectMap = new Map(donationProjectsCache.map(p => [p.id, donationProjectLabel(p)]));
+    tbody.replaceChildren();
+    if (!donationRecordsCache.length) return donationSetEmpty(tbody, 7, "لا توجد طلبات مطابقة.");
+    donationRecordsCache.forEach(donation => {
+      const row = document.createElement("tr");
+      donationAddCell(row, donation.donor_name);
+      donationAddCell(row, projectMap.get(donation.project_id) || "—");
+      donationAddCell(row, donationFormatAmount(donation.donor_amount));
+      donationAddCell(row, donation.received_amount == null ? "—" : donationFormatAmount(donation.received_amount));
+      donationAddCell(row, donation.created_at ? new Date(donation.created_at).toLocaleString(currentLanguage === "ar" ? "ar" : "en") : "—");
+      const statusCell = donationAddCell(row, donation.status === "pending" ? "قيد المراجعة" : donation.status === "confirmed" ? "مؤكد" : "مرفوض");
+      statusCell.innerHTML = "";
+      const badge = document.createElement("span"); badge.className = "donation-status " + donation.status; badge.textContent = donation.status === "pending" ? "قيد المراجعة" : donation.status === "confirmed" ? "مؤكد" : "مرفوض";
+      statusCell.appendChild(badge);
+      const actionCell = document.createElement("td");
+      if (donation.status === "pending") {
+        const confirmBtn = document.createElement("button"); confirmBtn.type = "button"; confirmBtn.className = "btn btn-primary btn-small"; confirmBtn.style.marginInlineStart = "5px"; confirmBtn.textContent = "تأكيد";
+        confirmBtn.addEventListener("click", () => reviewDonation(donation, "confirm"));
+        const rejectBtn = document.createElement("button"); rejectBtn.type = "button"; rejectBtn.className = "btn btn-danger btn-small"; rejectBtn.style.marginInlineStart = "5px"; rejectBtn.textContent = "رفض";
+        rejectBtn.addEventListener("click", () => reviewDonation(donation, "reject"));
+        actionCell.append(confirmBtn, rejectBtn);
+      }
+      row.appendChild(actionCell); tbody.appendChild(row);
+    });
+  } catch (error) {
+    console.error("Load donation records:", error);
+    donationSetEmpty(tbody, 7, "تعذر تحميل الطلبات: " + error.message);
+  }
+}
+
+async function reviewDonation(donation, action) {
+  let body;
+  if (action === "confirm") {
+    const raw = prompt("أدخل المبلغ الذي وصل فعلياً إلى الحساب البنكي بالجنيه السوداني (SDG):", String(donation.donor_amount));
+    if (raw === null) return;
+    const amount = Number(raw.trim());
+    if (!Number.isFinite(amount) || amount <= 0) return showNotice("أدخل مبلغاً صحيحاً أكبر من صفر", "error");
+    if (!confirm("هل تحققت من وصول التحويل فعلياً؟ سيتم اعتماد مبلغ " + donationFormatAmount(amount) + " نهائياً.")) return;
+    body = { donation_id: donation.id, action: "confirm", received_amount: String(amount) };
+  } else {
+    const reason = prompt("اكتب سبب رفض طلب التبرع:");
+    if (reason === null) return;
+    if (!reason.trim()) return showNotice("سبب الرفض مطلوب", "error");
+    if (!confirm("تأكيد رفض طلب التبرع؟")) return;
+    body = { donation_id: donation.id, action: "reject", reason: reason.trim() };
+  }
+  try {
+    const { data, error } = await supabaseClient.functions.invoke("review-donation", { body });
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+    showNotice(action === "confirm" ? "تم تأكيد التبرع وتسجيل المراجعة" : "تم رفض طلب التبرع وتسجيل السبب");
+    await Promise.all([loadDonationRecords(), loadDonationSummary()]);
+  } catch (error) {
+    console.error("Review donation error:", error);
+    showNotice("تعذرت مراجعة الطلب: " + (error.message || "خطأ غير معروف"), "error");
+  }
+}
+
+async function loadDonationNotificationProofs() {
+  const container = $("donationNotificationProofs");
+  if (!container) return;
+  container.replaceChildren();
+
+  const loading = document.createElement("div");
+  loading.className = "donation-empty";
+  loading.textContent = "جارٍ تحميل إيصالات التحويل...";
+  container.appendChild(loading);
+
+  try {
+    let query = supabaseClient.from("donations")
+      .select("id,project_id,donor_name,donor_amount,donor_currency,proof_storage_path,status,created_at")
+      .not("proof_storage_path", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    const projectId = $("notificationProjectFilter")?.value;
+    if (projectId) query = query.eq("project_id", projectId);
+
+    const { data, error } = await query;
+    if (error) throw error;
+
+    container.replaceChildren();
+    if (!data?.length) {
+      const empty = document.createElement("div");
+      empty.className = "donation-empty";
+      empty.textContent = "لا توجد إيصالات تحويل لهذا الاختيار.";
+      container.appendChild(empty);
+      return;
+    }
+
+    const projectMap = new Map(
+      (donationProjectsCache || []).map(project => [project.id, donationProjectLabel(project)])
+    );
+
+    for (const donation of data) {
+      const card = document.createElement("article");
+      card.className = "donation-receipt-card";
+
+      const heading = document.createElement("strong");
+      heading.textContent = donation.donor_name || "متبرع";
+      const meta = document.createElement("div");
+      meta.className = "donation-receipt-meta";
+
+      const project = document.createElement("span");
+      project.textContent = "المشروع: " + (projectMap.get(donation.project_id) || "—");
+      const amount = document.createElement("span");
+      amount.textContent = "المبلغ المرسل: " + donationFormatAmount(donation.donor_amount) + " " + (donation.donor_currency || "SDG");
+      const status = document.createElement("span");
+      status.textContent = "الحالة: " + (donation.status === "pending" ? "قيد المراجعة" : donation.status === "confirmed" ? "مؤكد" : "مرفوض");
+      const date = document.createElement("span");
+      date.textContent = donation.created_at
+        ? new Date(donation.created_at).toLocaleString(currentLanguage === "ar" ? "ar" : "en")
+        : "—";
+      meta.append(project, amount, status, date);
+      card.append(heading, meta);
+
+      const previewMessage = document.createElement("div");
+      previewMessage.className = "donation-empty";
+      previewMessage.textContent = "جارٍ تجهيز معاينة الإيصال...";
+      card.appendChild(previewMessage);
+      container.appendChild(card);
+
+      try {
+        // The bucket remains private. This short-lived URL is assigned only to an
+        // inline preview element; it is never presented as a clickable link.
+        const { data: signed, error: signedError } = await supabaseClient.storage
+          .from("donation-proofs")
+          .createSignedUrl(donation.proof_storage_path, 60);
+        if (signedError) throw signedError;
+        if (!signed?.signedUrl) throw new Error("تعذر إنشاء معاينة مؤقتة للإيصال");
+
+        previewMessage.remove();
+        const isPdf = /\.pdf$/i.test(donation.proof_storage_path);
+        if (isPdf) {
+          const preview = document.createElement("iframe");
+          preview.className = "donation-receipt-pdf";
+          preview.src = signed.signedUrl;
+          preview.title = "معاينة إيصال التحويل";
+          preview.loading = "lazy";
+          preview.referrerPolicy = "no-referrer";
+          card.appendChild(preview);
+        } else {
+          const preview = document.createElement("img");
+          preview.className = "donation-receipt-preview";
+          preview.src = signed.signedUrl;
+          preview.alt = "إيصال التحويل المرفوع من " + (donation.donor_name || "المتبرع");
+          preview.loading = "lazy";
+          preview.decoding = "async";
+          preview.addEventListener("error", () => {
+            const errorText = document.createElement("div");
+            errorText.className = "donation-receipt-error";
+            errorText.textContent = "تعذر تحميل صورة الإيصال. تحقق من صلاحية الملف وسياسة التخزين.";
+            preview.replaceWith(errorText);
+          }, { once: true });
+          card.appendChild(preview);
+        }
+      } catch (previewError) {
+        previewMessage.className = "donation-receipt-error";
+        previewMessage.textContent = "تعذر عرض الإيصال: " + (previewError.message || "خطأ غير معروف");
+      }
+    }
+  } catch (error) {
+    console.error("Load donation receipt previews:", error);
+    container.replaceChildren();
+    const errorBox = document.createElement("div");
+    errorBox.className = "donation-receipt-error";
+    errorBox.textContent = "تعذر تحميل إيصالات التحويل: " + (error.message || "خطأ غير معروف");
+    container.appendChild(errorBox);
+  }
+}
+
+async function loadDonationNotifications() {
+  await loadDonationNotificationProofs();
+  const list = $("donationNotificationsList");
+  list.textContent = "جارٍ تحميل الإشعارات...";
+  try {
+    let query = supabaseClient.from("donation_notifications")
+      .select("id,project_id,donation_id,notification_type,title_ar,title_en,message_ar,message_en,is_read,created_at")
+      .order("created_at", { ascending: false }).limit(200);
+    const projectId = $("notificationProjectFilter").value;
+    const readState = $("notificationReadFilter").value;
+    if (projectId) query = query.eq("project_id", projectId);
+    if (readState !== "") query = query.eq("is_read", readState === "true");
+    const { data, error } = await query;
+    if (error) throw error;
+    list.replaceChildren();
+    if (!data?.length) {
+      const empty = document.createElement("div"); empty.className = "donation-empty"; empty.textContent = "لا توجد إشعارات مطابقة."; list.appendChild(empty); return;
+    }
+    data.forEach(notification => {
+      const item = document.createElement("div"); item.className = "donation-notice-item";
+      const title = document.createElement("strong"); title.textContent = currentLanguage === "en" ? (notification.title_en || notification.title_ar) : notification.title_ar;
+      const message = document.createElement("p"); message.textContent = currentLanguage === "en" ? (notification.message_en || notification.message_ar || "") : (notification.message_ar || notification.message_en || "");
+      const meta = document.createElement("small"); meta.textContent = (notification.created_at ? new Date(notification.created_at).toLocaleString(currentLanguage === "ar" ? "ar" : "en") : "") + " · " + (notification.is_read ? "مقروء" : "غير مقروء");
+      item.append(title, message, meta);
+      if (!notification.is_read) {
+        const mark = document.createElement("button"); mark.type = "button"; mark.className = "btn btn-secondary btn-small"; mark.style.marginTop = "10px"; mark.textContent = "تحديد كمقروء";
+        mark.addEventListener("click", async () => {
+          const { error: updateError } = await supabaseClient.from("donation_notifications").update({ is_read: true }).eq("id", notification.id);
+          if (updateError) return showNotice(updateError.message, "error");
+          await loadDonationNotifications();
+        });
+        item.appendChild(mark);
+      }
+      list.appendChild(item);
+    });
+  } catch (error) {
+    console.error("Load donation notifications:", error);
+    list.textContent = "تعذر تحميل الإشعارات: " + error.message;
+  }
+}
+
+async function loadDonationSummary() {
+  try {
+    // Page through all visible donation rows so totals are not silently capped at the API default.
+    const donations = [];
+    const pageSize = 1000;
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await supabaseClient.from("donations")
+        .select("donor_name,status,received_amount")
+        .order("created_at", { ascending: true })
+        .range(from, from + pageSize - 1);
+      if (error) throw error;
+      donations.push(...(data || []));
+      if (!data || data.length < pageSize) break;
+    }
+    const { data: projects, error: projectsError } = await supabaseClient
+      .from("donation_projects").select("id,status");
+    if (projectsError) throw projectsError;
+    const confirmed = donations.filter(d => d.status === "confirmed");
+    const total = confirmed.reduce((sum, d) => sum + (Number(d.received_amount) || 0), 0);
+    $("donationConfirmedTotal").textContent = donationFormatAmount(total);
+    $("donationPendingCount").textContent = donations.filter(d => d.status === "pending").length.toLocaleString();
+    $("donationDonorCount").textContent = new Set(donations.map(d => (d.donor_name || "").trim().toLowerCase()).filter(Boolean)).size.toLocaleString();
+    $("donationActiveProjects").textContent = (projects || []).filter(p => p.status === "published").length.toLocaleString();
+  } catch (error) {
+    console.error("Donation summary error:", error);
+    ["donationConfirmedTotal", "donationPendingCount", "donationDonorCount", "donationActiveProjects"].forEach(id => { $(id).textContent = "—"; });
+  }
+}
+
+$("refreshDonationCategoriesBtn").addEventListener("click", loadDonationCategories);
+$("refreshDonationPaymentsBtn").addEventListener("click", loadDonationPayments);
+$("refreshDonationsBtn").addEventListener("click", loadDonationRecords);
+$("applyDonationFiltersBtn").addEventListener("click", loadDonationRecords);
+$("refreshDonationAlertsBtn").addEventListener("click", loadDonationNotifications);
+$("applyNotificationFiltersBtn").addEventListener("click", loadDonationNotifications);
+
+// ===== DONATION PROJECTS - CREATE / READ =====
+
+let savingDonationProject = false;
+
+function donationFileExtension(file) {
+  const byType = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+  return byType[file.type] || "";
+}
+
+async function saveDonationProject(event) {
+  event.preventDefault();
+  if (savingDonationProject) return;
+
+  const title = $("donationProjectName").value.trim();
+  const categoryId = $("donationProjectCategory").value || null;
+  const goalAmount = Number($("donationProjectGoal").value);
+  const description = $("donationProjectDescription").value.trim();
+  const postGoalAction = $("donationGoalBehavior").value;
+  const isPublished = $("donationProjectPublish").checked;
+  const files = Array.from($("donationProjectMedia").files || []);
+
+  if (!title) return showNotice("اسم مشروع التبرع مطلوب.", "error");
+  if (!Number.isFinite(goalAmount) || goalAmount <= 0) return showNotice("أدخل هدفاً مالياً صحيحاً أكبر من صفر.", "error");
+  if (!["pending", "continue", "stop"].includes(postGoalAction)) return showNotice("اختيار سلوك بلوغ الهدف غير صحيح.", "error");
+  if (files.length > 10) return showNotice("يمكن رفع 10 صور كحد أقصى للمشروع.", "error");
+
+  for (const file of files) {
+    if (!donationFileExtension(file)) return showNotice("صيغة الصور المسموحة: JPG وPNG وWEBP فقط.", "error");
+    if (file.size > 10 * 1024 * 1024) return showNotice("حجم كل صورة يجب ألا يتجاوز 10 ميجابايت.", "error");
+  }
+
+  savingDonationProject = true;
+  const button = $("saveDonationProjectBtn");
+  const oldLabel = button.textContent;
+  button.disabled = true;
+  button.textContent = "جارٍ حفظ المشروع...";
+  const projectId = crypto.randomUUID();
+  const uploadedPaths = [];
+
+  try {
+    // Upload files first; if any upload or the atomic database transaction fails,
+    // all objects uploaded in this attempt are removed.
+    for (let index = 0; index < files.length; index++) {
+      const file = files[index];
+      const path = `${projectId}/${crypto.randomUUID()}.${donationFileExtension(file)}`;
+      const { error: uploadError } = await supabaseClient.storage
+        .from("donation-media")
+        .upload(path, file, { contentType: file.type, cacheControl: "3600", upsert: false });
+      if (uploadError) throw new Error("فشل رفع الصورة " + (index + 1) + ": " + uploadError.message);
+      uploadedPaths.push(path);
+    }
+
+    const media = uploadedPaths.map((storage_path, index) => ({
+      storage_path,
+      media_type: "image",
+      alt_text_ar: title,
+      alt_text_en: null,
+      display_order: index
+    }));
+
+    const { data, error } = await supabaseClient.rpc("create_donation_project_atomic", {
+      p_project_id: projectId,
+      p_category_id: categoryId,
+      p_title_ar: title,
+      p_description_ar: description || null,
+      p_goal_amount: goalAmount,
+      p_post_goal_action: postGoalAction,
+      p_status: isPublished ? "published" : "draft",
+      p_donations_enabled: true,
+      p_media: media
+    });
+    if (error) throw error;
+
+    event.target.reset();
+    $("donationGoalBehavior").value = "pending";
+    $("donationProjectPublish").checked = false;
+    showNotice("تم حفظ مشروع التبرع والهدف المالي" + (files.length ? " والصور" : "") + " بنجاح.");
+    await Promise.all([
+      loadDonationProjects(),
+      loadDonationProjectsForSelects(),
+      loadDonationSummary()
+    ]);
+  } catch (error) {
+    console.error("Save donation project failed:", error);
+    if (uploadedPaths.length) {
+      const { error: cleanupError } = await supabaseClient.storage.from("donation-media").remove(uploadedPaths);
+      if (cleanupError) console.error("Donation media cleanup failed:", cleanupError);
+    }
+    showNotice("تعذر حفظ مشروع التبرع: " + (error.message || "خطأ غير معروف"), "error");
+  } finally {
+    savingDonationProject = false;
+    button.disabled = false;
+    button.textContent = oldLabel;
+  }
+}
+
+$("donationProjectForm").addEventListener("submit", saveDonationProject);
+
+// ===== DONATION PROJECTS - READ =====
+
+async function loadDonationProjects() {
+  const tbody = $("donationProjectsTableBody");
+  if (!tbody) return;
+
+  // إظهار حالة التحميل
+  tbody.replaceChildren();
+
+  const loadingRow = document.createElement("tr");
+  const loadingCell = document.createElement("td");
+  loadingCell.colSpan = 5;
+  loadingCell.className = "empty";
+  loadingCell.textContent = tr("جارٍ تحميل مشاريع التبرع...");
+  loadingRow.appendChild(loadingCell);
+  tbody.appendChild(loadingRow);
+
+  try {
+    // قراءة مشاريع التبرع
+    const [projectsResult, categoriesResult, goalsResult] =
+      await Promise.all([
+        supabaseClient
+          .from("donation_projects")
+          .select("id,category_id,title_ar,title_en,status,published_at,created_at")
+          .order("created_at", { ascending: false }),
+
+        supabaseClient
+          .from("donation_categories")
+          .select("id,name_ar,name_en"),
+
+        supabaseClient
+          .from("donation_project_goals")
+          .select("project_id,currency_code,goal_amount,donations_enabled")
+      ]);
+
+    if (projectsResult.error) throw projectsResult.error;
+    if (categoriesResult.error) throw categoriesResult.error;
+    if (goalsResult.error) throw goalsResult.error;
+
+    const projects = projectsResult.data || [];
+    const categories = categoriesResult.data || [];
+    const goals = goalsResult.data || [];
+
+    const categoryMap = new Map(
+      categories.map(category => [category.id, category])
+    );
+
+    const goalsMap = new Map();
+
+    goals.forEach(goal => {
+      if (!goalsMap.has(goal.project_id)) {
+        goalsMap.set(goal.project_id, []);
+      }
+
+      goalsMap.get(goal.project_id).push(goal);
+    });
+
+    tbody.replaceChildren();
+
+    if (!projects.length) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+
+      cell.colSpan = 5;
+      cell.className = "empty";
+      cell.textContent = tr("لا توجد مشاريع تبرع مسجلة حالياً");
+
+      row.appendChild(cell);
+      tbody.appendChild(row);
+      return;
+    }
+
+    const formatter = new Intl.NumberFormat(
+      currentLanguage === "ar" ? "ar" : "en",
+      { maximumFractionDigits: 2 }
+    );
+
+    function addCell(row, value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    }
+
+    projects.forEach(project => {
+      const category = categoryMap.get(project.category_id);
+      const projectGoals = goalsMap.get(project.id) || [];
+
+      // عرض المشروع حتى لو لم يكن له هدف مالي مسجل
+      const rowsToRender = projectGoals.length
+        ? projectGoals
+        : [null];
+
+      rowsToRender.forEach(goal => {
+        const row = document.createElement("tr");
+
+        addCell(
+          row,
+          currentLanguage === "en"
+            ? (project.title_en || project.title_ar || "—")
+            : (project.title_ar || project.title_en || "—")
+        );
+
+        addCell(
+          row,
+          category
+            ? (
+                currentLanguage === "en"
+                  ? (category.name_en || category.name_ar || "—")
+                  : (category.name_ar || category.name_en || "—")
+              )
+            : tr("بدون تصنيف")
+        );
+
+        let goalText = tr("لم يحدد");
+
+        if (goal) {
+          if (goal.currency_code === "SDG") {
+            const amount = Number(goal.goal_amount);
+
+            goalText = Number.isFinite(amount)
+              ? formatter.format(amount) + " SDG"
+              : "—";
+          } else {
+            goalText = tr("عملة غير متوقعة");
+          }
+        }
+
+        addCell(row, goalText);
+
+        addCell(
+          row,
+          project.status === "published"
+            ? tr("منشور")
+            : (project.status || "—")
+        );
+
+        addCell(
+          row,
+          goal
+            ? (
+                goal.donations_enabled
+                  ? tr("مفعّل")
+                  : tr("متوقف")
+              )
+            : "—"
+        );
+
+        tbody.appendChild(row);
+      });
+    });
+
+  } catch (error) {
+    console.error("Load donation projects error:", error);
+
+    tbody.replaceChildren();
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 5;
+    cell.className = "empty";
+    cell.textContent =
+      tr("تعذر تحميل مشاريع التبرع") + ": " +
+      (error.message || "Unknown error");
+
+    row.appendChild(cell);
+    tbody.appendChild(row);
+  }
+}
+
 // ===== EDIT PROJECT =====
  
 function editProject(project) {
@@ -1464,7 +2517,9 @@ async function deleteProject(project) {
 }
 
 $("refreshProjects").addEventListener("click", loadProjects);
-
+$("refreshDonationProjectsBtn").addEventListener("click", async () => {
+  await Promise.all([loadDonationProjects(), loadDonationSummary()]);
+});
 // ===== THEME TOGGLE =====
 
 const themeToggle = $("themeToggle");
@@ -1504,6 +2559,7 @@ themeToggle.addEventListener("click", () => {
 
 // ===== START DASHBOARD =====
 
+ 
 async function startDashboard() {
   const allowed = await checkAdmin();
 
@@ -1513,12 +2569,17 @@ async function startDashboard() {
     await Promise.all([
       loadHero(),
       loadAbout(),
-      loadProjects()
+      loadProjects(),
+      loadDonationProjects(),
+      loadDonationCategories(),
+      loadDonationProjectsForSelects(),
+      loadDonationSummary()
     ]);
   } catch (error) {
     showNotice(error.message, "error");
   }
 }
+
 
 // Apply saved settings and start
 

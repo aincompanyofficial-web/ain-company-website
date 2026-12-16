@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
@@ -7,1701 +6,425 @@
 <meta name="theme-color" content="#f7f8f5">
 <meta name="description" content="ساهم في مشاريع شركة العين التنموية والإنسانية.">
 <title>المساهمة والدعم | AIN COMPANY</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  --teal:#087d91;
-  --teal2:#056477;
-  --bg:#f7f8f5;
-  --surface:#fff;
-  --surface2:#eff2ed;
-  --text:#202820;
-  --muted:#737c75;
-  --border:#e5e9e3;
-  --shadow:0 15px 45px rgba(25,45,35,.08);
-}
-
-html[data-theme=dark]{
-  --bg:#111916;
-  --surface:#19221e;
-  --surface2:#222d27;
-  --text:#f0f4ef;
-  --muted:#a5b2a9;
-  --border:#303c35;
-  --shadow:0 15px 45px rgba(0,0,0,.22);
-}
-
+:root{--teal:#087d91;--teal2:#056477;--bg:#f7f8f5;--surface:#fff;--surface2:#eff2ed;--text:#202820;--muted:#737c75;--border:#e5e9e3;--shadow:0 15px 45px rgba(25,45,35,.08)}
+html[data-theme=dark]{--bg:#111916;--surface:#19221e;--surface2:#222d27;--text:#f0f4ef;--muted:#a5b2a9;--border:#303c35;--shadow:0 15px 45px rgba(0,0,0,.22)}
 *{box-sizing:border-box;margin:0;padding:0}
-
-html{
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
-
-body{
-  font-family:Cairo,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.8;
-  transition:.25s;
-}
-
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;transition:.25s}
 body.en{font-family:"DM Sans",sans-serif}
-
-a{text-decoration:none;color:inherit}
-
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-
-.container{
-  width:min(1160px,92%);
-  margin:auto;
-}
-
-/* Navigation */
-
-header{
-  height:78px;
-  position:sticky;
-  top:0;
-  z-index:30;
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(14px);
-}
-
-.nav{
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:18px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-.brand img{
-  width:58px;
-  height:58px;
-  object-fit:contain;
-  background:#fff;
-  padding:5px;
-  border:1px solid var(--border);
-  border-radius:12px;
-}
-
-.brand strong{
-  font-size:18px;
-  font-weight:900;
-  display:block;
-  line-height:1.2;
-}
-
-.brand small{
-  font:700 9px "DM Sans";
-  letter-spacing:2px;
-  color:var(--muted);
-}
-
-.navlinks{
-  display:flex;
-  gap:25px;
-  align-items:center;
-  color:var(--muted);
-  font-size:13px;
-  font-weight:700;
-}
-
-.navlinks a:hover{color:var(--teal)}
-
-.actions{display:flex;gap:8px}
-
-.tool{
-  height:39px;
-  min-width:40px;
-  padding:0 11px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:var(--surface2);
-  color:var(--text);
-  font-weight:800;
-}
-
-/* Hero */
-
-.hero{
-  position:relative;
-  overflow:hidden;
-  color:#fff;
-  background:
-    linear-gradient(110deg,rgba(8,38,44,.94),rgba(8,91,105,.82)),
-    url("https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=85") center/cover;
-}
-
-.hero:after{
-  content:"";
+a{text-decoration:none;color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+header{height:78px;position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px}.brand img{width:58px;height:58px;object-fit:contain;background:#fff;padding:5px;border:1px solid var(--border);border-radius:12px}
+.brand strong{font-size:18px;font-weight:900;display:block;line-height:1.2}.brand small{font:700 9px "DM Sans";letter-spacing:2px;color:var(--muted)}
+.navlinks{display:flex;gap:25px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}.navlinks a:hover{color:var(--teal)}
+.actions{display:flex;gap:8px}.tool{height:39px;min-width:40px;padding:0 11px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-weight:800}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(110deg,rgba(8,38,44,.94),rgba(8,91,105,.82)),url("https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=2000&q=85") center/cover}
+.hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid #ffffff22;border-radius:50%;inset-inline-end:-130px;top:-280px;box-shadow:0 0 0 55px #ffffff0a,0 0 0 110px #ffffff08}
+.hero-inner{position:relative;z-index:1;padding:88px 0 80px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#a9e1d8;font-size:12px;font-weight:800;margin-bottom:18px}
+.eyebrow:before{content:"";width:25px;height:2px;background:#8ed3c4}
+.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.35;font-weight:900;margin-bottom:18px}
+.hero p{max-width:650px;color:#e0eeeb;font-size:15px;line-height:2.2;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;border:1px solid transparent;font-weight:800;font-size:13px;transition:.25s}
+.primary{background:var(--teal);color:white}.primary:hover{background:var(--teal2);transform:translateY(-2px)}
+.primary:disabled{opacity:.65;cursor:not-allowed;transform:none}.white{background:white;color:#075767}.outline{border-color:#ffffff80;color:#fff}.outline:hover{background:#fff;color:#075767}
+.impact{margin-top:-28px;position:relative;z-index:3}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.impact-item{text-align:center;padding:23px 12px}.impact-item+.impact-item{border-inline-start:1px solid var(--border)}
+.impact-item strong{font-size:22px;color:var(--teal);display:block}.impact-item span{font-size:11px;color:var(--muted);font-weight:700}
+.section{padding:82px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 35px}
+.section-head .eyebrow{color:var(--teal)}.section-head h2{font-size:clamp(27px,4vw,39px);line-height:1.4;margin-bottom:10px}
+.section-head p{font-size:13px;color:var(--muted);line-height:2}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.project{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:.3s}
+.project:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.project-photo{height:205px;position:relative;background:var(--surface2);overflow:hidden}
+.project-photo img{width:100%;height:100%;object-fit:cover;transition:.5s}
+ /* Project image navigation */
+.image-nav{
   position:absolute;
-  width:500px;
-  height:500px;
-  border:1px solid #ffffff22;
-  border-radius:50%;
-  inset-inline-end:-130px;
-  top:-280px;
-  box-shadow:0 0 0 55px #ffffff0a,0 0 0 110px #ffffff08;
-}
-
-.hero-inner{
-  position:relative;
-  z-index:1;
-  padding:88px 0 80px;
-  max-width:760px;
-}
-
-.eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:#a9e1d8;
-  font-size:12px;
-  font-weight:800;
-  margin-bottom:18px;
-}
-
-.eyebrow:before{
-  content:"";
-  width:25px;
-  height:2px;
-  background:#8ed3c4;
-}
-
-.hero h1{
-  font-size:clamp(34px,5.5vw,58px);
-  line-height:1.35;
-  font-weight:900;
-  margin-bottom:18px;
-}
-
-.hero p{
-  max-width:650px;
-  color:#e0eeeb;
-  font-size:15px;
-  line-height:2.2;
-  margin-bottom:28px;
-}
-
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  padding:12px 22px;
-  border-radius:10px;
-  border:1px solid transparent;
-  font-weight:800;
-  font-size:13px;
-  transition:.25s;
-}
-
-.primary{
-  background:var(--teal);
-  color:white;
-}
-
-.primary:hover{
-  background:var(--teal2);
-  transform:translateY(-2px);
-}
-
-.primary:disabled{
-  opacity:.65;
-  cursor:not-allowed;
-  transform:none;
-}
-
-.white{background:white;color:#075767}
-
-.outline{border-color:#ffffff80;color:#fff}
-
-.outline:hover{background:#fff;color:#075767}
-
-/* Impact */
-
-.impact{
-  margin-top:-28px;
-  position:relative;
+  top:50%;
+  transform:translateY(-50%);
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(8,125,145,.16);
+  border-radius:12px;
+  background:rgba(255,255,255,.94);
+  color:#087d91;
+  font-family:Arial,sans-serif;
+  font-size:25px;
+  font-weight:400;
+  line-height:1;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+  backdrop-filter:blur(8px);
   z-index:3;
+  transition:background .2s ease,color .2s ease,
+             transform .2s ease,box-shadow .2s ease;
 }
 
-.impact-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:18px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
+.image-nav.prev{
+  inset-inline-start:13px;
 }
 
-.impact-item{
-  text-align:center;
-  padding:23px 12px;
+.image-nav.next{
+  inset-inline-end:13px;
 }
 
-.impact-item+.impact-item{
-  border-inline-start:1px solid var(--border);
-}
-
-.impact-item strong{
-  font-size:22px;
-  color:var(--teal);
-  display:block;
-}
-
-.impact-item span{
-  font-size:11px;
-  color:var(--muted);
-  font-weight:700;
-}
-
-/* Sections */
-
-.section{padding:82px 0}
-
-.section-head{
-  text-align:center;
-  max-width:680px;
-  margin:0 auto 35px;
-}
-
-.section-head .eyebrow{color:var(--teal)}
-
-.section-head h2{
-  font-size:clamp(27px,4vw,39px);
-  line-height:1.4;
-  margin-bottom:10px;
-}
-
-.section-head p{
-  font-size:13px;
-  color:var(--muted);
-  line-height:2;
-}
-
-/* Filters */
-
-.filters{
-  display:flex;
-  justify-content:center;
-  gap:9px;
-  flex-wrap:wrap;
-  margin:0 0 30px;
-}
-
-.filter{
-  padding:9px 17px;
-  border:1px solid var(--border);
-  background:var(--surface);
-  color:var(--muted);
-  border-radius:30px;
-  font-size:12px;
-  font-weight:800;
-}
-
-.filter.active,.filter:hover{
-  background:var(--teal);
-  border-color:var(--teal);
+.image-nav:hover{
+  background:#087d91;
   color:#fff;
+  box-shadow:0 5px 16px rgba(8,125,145,.3);
+  transform:translateY(-50%) scale(1.07);
 }
 
-/* Projects */
-
-.projects{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
+.image-nav:active{
+  transform:translateY(-50%) scale(.94);
 }
 
-.project{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:18px;
-  overflow:hidden;
-  transition:.3s;
-}
-
-.project:hover{
-  transform:translateY(-6px);
-  box-shadow:var(--shadow);
-}
-
-.project-photo{
-  height:205px;
-  position:relative;
-  background:var(--surface2);
-  overflow:hidden;
-}
-
-.project-photo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.5s;
-}
-
-.project:hover .project-photo img{transform:scale(1.05)}
-
-.tag{
+.image-counter{
   position:absolute;
-  top:14px;
-  inset-inline-start:14px;
-  background:#fff;
-  color:#075767;
-  padding:5px 11px;
-  border-radius:30px;
-  font-size:10px;
-  font-weight:900;
-}
-
-.project-body{padding:20px}
-
-.project-body h3{
-  font-size:17px;
-  margin-bottom:7px;
-}
-
-.project-body p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:2;
-  min-height:48px;
-}
-
-.progress-meta{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin:17px 0 8px;
+  bottom:13px;
+  inset-inline-end:13px;
+  min-width:48px;
+  padding:4px 11px;
+  border:1px solid rgba(8,125,145,.15);
+  border-radius:8px;
+  background:rgba(255,255,255,.94);
+  color:#087d91;
+  font-family:"DM Sans",Cairo,sans-serif;
   font-size:11px;
   font-weight:800;
-}
-
-.progress-meta span:last-child{color:var(--teal)}
-
-.progress{
-  height:8px;
-  background:var(--surface2);
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress span{
-  height:100%;
-  display:block;
-  background:linear-gradient(90deg,#087d91,#62bcae);
-  border-radius:20px;
-}
-
-.money-row{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  margin:10px 0 17px;
-  color:var(--muted);
-  font-size:10px;
-}
-
-.money-row strong{
-  color:var(--text);
-  font-size:12px;
-}
-
-.project-actions{display:flex;gap:9px}
-
-.project-actions button{flex:1}
-
-.secondary{
-  background:var(--surface2);
-  border:1px solid var(--border);
-  color:var(--text);
-}
-
-/* How it works */
-
-.how{background:var(--surface2)}
-
-.steps{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.step{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:25px;
-}
-
-.step-num{
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  border-radius:12px;
-  background:#087d9118;
-  color:var(--teal);
-  font-weight:900;
-  margin-bottom:14px;
-}
-
-.step h3{font-size:15px;margin-bottom:7px}
-
-.step p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:2;
-}
-
-/* Bank */
-
-.bank-section{background:var(--surface)}
-
-.bank-note{
-  max-width:780px;
-  margin:auto;
-  padding:26px;
-  border:1px solid var(--border);
-  border-radius:17px;
-  background:var(--surface2);
-  display:flex;
-  gap:15px;
-  align-items:flex-start;
-}
-
-.bank-icon{
-  width:46px;
-  height:46px;
-  flex:0 0 46px;
-  border-radius:13px;
-  background:#087d9118;
-  color:var(--teal);
-  display:grid;
-  place-items:center;
-  font-size:21px;
-}
-
-.bank-note h3{font-size:15px;margin-bottom:5px}
-
-.bank-note p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:2;
-}
-
-/* CTA */
-
-.cta{padding:0 0 85px}
-
-.cta-box{
-  background:linear-gradient(115deg,#087d91,#075767);
-  color:#fff;
-  border-radius:22px;
-  padding:40px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
-}
-
-.cta-box h2{
-  font-size:clamp(23px,3vw,32px);
-  margin-bottom:7px;
-}
-
-.cta-box p{font-size:12px;color:#d4eeea}
-
-/* Footer */
-
-footer{
-  background:#202c25;
-  color:#fff;
-  padding:30px 0 16px;
-}
-
-.foot{
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-
-.foot p{font-size:11px;color:#a9b8ae}
-
-.foot a{
-  font-size:12px;
-  color:#b9e9e1;
-  font-weight:800;
-}
-
-/* Modal */
-
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  background:#071b35b8;
-  backdrop-filter:blur(5px);
-}
-
-.modal.open{display:flex}
-
-.dialog{
-  width:min(620px,100%);
-  max-height:92vh;
-  overflow:auto;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:20px;
-  box-shadow:0 25px 80px #0004;
-}
-
-.dialog-head{
-  padding:20px 24px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-}
-
-.dialog-head h2{font-size:19px}
-
-.close{
-  width:36px;
-  height:36px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:var(--surface2);
-  color:var(--text);
-  font-size:20px;
-}
-
-.dialog-body{padding:23px 24px}
-
-.selected-project{
-  padding:13px 15px;
-  background:var(--surface2);
-  border-radius:12px;
-  margin-bottom:18px;
-  font-size:13px;
-  font-weight:800;
-}
-
-.form-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
-}
-
-.field{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  margin-bottom:14px;
-}
-
-.field.full{grid-column:1/-1}
-
-.field label{
-  font-size:11px;
-  font-weight:800;
-  color:var(--muted);
-}
-
-.field input,.field select,.field textarea{
-  width:100%;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  border-radius:10px;
-  padding:11px 12px;
-  outline:none;
-  font-size:13px;
-}
-
-.field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--teal);
-  box-shadow:0 0 0 3px #087d9118;
-}
-
-.amount-presets{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-.amount-presets button{
-  padding:7px 13px;
-  border:1px solid var(--border);
-  background:var(--surface2);
-  color:var(--text);
-  border-radius:9px;
-  font-size:11px;
-  font-weight:800;
-}
-
-.payment-box{
-  border:1px dashed var(--border);
-  border-radius:12px;
-  padding:14px;
-  background:var(--surface2);
-  margin:5px 0 15px;
-}
-
-.payment-box strong{
-  font-size:12px;
-  display:block;
-  margin-bottom:4px;
-}
-
-.payment-box p{
-  font-size:11px;
-  color:var(--muted);
-}
-
-.hint{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:5px;
-}
-
-.submit{
-  width:100%;
-  border:0;
-  margin-top:6px;
-}
-
-.submit:disabled{
-  opacity:.65;
-  cursor:wait;
-}
-
-.notice{
-  font-size:10px;
-  color:var(--muted);
-  line-height:1.9;
-  margin-top:12px;
-}
-
-.toast{
-  position:fixed;
-  bottom:22px;
-  inset-inline:20px;
-  margin:auto;
-  width:fit-content;
-  max-width:90%;
-  background:#17251f;
-  color:white;
-  padding:12px 18px;
-  border-radius:10px;
-  font-size:12px;
-  z-index:200;
-  display:none;
   text-align:center;
-}
-
-.toast.show{display:block}
-
-.toast.error{background:#9b2929}
-.toast.success{background:#176b48}
-
-/* Responsive */
-
-@media(max-width:900px){
-  .navlinks{gap:13px}
-  .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:1fr 1fr}
-}
-
-@media(max-width:650px){
-  header{height:68px}
-  .brand img{width:49px;height:49px}
-  .brand strong{font-size:15px}
-  .navlinks{display:none}
-  .hero-inner{padding:65px 0 70px}
-  .hero p{font-size:13px}
-  .impact-grid{grid-template-columns:1fr}
-  .impact-item{padding:15px}
-  .impact-item+.impact-item{
-    border-inline-start:0;
-    border-top:1px solid var(--border);
-  }
-  .section{padding:65px 0}
-  .projects,.steps{grid-template-columns:1fr}
-  .project-photo{height:220px}
-  .cta-box{
-    padding:27px;
-    align-items:flex-start;
-    flex-direction:column;
-  }
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .dialog-body{padding:18px}
-  .dialog-head{padding:17px 18px}
-}
+  direction:ltr;
+  box-shadow:0 3px 12px rgba(0,0,0,.1);
+  backdrop-filter:blur(8px);
+  z-index:3;
+}.project:hover .project-photo img{transform:scale(1.05)}
+.tag{position:absolute;top:14px;inset-inline-start:14px;background:#fff;color:#075767;padding:5px 11px;border-radius:30px;font-size:10px;font-weight:900}
+.project-body{padding:20px}.project-body h3{font-size:17px;margin-bottom:7px}
+.project-body p{font-size:12px;color:var(--muted);line-height:2;min-height:48px}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;margin:17px 0 8px;font-size:11px;font-weight:800}
+.progress-meta span:last-child{color:var(--teal)}
+.progress{height:8px;background:var(--surface2);border-radius:20px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,#087d91,#62bcae);border-radius:20px}
+.money-row{display:flex;justify-content:space-between;gap:10px;margin:10px 0 17px;color:var(--muted);font-size:10px}
+.money-row strong{color:var(--text);font-size:12px}.project-actions{display:flex;gap:9px}.project-actions button{flex:1}
+.secondary{background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+.loading-state,.empty-state,.error-state{max-width:650px;margin:25px auto 10px;padding:38px 24px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);color:var(--muted);font-size:13px}
+.empty-state h3,.error-state h3{font-size:19px;color:var(--text);margin-bottom:8px}
+.how{background:var(--surface2)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:25px}
+.step-num{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#087d9118;color:var(--teal);font-weight:900;margin-bottom:14px}
+.step h3{font-size:15px;margin-bottom:7px}.step p{font-size:12px;color:var(--muted);line-height:2}
+.bank-section{background:var(--surface)}.bank-note{max-width:780px;margin:auto;padding:26px;border:1px solid var(--border);border-radius:17px;background:var(--surface2);display:flex;gap:15px;align-items:flex-start}
+.bank-icon{width:46px;height:46px;flex:0 0 46px;border-radius:13px;background:#087d9118;color:var(--teal);display:grid;place-items:center;font-size:21px}
+.bank-note h3{font-size:15px;margin-bottom:5px}.bank-note p{font-size:12px;color:var(--muted);line-height:2}
+.cta{padding:0 0 85px}.cta-box{background:linear-gradient(115deg,#087d91,#075767);color:#fff;border-radius:22px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cta-box h2{font-size:clamp(23px,3vw,32px);margin-bottom:7px}.cta-box p{font-size:12px;color:#d4eeea}
+footer{background:#202c25;color:#fff;padding:30px 0 16px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.foot p{font-size:11px;color:#a9b8ae}.foot a{font-size:12px;color:#b9e9e1;font-weight:800}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:#071b35b8;backdrop-filter:blur(5px)}
+.modal.open{display:flex}.dialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:0 25px 80px #0004}
+.dialog-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog-head h2{font-size:19px}.close{width:36px;height:36px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);color:var(--text);font-size:20px}
+.dialog-body{padding:23px 24px}.selected-project{padding:13px 15px;background:var(--surface2);border-radius:12px;margin-bottom:18px;font-size:13px;font-weight:800}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:800;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:11px 12px;outline:none;font-size:13px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087d9118}
+.amount-presets{display:flex;gap:8px;flex-wrap:wrap}.amount-presets button{padding:7px 13px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:9px;font-size:11px;font-weight:800}
+.payment-box{border:1px dashed var(--border);border-radius:12px;padding:14px;background:var(--surface2);margin:5px 0 15px}
+.payment-box strong{font-size:12px;display:block;margin-bottom:4px}.payment-box p{font-size:11px;color:var(--muted)}
+.hint{font-size:10px;color:var(--muted);margin-top:5px}.submit{width:100%;border:0;margin-top:6px}.submit:disabled{opacity:.65;cursor:wait}
+.notice{font-size:10px;color:var(--muted);line-height:1.9;margin-top:12px}
+.toast{position:fixed;bottom:22px;inset-inline:20px;margin:auto;width:fit-content;max-width:90%;background:#17251f;color:white;padding:12px 18px;border-radius:10px;font-size:12px;z-index:200;display:none;text-align:center}
+.toast.show{display:block}.toast.error{background:#9b2929}.toast.success{background:#176b48}
+@media(max-width:900px){.navlinks{gap:13px}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){header{height:68px}.brand img{width:49px;height:49px}.brand strong{font-size:15px}.navlinks{display:none}.hero-inner{padding:65px 0 70px}.hero p{font-size:13px}.impact-grid{grid-template-columns:1fr}.impact-item{padding:15px}.impact-item+.impact-item{border-inline-start:0;border-top:1px solid var(--border)}.section{padding:65px 0}.projects,.steps{grid-template-columns:1fr}.project-photo{height:220px}.cta-box{padding:27px;align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.dialog-body{padding:18px}.dialog-head{padding:17px 18px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container nav">
-
-    <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="AIN Company">
-      <span>
-        <strong>AIN COMPANY</strong>
-        <small>ENGINEERING & WATER SOLUTIONS</small>
-      </span>
-    </a>
-
-    <nav class="navlinks">
-      <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-      <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
-      <a href="#how" data-ar="كيف تساهم؟" data-en="How it works">كيف تساهم؟</a>
-      <a href="#bank" data-ar="طرق المساهمة" data-en="Payment methods">طرق المساهمة</a>
-    </nav>
-
-    <div class="actions">
-      <button class="tool" id="langBtn" aria-label="Change language">EN</button>
-      <button class="tool" id="themeBtn" aria-label="Change theme">☾</button>
-    </div>
-
-  </div>
-</header>
-
+<header><div class="container nav">
+<a class="brand" href="index.html"><img src="assets/images/logo.png" alt="AIN Company"><span><strong>AIN COMPANY</strong><small>ENGINEERING & WATER SOLUTIONS</small></span></a>
+<nav class="navlinks">
+<a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+<a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+<a href="#how" data-ar="كيف تساهم؟" data-en="How it works">كيف تساهم؟</a>
+<a href="#bank" data-ar="طرق المساهمة" data-en="Payment methods">طرق المساهمة</a>
+</nav>
+<div class="actions"><button class="tool" id="langBtn" aria-label="Change language">EN</button><button class="tool" id="themeBtn" aria-label="Change theme">☾</button></div>
+</div></header>
 <main>
-
-<!-- Hero -->
-
-<section class="hero">
-  <div class="container">
-    <div class="hero-inner">
-
-      <div class="eyebrow"
-        data-ar="معاً نصنع أثراً مستداماً"
-        data-en="Together, we create lasting impact">
-        معاً نصنع أثراً مستداماً
-      </div>
-
-      <h1
-        data-ar="عطاؤك اليوم،<br>أملٌ يتجدد غداً."
-        data-en="Your generosity today,<br>hope for tomorrow.">
-        عطاؤك اليوم،<br>أملٌ يتجدد غداً.
-      </h1>
-
-      <p
-        data-ar="ساهم في دعم المبادرات والمشاريع التي تصنع فرقاً حقيقياً في حياة المجتمعات. اختر المشروع الأقرب إلى قلبك وكن جزءاً من أثره."
-        data-en="Support initiatives and projects that make a meaningful difference in communities. Choose a cause close to your heart and become part of its impact.">
-        ساهم في دعم المبادرات والمشاريع التي تصنع فرقاً حقيقياً في حياة المجتمعات. اختر المشروع الأقرب إلى قلبك وكن جزءاً من أثره.
-      </p>
-
-      <a class="btn white" href="#projects"
-        data-ar="استعرض المشاريع ←"
-        data-en="Explore projects →">
-        استعرض المشاريع ←
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- Impact -->
-
-<div class="container impact">
-  <div class="impact-grid">
-
-    <div class="impact-item">
-      <strong>—</strong>
-      <span data-ar="إجمالي المساهمات" data-en="Total contributions">إجمالي المساهمات</span>
-    </div>
-
-    <div class="impact-item">
-      <strong>—</strong>
-      <span data-ar="المشاريع النشطة" data-en="Active projects">المشاريع النشطة</span>
-    </div>
-
-    <div class="impact-item">
-      <strong>—</strong>
-      <span data-ar="عدد المساهمين" data-en="Supporters">عدد المساهمين</span>
-    </div>
-
-  </div>
+<section class="hero"><div class="container"><div class="hero-inner">
+<div class="eyebrow" data-ar="معاً نصنع أثراً مستداماً" data-en="Together, we create lasting impact">معاً نصنع أثراً مستداماً</div>
+<h1 data-ar="عطاؤك اليوم،<br>أملٌ يتجدد غداً." data-en="Your generosity today,<br>hope for tomorrow.">عطاؤك اليوم،<br>أملٌ يتجدد غداً.</h1>
+<p data-ar="ساهم في دعم المبادرات والمشاريع التي تصنع فرقاً حقيقياً في حياة المجتمعات. اختر المشروع الأقرب إلى قلبك وكن جزءاً من أثره." data-en="Support initiatives and projects that make a meaningful difference in communities. Choose a cause close to your heart and become part of its impact.">ساهم في دعم المبادرات والمشاريع التي تصنع فرقاً حقيقياً في حياة المجتمعات. اختر المشروع الأقرب إلى قلبك وكن جزءاً من أثره.</p>
+<a class="btn white" href="#projects" data-ar="استعرض المشاريع ←" data-en="Explore projects →">استعرض المشاريع ←</a>
+</div></div></section>
+<div class="container impact"><div class="impact-grid">
+<div class="impact-item"><strong id="impactTotal">—</strong><span data-ar="إجمالي المساهمات المعتمدة" data-en="Total confirmed contributions">إجمالي المساهمات المعتمدة</span></div>
+<div class="impact-item"><strong id="impactProjects">—</strong><span data-ar="المشاريع النشطة" data-en="Active projects">المشاريع النشطة</span></div>
+<div class="impact-item"><strong id="impactSupporters">—</strong><span data-ar="عدد المساهمين" data-en="Supporters">عدد المساهمين</span></div>
+</div></div>
+<section class="section" id="projects"><div class="container">
+<div class="section-head">
+<div class="eyebrow" data-ar="المشاريع والمبادرات" data-en="Projects and initiatives">المشاريع والمبادرات</div>
+<h2 data-ar="المشاريع المتاحة للمساهمة" data-en="Projects open for contributions">المشاريع المتاحة للمساهمة</h2>
+<p data-ar="اختر المشروع الذي ترغب في دعمه. تُعرض هنا المشاريع المنشورة والمفعّلة لاستقبال المساهمات." data-en="Choose a project to support. Only published projects accepting contributions are shown here.">اختر المشروع الذي ترغب في دعمه. تُعرض هنا المشاريع المنشورة والمفعّلة لاستقبال المساهمات.</p>
 </div>
-
-<!-- Projects -->
-
-<section class="section" id="projects">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow" data-ar="مسارات العطاء" data-en="Ways to make a difference">مسارات العطاء</div>
-
-      <h2 data-ar="اختر المشروع الذي تريد دعمه" data-en="Choose a project to support">
-        اختر المشروع الذي تريد دعمه
-      </h2>
-
-      <p
-        data-ar="تعرّف على المشاريع المتاحة، واطّلع على تفاصيل كل مشروع ونسبة التقدم نحو هدفه."
-        data-en="Explore available projects, learn about each one, and follow its progress toward its goal.">
-        تعرّف على المشاريع المتاحة، واطّلع على تفاصيل كل مشروع ونسبة التقدم نحو هدفه.
-      </p>
-    </div>
-
-    <div class="filters" id="filters">
-      <button class="filter active" data-filter="all" data-ar="كل المشاريع" data-en="All projects">كل المشاريع</button>
-      <button class="filter" data-filter="water" data-ar="المياه" data-en="Water">المياه</button>
-      <button class="filter" data-filter="community" data-ar="المجتمع" data-en="Community">المجتمع</button>
-      <button class="filter" data-filter="education" data-ar="التعليم" data-en="Education">التعليم</button>
-    </div>
-
-    <div class="projects" id="projectGrid">
-
-      <article class="project" data-category="water">
-        <div class="project-photo">
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1538300342682-cf57afb97285?auto=format&fit=crop&w=900&q=80"
-            alt="مشروع مياه">
-          <span class="tag" data-ar="المياه" data-en="Water">المياه</span>
-        </div>
-
-        <div class="project-body">
-          <h3 data-ar="مشروع توفير مياه آمنة" data-en="Access to Clean Water">مشروع توفير مياه آمنة</h3>
-
-          <p
-            data-ar="مبادرة تهدف إلى تحسين الوصول إلى مصادر مياه آمنة ومستدامة للمجتمعات الأكثر احتياجاً."
-            data-en="An initiative to improve access to safe and sustainable water sources for communities in need.">
-            مبادرة تهدف إلى تحسين الوصول إلى مصادر مياه آمنة ومستدامة للمجتمعات الأكثر احتياجاً.
-          </p>
-
-          <div class="progress-meta">
-            <span data-ar="نسبة الإنجاز" data-en="Progress">نسبة الإنجاز</span>
-            <span>—</span>
-          </div>
-
-          <div class="progress"><span style="width:0%"></span></div>
-
-          <div class="money-row">
-            <span data-ar="تم جمعه: —" data-en="Raised: —">تم جمعه: —</span>
-            <strong data-ar="الهدف: يحدد لاحقاً" data-en="Goal: To be set">الهدف: يحدد لاحقاً</strong>
-          </div>
-
-          <div class="project-actions">
-            <button class="btn primary donate-btn"
-              data-project="مشروع توفير مياه آمنة"
-              data-project-en="Access to Clean Water"
-              data-project-id=""
-              data-ar="ساهم الآن"
-              data-en="Donate now">
-              ساهم الآن
-            </button>
-
-            <button class="btn secondary details-btn"
-              data-ar="التفاصيل" data-en="Details">
-              التفاصيل
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="project" data-category="community">
-        <div class="project-photo">
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=80"
-            alt="دعم الأسر">
-          <span class="tag" data-ar="المجتمع" data-en="Community">المجتمع</span>
-        </div>
-
-        <div class="project-body">
-          <h3 data-ar="دعم الأسر الأكثر احتياجاً" data-en="Supporting Families in Need">دعم الأسر الأكثر احتياجاً</h3>
-
-          <p
-            data-ar="مساهمة في توفير الاحتياجات الأساسية وتعزيز التكافل المجتمعي للأسر المستحقة."
-            data-en="Help provide essential needs and strengthen community support for vulnerable families.">
-            مساهمة في توفير الاحتياجات الأساسية وتعزيز التكافل المجتمعي للأسر المستحقة.
-          </p>
-
-          <div class="progress-meta">
-            <span data-ar="نسبة الإنجاز" data-en="Progress">نسبة الإنجاز</span>
-            <span>—</span>
-          </div>
-
-          <div class="progress"><span style="width:0%"></span></div>
-
-          <div class="money-row">
-            <span data-ar="تم جمعه: —" data-en="Raised: —">تم جمعه: —</span>
-            <strong data-ar="الهدف: يحدد لاحقاً" data-en="Goal: To be set">الهدف: To be set</strong>
-          </div>
-
-          <div class="project-actions">
-            <button class="btn primary donate-btn"
-              data-project="دعم الأسر الأكثر احتياجاً"
-              data-project-en="Supporting Families in Need"
-              data-project-id=""
-              data-ar="ساهم الآن"
-              data-en="Donate now">
-              ساهم الآن
-            </button>
-
-            <button class="btn secondary details-btn"
-              data-ar="التفاصيل" data-en="Details">
-              التفاصيل
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="project" data-category="education">
-        <div class="project-photo">
-          <img loading="lazy"
-            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80"
-            alt="دعم التعليم">
-          <span class="tag" data-ar="التعليم" data-en="Education">التعليم</span>
-        </div>
-
-        <div class="project-body">
-          <h3 data-ar="دعم فرص التعليم" data-en="Expanding Education Opportunities">دعم فرص التعليم</h3>
-
-          <p
-            data-ar="المساهمة في تهيئة بيئة تعليمية أفضل وتوفير الاحتياجات التي تساعد الطلاب على مواصلة التعلم."
-            data-en="Help create better learning environments and provide resources that enable students to continue learning.">
-            المساهمة في تهيئة بيئة تعليمية أفضل وتوفير الاحتياجات التي تساعد الطلاب على مواصلة التعلم.
-          </p>
-
-          <div class="progress-meta">
-            <span data-ar="نسبة الإنجاز" data-en="Progress">نسبة الإنجاز</span>
-            <span>—</span>
-          </div>
-
-          <div class="progress"><span style="width:0%"></span></div>
-
-          <div class="money-row">
-            <span data-ar="تم جمعه: —" data-en="Raised: —">تم جمعه: —</span>
-            <strong data-ar="الهدف: يحدد لاحقاً" data-en="Goal: To be set">الهدف: To be set</strong>
-          </div>
-
-          <div class="project-actions">
-            <button class="btn primary donate-btn"
-              data-project="دعم فرص التعليم"
-              data-project-en="Expanding Education Opportunities"
-              data-project-id=""
-              data-ar="ساهم الآن"
-              data-en="Donate now">
-              ساهم الآن
-            </button>
-
-            <button class="btn secondary details-btn"
-              data-ar="التفاصيل" data-en="Details">
-              التفاصيل
-            </button>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <p
-      style="text-align:center;color:var(--muted);font-size:11px;margin-top:22px"
-      data-ar="المشاريع والأرقام والصور أعلاه أمثلة تصميمية مؤقتة، وستُستبدل ببيانات المشاريع الفعلية من لوحة الإدارة."
-      data-en="Projects, figures and images shown are temporary design examples and will be replaced with live admin-managed content.">
-      المشاريع والأرقام والصور أعلاه أمثلة تصميمية مؤقتة، وستُستبدل ببيانات المشاريع الفعلية من لوحة الإدارة.
-    </p>
-
-  </div>
-</section>
-
-<!-- How it works -->
-
-<section class="section how" id="how">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow" data-ar="خطوات بسيطة" data-en="Simple steps">خطوات بسيطة</div>
-
-      <h2 data-ar="كيف تتم المساهمة؟" data-en="How does it work?">كيف تتم المساهمة؟</h2>
-
-      <p
-        data-ar="عملية واضحة تساعدك على اختيار المشروع وتقديم مساهمتك ومتابعة اعتمادها."
-        data-en="A clear process to choose a project, submit your contribution and track its confirmation.">
-        عملية واضحة تساعدك على اختيار المشروع وتقديم مساهمتك ومتابعة اعتمادها.
-      </p>
-    </div>
-
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-num">01</div>
-        <h3 data-ar="اختر المشروع" data-en="Choose a project">اختر المشروع</h3>
-        <p data-ar="استعرض المشاريع المتاحة وحدد المجال الذي ترغب في دعمه." data-en="Browse available projects and select the cause you want to support.">
-          استعرض المشاريع المتاحة وحدد المجال الذي ترغب في دعمه.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-num">02</div>
-        <h3 data-ar="أدخل بيانات المساهمة" data-en="Enter contribution details">أدخل بيانات المساهمة</h3>
-        <p data-ar="حدد المبلغ بالجنيه السوداني وأرفق إشعار التحويل." data-en="Enter the amount in Sudanese pounds and attach your transfer receipt.">
-          حدد المبلغ بالجنيه السوداني وأرفق إشعار التحويل.
-        </p>
-      </div>
-
-      <div class="step">
-        <div class="step-num">03</div>
-        <h3 data-ar="انتظر التأكيد" data-en="Wait for confirmation">انتظر التأكيد</h3>
-        <p data-ar="تُراجع المساهمة من الإدارة، ولا تُضاف إلى إجمالي المشروع إلا بعد اعتمادها." data-en="The team reviews each contribution. It is added to project totals only after approval.">
-          تُراجع المساهمة من الإدارة، ولا تُضاف إلى إجمالي المشروع إلا بعد اعتمادها.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Payment methods -->
-
-<section class="section bank-section" id="bank">
-  <div class="container">
-
-    <div class="section-head">
-      <div class="eyebrow" data-ar="وسائل المساهمة" data-en="Contribution methods">وسائل المساهمة</div>
-
-      <h2 data-ar="طرق المساهمة المعتمدة" data-en="Verified ways to contribute">طرق المساهمة المعتمدة</h2>
-
-      <p
-        data-ar="ستظهر هنا حسابات التحويل التي تعتمدها الإدارة."
-        data-en="Verified transfer account details will appear here.">
-        ستظهر هنا حسابات التحويل التي تعتمدها الإدارة.
-      </p>
-    </div>
-
-    <div class="bank-note">
-      <div class="bank-icon">⌑</div>
-
-      <div>
-        <h3 data-ar="الحسابات البنكية ستُعرض بعد اعتمادها" data-en="Bank accounts will appear once verified">
-          الحسابات البنكية ستُعرض بعد اعتمادها
-        </h3>
-
-        <p
-          data-ar="لم تتم إضافة أي بيانات مصرفية تجريبية حتى لا يتم التحويل إلى حساب غير صحيح. ستُدار الحسابات من لوحة الإدارة."
-          data-en="No sample bank details are displayed to avoid transfers to incorrect accounts. Accounts will be managed in the admin panel.">
-          لم تتم إضافة أي بيانات مصرفية تجريبية حتى لا يتم التحويل إلى حساب غير صحيح. ستُدار الحسابات من لوحة الإدارة.
-        </p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CTA -->
-
-<section class="cta">
-  <div class="container">
-
-    <div class="cta-box">
-      <div>
-        <h2 data-ar="كل مساهمة تصنع فرقاً" data-en="Every contribution makes a difference">
-          كل مساهمة تصنع فرقاً
-        </h2>
-
-        <p data-ar="ابدأ اليوم بخطوة صغيرة نحو أثر أكبر." data-en="Take a small step toward a greater impact today.">
-          ابدأ اليوم بخطوة صغيرة نحو أثر أكبر.
-        </p>
-      </div>
-
-      <a class="btn white" href="#projects" data-ar="اختر مشروعك الآن" data-en="Choose a project">
-        اختر مشروعك الآن
-      </a>
-    </div>
-
-  </div>
-</section>
-
+<div id="projectsLoading" class="loading-state" data-ar="جارٍ تحميل المشاريع..." data-en="Loading projects...">جارٍ تحميل المشاريع...</div>
+<div class="projects" id="projectsGrid" aria-live="polite"></div>
+<div id="projectsEmpty" class="empty-state" hidden><h3 data-ar="لا توجد مشاريع منشورة حالياً" data-en="No projects published yet">لا توجد مشاريع منشورة حالياً</h3><p data-ar="ستظهر المشاريع هنا فور نشرها وتفعيل استقبال المساهمات من الإدارة." data-en="Projects will appear here once published and enabled to receive contributions by the administration.">ستظهر المشاريع هنا فور نشرها وتفعيل استقبال المساهمات من الإدارة.</p></div>
+<div id="projectsError" class="error-state" hidden><h3 data-ar="تعذر تحميل المشاريع" data-en="Unable to load projects">تعذر تحميل المشاريع</h3><p id="projectsErrorMessage">يرجى المحاولة لاحقاً.</p><button class="btn primary" id="retryProjects" type="button" data-ar="إعادة المحاولة" data-en="Try again">إعادة المحاولة</button></div>
+</div></section>
+<section class="section how" id="how"><div class="container">
+<div class="section-head"><div class="eyebrow" data-ar="خطوات بسيطة" data-en="Simple steps">خطوات بسيطة</div><h2 data-ar="كيف تتم المساهمة؟" data-en="How does it work?">كيف تتم المساهمة؟</h2><p data-ar="عملية واضحة تساعدك على اختيار المشروع وتقديم مساهمتك ومتابعة اعتمادها." data-en="A clear process to choose a project, submit your contribution and track its confirmation.">عملية واضحة تساعدك على اختيار المشروع وتقديم مساهمتك ومتابعة اعتمادها.</p></div>
+<div class="steps">
+<div class="step"><div class="step-num">01</div><h3 data-ar="اختر المشروع" data-en="Choose a project">اختر المشروع</h3><p data-ar="استعرض المشاريع المتاحة وحدد المجال الذي ترغب في دعمه." data-en="Browse available projects and select the cause you want to support.">استعرض المشاريع المتاحة وحدد المجال الذي ترغب في دعمه.</p></div>
+<div class="step"><div class="step-num">02</div><h3 data-ar="أدخل بيانات المساهمة" data-en="Enter contribution details">أدخل بيانات المساهمة</h3><p data-ar="حدد المبلغ بالجنيه السوداني وأرفق إشعار التحويل." data-en="Enter the amount in Sudanese pounds and attach your transfer receipt.">حدد المبلغ بالجنيه السوداني وأرفق إشعار التحويل.</p></div>
+<div class="step"><div class="step-num">03</div><h3 data-ar="انتظر التأكيد" data-en="Wait for confirmation">انتظر التأكيد</h3><p data-ar="تُراجع المساهمة من الإدارة، ولا تُضاف إلى إجمالي المشروع إلا بعد اعتمادها." data-en="The team reviews each contribution. It is added to project totals only after approval.">تُراجع المساهمة من الإدارة، ولا تُضاف إلى إجمالي المشروع إلا بعد اعتمادها.</p></div>
+</div></div></section>
+<section class="section bank-section" id="bank"><div class="container">
+<div class="section-head"><div class="eyebrow" data-ar="وسائل المساهمة" data-en="Contribution methods">وسائل المساهمة</div><h2 data-ar="طرق المساهمة المعتمدة" data-en="Verified ways to contribute">طرق المساهمة المعتمدة</h2><p data-ar="ستظهر هنا حسابات التحويل التي تعتمدها الإدارة." data-en="Verified transfer account details will appear here.">ستظهر هنا حسابات التحويل التي تعتمدها الإدارة.</p></div>
+<div class="bank-note"><div class="bank-icon">⌑</div><div><h3 data-ar="الحسابات البنكية ستُعرض بعد اعتمادها" data-en="Bank accounts will appear once verified">الحسابات البنكية ستُعرض بعد اعتمادها</h3><p data-ar="لم تتم إضافة أي بيانات مصرفية تجريبية حتى لا يتم التحويل إلى حساب غير صحيح. ستُدار الحسابات من لوحة الإدارة." data-en="No sample bank details are displayed to avoid transfers to incorrect accounts. Accounts will be managed in the admin panel.">لم تتم إضافة أي بيانات مصرفية تجريبية حتى لا يتم التحويل إلى حساب غير صحيح. ستُدار الحسابات من لوحة الإدارة.</p></div></div>
+</div></section>
+<section class="cta"><div class="container"><div class="cta-box"><div><h2 data-ar="كل مساهمة تصنع فرقاً" data-en="Every contribution makes a difference">كل مساهمة تصنع فرقاً</h2><p data-ar="ابدأ اليوم بخطوة صغيرة نحو أثر أكبر." data-en="Take a small step toward a greater impact today.">ابدأ اليوم بخطوة صغيرة نحو أثر أكبر.</p></div><a class="btn white" href="#projects" data-ar="اختر مشروعك الآن" data-en="Choose a project">اختر مشروعك الآن</a></div></div></section>
 </main>
-
-<footer>
-  <div class="container foot">
-    <p>© <span id="year"></span> AIN COMPANY — ENGINEERING & WATER SOLUTIONS</p>
-    <a href="index.html" data-ar="العودة إلى الموقع الرئيسي" data-en="Back to main website">
-      العودة إلى الموقع الرئيسي
-    </a>
-  </div>
-</footer>
-
-<!-- Donation Modal -->
-
-<div class="modal" id="donationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-
-  <div class="dialog">
-
-    <div class="dialog-head">
-      <h2 id="modalTitle" data-ar="نموذج المساهمة" data-en="Contribution form">نموذج المساهمة</h2>
-      <button class="close" id="closeModal" aria-label="Close">×</button>
-    </div>
-
-    <div class="dialog-body">
-
-      <div class="selected-project" id="selectedProject">المشروع المحدد</div>
-
-      <form id="donationForm" enctype="multipart/form-data">
-
-        <div class="form-grid">
-
-          <div class="field full">
-            <label for="donorName" data-ar="الاسم الكامل" data-en="Full name">الاسم الكامل</label>
-
-            <input
-              id="donorName"
-              name="donor_name"
-              type="text"
-              autocomplete="name"
-              maxlength="150"
-              required
-              placeholder="الاسم الكامل">
-          </div>
-
-          <div class="field">
-            <label for="donorPhone" data-ar="رقم الهاتف (اختياري)" data-en="Phone number (optional)">
-              رقم الهاتف (اختياري)
-            </label>
-
-            <input
-              id="donorPhone"
-              name="donor_phone"
-              type="tel"
-              maxlength="40"
-              autocomplete="tel"
-              placeholder="+249...">
-          </div>
-
-          <div class="field">
-            <label for="donationAmount" data-ar="مبلغ المساهمة بالجنيه السوداني" data-en="Contribution amount (SDG)">
-              مبلغ المساهمة بالجنيه السوداني
-            </label>
-
-            <input
-              id="donationAmount"
-              name="donor_amount"
-              type="number"
-              min="1"
-              max="9999999999999999"
-              step="0.0001"
-              required
-              placeholder="0">
-          </div>
-
-          <div class="field full">
-            <label data-ar="مبالغ مقترحة (جنيه سوداني)" data-en="Suggested amounts (SDG)">
-              مبالغ مقترحة (جنيه سوداني)
-            </label>
-
-            <div class="amount-presets">
-              <button type="button" data-amount="5000">5,000</button>
-              <button type="button" data-amount="10000">10,000</button>
-              <button type="button" data-amount="25000">25,000</button>
-              <button type="button" data-amount="50000">50,000</button>
-            </div>
-          </div>
-
-          <div class="field full">
-            <label for="proof" data-ar="إشعار التحويل (إجباري)" data-en="Transfer receipt (required)">
-              إشعار التحويل (إجباري)
-            </label>
-
-            <input
-              id="proof"
-              name="proof"
-              type="file"
-              accept="image/jpeg,image/png,image/webp,application/pdf"
-              required>
-
-            <span class="hint"
-              data-ar="ارفق صورة أو ملف PDF لإشعار التحويل. الحد الأقصى 10 ميجابايت."
-              data-en="Attach a transfer receipt image or PDF. Maximum size: 10 MB.">
-              ارفق صورة أو ملف PDF لإشعار التحويل. الحد الأقصى 10 ميجابايت.
-            </span>
-          </div>
-
-        </div>
-
-        <div class="payment-box">
-          <strong data-ar="بيانات التحويل" data-en="Transfer details">بيانات التحويل</strong>
-
-          <p
-            data-ar="ستظهر بيانات الحساب المعتمدة هنا بعد إضافتها من لوحة الإدارة. لا تحوّل إلى أي حساب قبل التأكد من بياناته."
-            data-en="Verified account details will appear here once added by the admin. Do not transfer before checking the account information.">
-            ستظهر بيانات الحساب المعتمدة هنا بعد إضافتها من لوحة الإدارة. لا تحوّل إلى أي حساب قبل التأكد من بياناته.
-          </p>
-        </div>
-
-        <button
-          class="btn primary submit"
-          id="submitDonation"
-          type="submit"
-          data-ar="إرسال بيانات المساهمة"
-          data-en="Submit contribution details">
-          إرسال بيانات المساهمة
-        </button>
-
-        <p class="notice"
-          data-ar="لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة."
-          data-en="Your contribution will only be confirmed after the team reviews and approves the transfer receipt.">
-          لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة.
-        </p>
-
-      </form>
-    </div>
-  </div>
+<footer><div class="container foot"><p>© <span id="year"></span> AIN COMPANY — ENGINEERING & WATER SOLUTIONS</p><a href="index.html" data-ar="العودة إلى الموقع الرئيسي" data-en="Back to main website">العودة إلى الموقع الرئيسي</a></div></footer>
+<div class="modal" id="donationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog">
+<div class="dialog-head"><h2 id="modalTitle" data-ar="نموذج المساهمة" data-en="Contribution form">نموذج المساهمة</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+<div class="dialog-body"><div class="selected-project" id="selectedProject">المشروع المحدد</div>
+<form id="donationForm" enctype="multipart/form-data"><div class="form-grid">
+<div class="field full"><label for="donorName" data-ar="الاسم الكامل" data-en="Full name">الاسم الكامل</label><input id="donorName" name="donor_name" type="text" autocomplete="name" maxlength="150" required placeholder="الاسم الكامل"></div>
+<div class="field"><label for="donorPhone" data-ar="رقم الهاتف (اختياري)" data-en="Phone number (optional)">رقم الهاتف (اختياري)</label><input id="donorPhone" name="donor_phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+249..."></div>
+<div class="field"><label for="donationAmount" data-ar="مبلغ التبرع" data-en="Donation amount">مبلغ التبرع  </label><input id="donationAmount" name="donor_amount" type="number" min="1" max="9999999999999999" step="0.0001" required placeholder="0"></div>
+<div class="field full"><label data-ar="مبالغ مقترحة (جنيه سوداني)" data-en="Suggested amounts (SDG)">مبالغ مقترحة (جنيه سوداني)</label><div class="amount-presets"><button type="button" data-amount="5000">5,000</button><button type="button" data-amount="10000">10,000</button><button type="button" data-amount="25000">25,000</button><button type="button" data-amount="50000">50,000</button></div></div>
+<div class="field full"><label for="proof" data-ar="إشعار التحويل (إجباري)" data-en="Transfer receipt (required)">إشعار التحويل (إجباري)</label><input id="proof" name="proof" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><span class="hint" data-ar="ارفق صورة أو ملف PDF لإشعار التحويل. الحد الأقصى 10 ميجابايت." data-en="Attach a transfer receipt image or PDF. Maximum size: 10 MB.">ارفق صورة أو ملف PDF لإشعار التحويل. الحد الأقصى 10 ميجابايت.</span></div>
 </div>
-
-
+<div class="payment-box"><strong data-ar="بيانات التحويل" data-en="Transfer details">بيانات التحويل</strong><p data-ar="ستظهر بيانات الحساب المعتمدة هنا بعد إضافتها من لوحة الإدارة. لا تحوّل إلى أي حساب قبل التأكد من بياناته." data-en="Verified account details will appear here once added by the admin. Do not transfer before checking the account information.">ستظهر بيانات الحساب المعتمدة هنا بعد إضافتها من لوحة الإدارة. لا تحوّل إلى أي حساب قبل التأكد من بياناته.</p></div>
+<button class="btn primary submit" id="submitDonation" type="submit" data-ar="إرسال بيانات المساهمة" data-en="Submit contribution details">إرسال بيانات المساهمة</button>
+<p class="notice" data-ar="لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة." data-en="Your contribution will only be confirmed after the team reviews and approves the transfer receipt.">لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة.</p>
+</form></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
- <script>
-/* =========================================
-   AIN COMPANY - DONATION PAGE
-   Supabase Edge Function Integration
-========================================= */
-
-const SUPABASE_FUNCTION_URL =
-  "https://tsboipmicxioeeulrypw.supabase.co/functions/v1/submit-donation";
-
-/*
-  ضع المفتاح العام sb_publishable_ هنا.
-  ممنوع وضع sb_secret_ في كود الواجهة.
-*/
+<script>
+/* AIN COMPANY - Donation page */
+const SUPABASE_URL = "https://tsboipmicxioeeulrypw.supabase.co";
+const SUPABASE_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/submit-donation`;
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wXKMWSsiJ9EDc6XS0Y0GnQ_gzkiMltX";
-
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
-const ALLOWED_FILE_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "application/pdf"
-];
-
+const ALLOWED_FILE_TYPES = ["image/jpeg","image/png","image/webp","application/pdf"];
 const $ = selector => document.querySelector(selector);
-
-let currentProject = "";
-let currentProjectEn = "";
-let currentProjectId = "";
-let lang = "ar";
-let isSubmitting = false;
-let toastTimer = null;
-
+let currentProject = "", currentProjectEn = "", currentProjectId = "";
+let lang = "ar", isSubmitting = false, toastTimer = null;
+let loadedProjects = [];
+const projectImageIndexes = new Map();
 $("#year").textContent = new Date().getFullYear();
 
-/* =========================================
-   TRANSLATIONS
-========================================= */
-
 const messages = {
-  ar: {
-    missingProject: "هذا المشروع غير مربوط بقاعدة البيانات حتى الآن.",
-    missingKey: "يجب إعداد مفتاح Supabase العام أولاً.",
-    invalidFile: "نوع الملف غير مدعوم. استخدم JPG أو PNG أو WebP أو PDF.",
-    largeFile: "حجم الملف يتجاوز 10 ميجابايت.",
-    sending: "جارٍ إرسال المساهمة...",
-    success: "تم استلام طلب مساهمتك بنجاح. ستتم مراجعته من الإدارة.",
-    failed: "تعذر إرسال المساهمة. حاول مرة أخرى.",
-    invalidData: "يرجى التأكد من صحة البيانات وإرفاق إشعار التحويل.",
-    unavailable: "المشروع غير متاح حالياً لاستقبال المساهمات.",
-    serverError: "حدث خطأ أثناء معالجة الطلب. يرجى المحاولة لاحقاً."
-  },
-  en: {
-    missingProject: "This project is not connected to the database yet.",
-    missingKey: "Please configure the Supabase publishable key first.",
-    invalidFile: "Unsupported file. Use JPG, PNG, WebP or PDF.",
-    largeFile: "The file exceeds the 10 MB limit.",
-    sending: "Submitting your contribution...",
-    success: "Your contribution request was received successfully and will be reviewed.",
-    failed: "Unable to submit your contribution. Please try again.",
-    invalidData: "Please check your information and attach the transfer receipt.",
-    unavailable: "This project is currently unavailable for contributions.",
-    serverError: "An error occurred while processing your request. Please try again."
-  }
+ ar:{missingProject:"هذا المشروع غير مربوط بقاعدة البيانات حتى الآن.",missingKey:"يجب إعداد مفتاح Supabase العام أولاً.",invalidFile:"نوع الملف غير مدعوم. استخدم JPG أو PNG أو WebP أو PDF.",largeFile:"حجم الملف يتجاوز 10 ميجابايت.",sending:"جارٍ إرسال المساهمة...",success:"تم استلام طلب مساهمتك بنجاح. ستتم مراجعته من الإدارة.",failed:"تعذر إرسال المساهمة. حاول مرة أخرى.",invalidData:"يرجى التأكد من صحة البيانات وإرفاق إشعار التحويل.",unavailable:"المشروع غير متاح حالياً لاستقبال المساهمات.",serverError:"حدث خطأ أثناء معالجة الطلب. يرجى المحاولة لاحقاً.",loadError:"تعذر الاتصال بقاعدة البيانات. تحقق من الاتصال وسياسات القراءة العامة."},
+ en:{missingProject:"This project is not connected to the database yet.",missingKey:"Please configure the Supabase publishable key first.",invalidFile:"Unsupported file. Use JPG, PNG, WebP or PDF.",largeFile:"The file exceeds the 10 MB limit.",sending:"Submitting your contribution...",success:"Your contribution request was received successfully and will be reviewed.",failed:"Unable to submit your contribution. Please try again.",invalidData:"Please check your information and attach the transfer receipt.",unavailable:"This project is currently unavailable for contributions.",serverError:"An error occurred while processing your request. Please try again.",loadError:"Unable to connect to the database. Check your connection and public read policies."}
 };
+function message(key){return messages[lang][key]||key}
+function showToast(text,type=""){const toast=$("#toast");clearTimeout(toastTimer);toast.textContent=text;toast.className=`toast show ${type}`;toastTimer=setTimeout(()=>toast.className="toast",4500)}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function publicHeaders(){return {apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}}
 
-function message(key) {
-  return messages[lang][key] || key;
+/* Public REST read helper. The key is publishable, never a service-role secret. */
+async function supabasePublicGet(resource){
+ const response=await fetch(`${SUPABASE_URL}/rest/v1/${resource}`,{headers:publicHeaders()});
+ const body=await response.json().catch(()=>null);
+ if(!response.ok) throw new Error(body?.message||body?.error||`Supabase HTTP ${response.status}`);
+ if(!Array.isArray(body)) throw new Error("Unexpected Supabase response");
+ return body;
+}
+function donationMediaURL(path){
+ return `${SUPABASE_URL}/storage/v1/object/public/donation-media/${String(path).split("/").map(encodeURIComponent).join("/")}`;
+}
+function formatSDG(value){
+ const number=Number(value);
+ if(!Number.isFinite(number)) return "—";
+ return new Intl.NumberFormat(lang==="ar"?"ar":"en",{maximumFractionDigits:2}).format(number);
+}
+function setProjectState(state){
+ $("#projectsLoading").hidden=state!=="loading";
+ $("#projectsEmpty").hidden=state!=="empty";
+ $("#projectsError").hidden=state!=="error";
+ $("#projectsGrid").hidden=state!=="loaded";
+}
+function renderProjects(projects){
+ const grid=$("#projectsGrid");
+ if(!projects.length){grid.innerHTML="";setProjectState("empty");return}
+ grid.innerHTML=projects.map(project=>{
+  const title=lang==="ar"?(project.title_ar||project.title_en):(project.title_en||project.title_ar);
+  const description=lang==="ar"?(project.description_ar||project.description_en):(project.description_en||project.description_ar);
+  const images=project.media||[];
+const imageIndex=images.length
+  ? ((projectImageIndexes.get(project.id)||0)%images.length)
+  : 0;
+const media=images[imageIndex];
+const image=media?donationMediaURL(media.storage_path):"";
+
+const imageControls=images.length>1?`
+<button class="image-nav prev" type="button"
+data-image-step="-1" data-project-id="${escapeHTML(project.id)}">‹</button>
+<button class="image-nav next" type="button"
+data-image-step="1" data-project-id="${escapeHTML(project.id)}">›</button>
+<span class="image-counter">${imageIndex+1} / ${images.length}</span>
+`:"";
+  const alt=lang==="ar"?(media?.alt_text_ar||title):(media?.alt_text_en||title);
+  const goal=Number(project.goal.goal_amount);
+  return `<article class="project" data-project-card="${escapeHTML(project.id)}">
+   <div class="project-photo">
+${image?`<img src="${escapeHTML(image)}" alt="${escapeHTML(alt)}" loading="lazy">`:""}
+${imageControls}
+<span class="tag">${lang==="ar"?"مشروع متاح للمساهمة":"Open for contributions"}</span></div>
+   <div class="project-body"><h3>${escapeHTML(title)}</h3><p>${escapeHTML(description||"")}</p>
+   <div class="progress-meta"><span>${lang==="ar"?"الهدف":"Goal"}</span><span>${formatSDG(goal)} ${lang==="ar"?"جنيه":"SDG"}</span></div>
+   <div class="money-row"><span>${lang==="ar"?"العملة":"Currency"}</span><strong>SDG</strong></div>
+   <div class="project-actions"><button class="btn primary donate-btn" type="button" data-project="${escapeHTML(project.title_ar||project.title_en||"")}" data-project-en="${escapeHTML(project.title_en||project.title_ar||"")}" data-project-id="${escapeHTML(project.id)}">${lang==="ar"?"ساهم الآن":"Contribute now"}</button></div>
+   </div></article>`;
+ }).join("");
+ setProjectState("loaded");
+}
+async function loadDonationProjects(){
+ setProjectState("loading");
+ $("#projectsGrid").innerHTML="";
+ try{
+  if(!SUPABASE_PUBLISHABLE_KEY||SUPABASE_PUBLISHABLE_KEY.startsWith("sb_secret_")) throw new Error(message("missingKey"));
+  const projects=await supabasePublicGet("donation_projects?select=id,title_ar,title_en,description_ar,description_en,category_id,published_at&status=eq.published&order=published_at.desc");
+  if(!projects.length){loadedProjects=[];renderProjects([]);$("#impactProjects").textContent="0";return}
+  const ids=projects.map(p=>p.id).filter(Boolean);
+  const inFilter=`(${ids.join(",")})`;
+  const [goals,media]=await Promise.all([
+   supabasePublicGet(`donation_project_goals?select=project_id,goal_amount,currency_code,donations_enabled,post_goal_action&project_id=in.${encodeURIComponent(inFilter)}`),
+   supabasePublicGet(`donation_project_media?select=project_id,storage_path,media_type,alt_text_ar,alt_text_en,display_order&project_id=in.${encodeURIComponent(inFilter)}&media_type=eq.image&order=display_order.asc`)
+  ]);
+  const goalByProject=new Map(goals.map(goal=>[goal.project_id,goal]));
+  const mediaByProject=new Map();
+  media.forEach(item=>{if(!mediaByProject.has(item.project_id))mediaByProject.set(item.project_id,[]);mediaByProject.get(item.project_id).push(item)});
+  loadedProjects=projects.filter(project=>{
+   const goal=goalByProject.get(project.id);
+   return goal&&goal.currency_code==="SDG"&&goal.donations_enabled===true;
+  }).map(project=>({...project,goal:goalByProject.get(project.id),media:mediaByProject.get(project.id)||[]}));
+  renderProjects(loadedProjects);
+  $("#impactProjects").textContent=formatSDG(loadedProjects.length);
+ }catch(error){
+  console.error("Loading donation projects failed:",error);
+  $("#projectsErrorMessage").textContent=lang==="ar"?message("loadError"):message("loadError");
+  setProjectState("error");
+ }
 }
 
-/* =========================================
-   TOAST
-========================================= */
+/* Open the contribution form through delegated handling for dynamically loaded cards. */
+ $("#projectsGrid").addEventListener("click",event=>{
+ const imageButton=event.target.closest(".image-nav");
 
-function showToast(text, type = "") {
-  const toast = $("#toast");
+ if(imageButton){
+  const id=imageButton.dataset.projectId;
+  const project=loadedProjects.find(p=>p.id===id);
+  const count=project?.media?.length||0;
 
-  clearTimeout(toastTimer);
+  if(count>1){
+   const current=projectImageIndexes.get(id)||0;
+   const step=Number(imageButton.dataset.imageStep);
 
-  toast.textContent = text;
-  toast.className = `toast show ${type}`;
+   projectImageIndexes.set(id,(current+step+count)%count);
+   renderProjects(loadedProjects);
+  }
+  return;
+ }
 
-  toastTimer = setTimeout(() => {
-    toast.className = "toast";
-  }, 4500);
+ const button=event.target.closest(".donate-btn");
+ if(!button)return;
+
+ openDonation(
+  button.dataset.project,
+  button.dataset.projectEn,
+  button.dataset.projectId
+ );
+});
+function openDonation(ar,en,projectId){
+ if(isSubmitting)return;
+ currentProject=ar||"";currentProjectEn=en||"";currentProjectId=projectId||"";
+ $("#selectedProject").textContent=lang==="ar"?currentProject:currentProjectEn;
+ $("#donationModal").classList.add("open");document.body.style.overflow="hidden";
+ setTimeout(()=>$("#donorName").focus(),100);
 }
-
-/* =========================================
-   MODAL
-========================================= */
-
-function openDonation(ar, en, projectId) {
-  if (isSubmitting) return;
-
-  currentProject = ar || "";
-  currentProjectEn = en || "";
-  currentProjectId = projectId || "";
-
-  $("#selectedProject").textContent =
-    lang === "ar" ? currentProject : currentProjectEn;
-
-  $("#donationModal").classList.add("open");
-  document.body.style.overflow = "hidden";
-
-  setTimeout(() => {
-    $("#donorName").focus();
-  }, 100);
+function closeDonation(){
+ if(isSubmitting)return;
+ $("#donationModal").classList.remove("open");document.body.style.overflow="";
 }
-
-function closeDonation() {
-  if (isSubmitting) return;
-
-  $("#donationModal").classList.remove("open");
-  document.body.style.overflow = "";
+$("#closeModal").addEventListener("click",closeDonation);
+$("#donationModal").addEventListener("click",event=>{if(event.target.id==="donationModal")closeDonation()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDonation()});
+document.querySelectorAll("[data-amount]").forEach(button=>button.addEventListener("click",()=>{$("#donationAmount").value=button.dataset.amount}));
+function validateProof(file){
+ if(!file){showToast(message("invalidData"),"error");return false}
+ if(!ALLOWED_FILE_TYPES.includes(file.type)){showToast(message("invalidFile"),"error");return false}
+ if(file.size>MAX_FILE_SIZE){showToast(message("largeFile"),"error");return false}
+ return true;
 }
+$("#proof").addEventListener("change",()=>{const file=$("#proof").files[0];if(file&&!validateProof(file))$("#proof").value=""});
 
-/* =========================================
-   DONATION BUTTONS
-========================================= */
-
-document.querySelectorAll(".donate-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    openDonation(
-      button.dataset.project,
-      button.dataset.projectEn,
-      button.dataset.projectId
-    );
-  });
+$("#donationForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(isSubmitting)return;
+ const form=event.currentTarget,submitButton=$("#submitDonation");
+ if(!form.reportValidity())return;
+ if(!currentProjectId){showToast(message("missingProject"),"error");return}
+ if(!SUPABASE_PUBLISHABLE_KEY||SUPABASE_PUBLISHABLE_KEY.startsWith("sb_secret_")){showToast(message("missingKey"),"error");return}
+ const donorName=$("#donorName").value.trim(),donorPhone=$("#donorPhone").value.trim();
+ const amount=Number($("#donationAmount").value),proof=$("#proof").files[0];
+ if(!donorName||donorName.length>150||!Number.isFinite(amount)||amount<=0){showToast(message("invalidData"),"error");return}
+ if(!validateProof(proof))return;
+ const formData=new FormData();
+ formData.set("project_id",currentProjectId);formData.set("donor_name",donorName);
+ formData.set("donor_amount",String(amount));formData.set("proof",proof);
+ if(donorPhone)formData.set("donor_phone",donorPhone);
+ isSubmitting=true;submitButton.disabled=true;
+ const originalText=submitButton.textContent;submitButton.textContent=message("sending");showToast(message("sending"));
+ try{
+  const response=await fetch(SUPABASE_FUNCTION_URL,{method:"POST",headers:{apikey:SUPABASE_PUBLISHABLE_KEY},body:formData});
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!result||result.success!==true){
+   const serverError=String(result?.error||"");
+   if(serverError.includes("Project is unavailable")||serverError.includes("Donations are currently unavailable"))throw new Error(message("unavailable"));
+   console.error("Donation API response:",result);throw new Error(message("failed"));
+  }
+  form.reset();$("#donationModal").classList.remove("open");document.body.style.overflow="";
+  showToast(message("success"),"success");
+ }catch(error){console.error("Donation submission error:",error);showToast(error.message||message("failed"),"error")}
+ finally{isSubmitting=false;submitButton.disabled=false;submitButton.textContent=lang==="ar"?"إرسال بيانات المساهمة":"Submit contribution details"}
 });
 
-/* =========================================
-   PROJECT DETAILS
-========================================= */
-
-document.querySelectorAll(".details-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    showToast(
-      lang === "ar"
-        ? "ستُعرض تفاصيل المشروع الكاملة عند ربط بيانات المشاريع."
-        : "Full project details will appear when project data is connected."
-    );
-  });
+/* Theme */
+$("#themeBtn").addEventListener("click",()=>{
+ const root=document.documentElement;root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";
+ $("#themeBtn").textContent=root.dataset.theme==="dark"?"☀":"☾";
 });
 
-/* =========================================
-   CLOSE MODAL
-========================================= */
-
-$("#closeModal").addEventListener("click", closeDonation);
-
-$("#donationModal").addEventListener("click", event => {
-  if (event.target.id === "donationModal") {
-    closeDonation();
-  }
+/* Language: update static content and re-render dynamic project cards. */
+$("#langBtn").addEventListener("click",()=>{
+ lang=lang==="ar"?"en":"ar";const english=lang==="en";
+ document.documentElement.lang=lang;document.documentElement.dir=english?"ltr":"rtl";
+ document.body.classList.toggle("en",english);$("#langBtn").textContent=english?"ع":"EN";
+ document.querySelectorAll("[data-ar][data-en]").forEach(element=>{
+  const value=element.dataset[lang];
+  if(element.tagName==="H1")element.innerHTML=value;else element.textContent=value;
+ });
+ $("#selectedProject").textContent=english?currentProjectEn:currentProject;
+ if(!isSubmitting)$("#submitDonation").textContent=english?"Submit contribution details":"إرسال بيانات المساهمة";
+ renderProjects(loadedProjects);
+ if(!$("#projectsError").hidden)$("#projectsErrorMessage").textContent=message("loadError");
 });
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeDonation();
-  }
-});
-
-/* =========================================
-   SUGGESTED AMOUNTS
-========================================= */
-
-document.querySelectorAll("[data-amount]").forEach(button => {
-  button.addEventListener("click", () => {
-    $("#donationAmount").value = button.dataset.amount;
-    $("#donationAmount").dispatchEvent(new Event("input"));
-  });
-});
-
-/* =========================================
-   FILE VALIDATION
-========================================= */
-
-function validateProof(file) {
-  if (!file) {
-    showToast(message("invalidData"), "error");
-    return false;
-  }
-
-  if (!ALLOWED_FILE_TYPES.includes(file.type)) {
-    showToast(message("invalidFile"), "error");
-    return false;
-  }
-
-  if (file.size > MAX_FILE_SIZE) {
-    showToast(message("largeFile"), "error");
-    return false;
-  }
-
-  return true;
-}
-
-$("#proof").addEventListener("change", () => {
-  const file = $("#proof").files[0];
-
-  if (file && !validateProof(file)) {
-    $("#proof").value = "";
-  }
-});
-
-/* =========================================
-   DONATION SUBMISSION
-========================================= */
-
-$("#donationForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  if (isSubmitting) return;
-
-  const form = event.currentTarget;
-  const submitButton = $("#submitDonation");
-
-  if (!form.reportValidity()) return;
-
-  /*
-    لا نسمح بالإرسال قبل ربط المشروع
-    بمعرّف UUID حقيقي من قاعدة البيانات.
-  */
-  if (!currentProjectId) {
-    showToast(message("missingProject"), "error");
-    return;
-  }
-
-  /*
-    التحقق من المفتاح العام.
-  */
-  if (
-    !SUPABASE_PUBLISHABLE_KEY ||
-    SUPABASE_PUBLISHABLE_KEY === "YOUR_SUPABASE_PUBLISHABLE_KEY" ||
-    SUPABASE_PUBLISHABLE_KEY.startsWith("sb_secret_")
-  ) {
-    showToast(message("missingKey"), "error");
-    return;
-  }
-
-  const donorName = $("#donorName").value.trim();
-  const donorPhone = $("#donorPhone").value.trim();
-  const amount = Number($("#donationAmount").value);
-  const proof = $("#proof").files[0];
-
-  if (!donorName || donorName.length > 150) {
-    showToast(message("invalidData"), "error");
-    $("#donorName").focus();
-    return;
-  }
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    showToast(message("invalidData"), "error");
-    $("#donationAmount").focus();
-    return;
-  }
-
-  if (!validateProof(proof)) return;
-
-  /*
-    تجهيز البيانات المرسلة.
-    لا يوجد اختيار عملة في الواجهة.
-    نرسل SDG لتتوافق البيانات مع نسخة
-    Edge Function الحالية التي تتحقق من هذا الحقل.
-  */
-  const formData = new FormData();
-
-  formData.set("project_id", currentProjectId);
-  formData.set("donor_name", donorName);
-  formData.set("donor_amount", String(amount));
-  formData.set("donor_currency", "SDG");
-  formData.set("proof", proof);
-
-  if (donorPhone) {
-    formData.set("donor_phone", donorPhone);
-  }
-
-  /*
-    لا نرسل وسيلة دفع.
-  */
-  formData.delete("payment_method_id");
-
-  isSubmitting = true;
-  submitButton.disabled = true;
-
-  const originalText = submitButton.textContent;
-  submitButton.textContent = message("sending");
-
-  showToast(message("sending"));
-
-  try {
-    const response = await fetch(SUPABASE_FUNCTION_URL, {
-      method: "POST",
-      headers: {
-        "apikey": SUPABASE_PUBLISHABLE_KEY
-      },
-      body: formData
-    });
-
-    let result;
-
-    try {
-      result = await response.json();
-    } catch {
-      throw new Error(message("serverError"));
-    }
-
-    if (!response.ok || !result || result.success !== true) {
-      const serverError = String(result?.error || "");
-
-      if (
-        serverError.includes("Project is unavailable") ||
-        serverError.includes("Donations are currently unavailable")
-      ) {
-        throw new Error(message("unavailable"));
-      }
-
-      console.error("Donation API response:", result);
-      throw new Error(message("failed"));
-    }
-
-    /*
-      لا نعرض النجاح إلا بعد تأكيد الخادم.
-    */
-    form.reset();
-
-    $("#donationModal").classList.remove("open");
-    document.body.style.overflow = "";
-
-    showToast(message("success"), "success");
-
-  } catch (error) {
-    console.error("Donation submission error:", error);
-
-    showToast(
-      error.message || message("failed"),
-      "error"
-    );
-
-  } finally {
-    isSubmitting = false;
-    submitButton.disabled = false;
-
-    submitButton.textContent =
-      lang === "ar"
-        ? "إرسال بيانات المساهمة"
-        : "Submit contribution details";
-  }
-});
-
-/* =========================================
-   PROJECT FILTERS
-========================================= */
-
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    document.querySelectorAll(".project").forEach(project => {
-      const matches =
-        button.dataset.filter === "all" ||
-        project.dataset.category === button.dataset.filter;
-
-      project.style.display = matches ? "" : "none";
-    });
-  });
-});
-
-/* =========================================
-   DARK / LIGHT MODE
-========================================= */
-
-$("#themeBtn").addEventListener("click", () => {
-  const root = document.documentElement;
-
-  root.dataset.theme =
-    root.dataset.theme === "dark" ? "light" : "dark";
-
-  $("#themeBtn").textContent =
-    root.dataset.theme === "dark" ? "☀" : "☾";
-});
-
-/* =========================================
-   LANGUAGE SWITCH
-========================================= */
-
-$("#langBtn").addEventListener("click", () => {
-  lang = lang === "ar" ? "en" : "ar";
-
-  const english = lang === "en";
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir = english ? "ltr" : "rtl";
-
-  document.body.classList.toggle("en", english);
-
-  $("#langBtn").textContent = english ? "ع" : "EN";
-
-  document.querySelectorAll("[data-ar][data-en]").forEach(element => {
-    const value = element.dataset[lang];
-
-    if (element.tagName === "H1") {
-      element.innerHTML = value;
-    } else {
-      element.textContent = value;
-    }
-  });
-
-  $("#selectedProject").textContent =
-    english ? currentProjectEn : currentProject;
-
-  if (!isSubmitting) {
-    $("#submitDonation").textContent =
-      english
-        ? "Submit contribution details"
-        : "إرسال بيانات المساهمة";
-  }
-});
+$("#retryProjects").addEventListener("click",loadDonationProjects);
+loadDonationProjects();
 </script>
-
-
 </body>
 </html>
