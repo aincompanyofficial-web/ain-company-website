@@ -1,4 +1,4 @@
--- Preserve receipt/notification items independently from donation requests.
+-- Keep donation requests independent from their receipt/notification records.
 alter table public.donation_notifications
   add column if not exists proof_storage_path text;
 
@@ -24,7 +24,6 @@ begin
     raise exception 'غير مصرح بتنفيذ حذف طلبات التبرع';
   end if;
 
-  -- Create a standalone notification receipt if a donation has a file but no notification row.
   insert into public.donation_notifications
     (project_id, donation_id, notification_type, title_ar, title_en, message_ar, message_en, is_read, created_at, proof_storage_path)
   select d.project_id, d.id, 'donation_receipt',
@@ -37,7 +36,6 @@ begin
     and (p_donation_ids is null or d.id = any(p_donation_ids))
     and not exists (select 1 from public.donation_notifications n where n.donation_id = d.id);
 
-  -- Detach notifications and preserve their receipt path before deleting donation rows.
   update public.donation_notifications n
   set proof_storage_path = coalesce(n.proof_storage_path, d.proof_storage_path),
       donation_id = null
