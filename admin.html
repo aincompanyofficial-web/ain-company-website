@@ -2038,8 +2038,7 @@ async function deleteDonationNotifications(ids = null) {
   if (!confirm(promptText)) return;
   try {
     let notificationQuery = supabaseClient.from("donation_notifications")
-      .select("id,donation_id,proof_storage_path")
-      .not("proof_storage_path", "is", null);
+      .select("id,donation_id,proof_storage_path");
     if (ids !== null) notificationQuery = notificationQuery.in("id", ids);
     const { data: notificationRows, error: notificationError } = await notificationQuery;
     if (notificationError) throw notificationError;
