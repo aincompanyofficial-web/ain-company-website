@@ -2244,7 +2244,6 @@ async function loadDonationNotificationProofs() {
       empty.className = "donation-empty";
       empty.textContent = "لا توجد إيصالات تحويل لهذا الاختيار.";
       container.appendChild(empty);
-      return;
     }
 
     const projectMap = new Map(
@@ -2298,6 +2297,7 @@ async function loadDonationNotificationProofs() {
     if (projectId) detachedQuery = detachedQuery.eq("project_id", projectId);
     const { data: detachedReceipts, error: detachedError } = await detachedQuery;
     if (detachedError) throw detachedError;
+    if (detachedReceipts?.length) container.querySelector(".donation-empty")?.remove();
     (detachedReceipts || []).forEach(receipt => {
       const card = document.createElement("article");
       card.className = "donation-receipt-card";
