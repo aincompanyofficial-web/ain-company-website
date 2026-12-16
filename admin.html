@@ -2788,27 +2788,58 @@ async function editDonationProject(project, goal) {
 
 async function deleteDonationProject(project) {
   const title = project.title_ar || project.title_en || "هذا المشروع";
-  if (!confirm("هل تريد حذف مشروع «" + title + "»؟ لا يمكن التراجع عن هذا الإجراء.")) return;
+  if (!confirm("هل تريد حذف مشروع «" + title + "» وجميع تفاصيله وصوره؟ ستبقى سجلات التبرعات والمبالغ محفوظة.")) return;
 
-  const { error } = await supabaseClient
-    .from("donation_projects")
-    .delete()
-    .eq("id", project.id);
+  try {
+    // The database function performs the related-row changes in one transaction.
+    // Financial donations and notification history are retained and unlinked;
+    // goals and image metadata are deleted, and payment methods are deactivated.
+    const { data: storagePaths, error } = await supabaseClient.rpc(
+      "delete_donation_project_preserve_financial_records",
+      { p_project_id: project.id }
+    );
 
-  if (error) {
+    if (error) throw error;
+
+    // Storage is outside the Postgres transaction, so remove files only after
+    // the database transaction has successfully deleted the project.
+    const paths = Array.isArray(storagePaths) ? storagePaths.filter(Boolean) : [];
+    let storageWarning = "";
+    if (paths.length) {
+      const { error: storageError } = await supabaseClient.storage
+        .from("donation-media")
+        .remove(paths);
+      if (storageError) {
+        console.error("Donation project was deleted, but some image files remain in storage:", storageError);
+        storageWarning = " تعذر حذف بعض ملفات الصور من التخزين؛ يمكنك تنظيفها لاحقاً.";
+      }
+    }
+
+    if ($("donationProjectEditId").value === project.id) {
+      $("donationProjectForm").reset();
+      $("donationProjectEditId").value = "";
+      clearDonationProjectMediaEditor();
+      $("donationGoalBehavior").value = "pending";
+      $("saveDonationProjectBtn").textContent = "حفظ مشروع التبرع";
+    }
+
+    if ($("donationProjectFilter")?.value === project.id) $("donationProjectFilter").value = "";
+    if ($("notificationProjectFilter")?.value === project.id) $("notificationProjectFilter").value = "";
+    if ($("paymentProject")?.value === project.id) $("paymentProject").value = "";
+
+    showNotice("تم حذف المشروع وتفاصيله وصوره، مع الاحتفاظ بالسجلات المالية." + storageWarning, storageWarning ? "error" : "success");
+    await Promise.all([
+      loadDonationProjects(),
+      loadDonationProjectsForSelects(),
+      loadDonationSummary(),
+      loadDonationPayments(),
+      loadDonationRecords(),
+      loadDonationNotifications()
+    ]);
+  } catch (error) {
     console.error("Delete donation project failed:", error);
-    return showNotice("تعذر حذف المشروع. قد يكون مرتبطاً بطلبات تبرع أو سجلات أخرى. " + error.message, "error");
+    showNotice("تعذر حذف المشروع: " + (error.message || "خطأ غير معروف"), "error");
   }
-
-  if ($("donationProjectEditId").value === project.id) {
-    $("donationProjectForm").reset();
-    $("donationProjectEditId").value = "";
-    clearDonationProjectMediaEditor();
-    $("donationGoalBehavior").value = "pending";
-    $("saveDonationProjectBtn").textContent = "حفظ مشروع التبرع";
-  }
-  showNotice("تم حذف المشروع.");
-  await Promise.all([loadDonationProjects(), loadDonationProjectsForSelects(), loadDonationSummary()]);
 }
 
 // ===== EDIT PROJECT =====
