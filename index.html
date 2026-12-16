@@ -1587,6 +1587,77 @@ body.en {
   }
 }
 
+/* Project cards: square layout specifically for phone Desktop Site */
+@media (hover: none), (pointer: coarse), (max-device-width: 900px) {
+  .projects-section .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .projects-section .project-card {
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: none !important;
+  }
+
+  .projects-section .project-image {
+    height: auto;
+    flex: 0 0 54%;
+    min-height: 0;
+  }
+
+  .projects-section .project-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(10px, 2.2vw, 18px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .projects-section .project-content h3 {
+    font-size: clamp(13px, 2.1vw, 17px);
+    line-height: 1.5;
+    margin-bottom: 5px;
+  }
+
+  .projects-section .project-content p {
+    font-size: clamp(10px, 1.5vw, 12px);
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .projects-section .project-more {
+    margin-top: auto;
+    padding-top: 6px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+}
+
+/* On a normal narrow phone, keep project cards readable in one column. */
+@media (max-width: 600px), (max-device-width: 600px) {
+  .projects-section .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-section .project-card {
+    aspect-ratio: auto;
+  }
+
+  .projects-section .project-image {
+    flex: none;
+    height: 210px;
+  }
+}
+
 /* On narrow phones, prioritize readable cards over a square shape. */
 @media (max-width: 600px), (max-device-width: 600px) {
   .vision-section .vision-grid-three {
