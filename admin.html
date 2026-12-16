@@ -1875,7 +1875,11 @@ async function loadDonationPayments() {
       toggle.className = "btn btn-secondary btn-small"; toggle.style.marginInlineStart = "6px";
       toggle.textContent = method.is_active ? "إيقاف" : "تفعيل";
       toggle.addEventListener("click", () => toggleDonationPayment(method));
-      cell.append(edit, toggle); row.appendChild(cell); tbody.appendChild(row);
+      const remove = document.createElement("button");
+      remove.className = "btn btn-danger btn-small"; remove.style.marginInlineStart = "6px";
+      remove.textContent = "حذف";
+      remove.addEventListener("click", () => deleteDonationPayment(method));
+      cell.append(edit, toggle, remove); row.appendChild(cell); tbody.appendChild(row);
     });
   } catch (error) {
     console.error("Load donation payment methods:", error);
@@ -1904,6 +1908,31 @@ async function toggleDonationPayment(method) {
     .update({ is_active: !method.is_active }).eq("id", method.id);
   if (error) return showNotice(error.message, "error");
   showNotice("تم تحديث حالة الحساب البنكي");
+  await loadDonationPayments();
+}
+
+async function deleteDonationPayment(method) {
+  const confirmed = confirm(
+    "هل أنت متأكد من حذف حساب " + (method.bank_name || "") +
+    " (" + (method.account_number || "بدون رقم حساب") + ")؟ لا يمكن التراجع عن هذا الإجراء."
+  );
+  if (!confirmed) return;
+
+  const { error } = await supabaseClient
+    .from("donation_payment_methods")
+    .delete()
+    .eq("id", method.id);
+
+  if (error) {
+    console.error("Delete donation payment method:", error);
+    return showNotice(
+      "تعذر حذف الحساب البنكي. قد يكون مرتبطاً بطلبات تبرع سابقة أو لا تتوفر صلاحية الحذف. " + error.message,
+      "error"
+    );
+  }
+
+  if ($("paymentMethodId").value === method.id) resetDonationPaymentForm();
+  showNotice("تم حذف الحساب البنكي");
   await loadDonationPayments();
 }
 
