@@ -1530,6 +1530,76 @@ body {
 body.en {
   direction: ltr;
 }
+
+
+/* Stable touch scrolling + balanced cards in mobile Desktop Site */
+@media (hover: none), (pointer: coarse), (max-device-width: 900px) {
+  /* Avoid sticky touch-hover transforms that make cards jump or overlap
+     when scrolling back up and down on phones. */
+  .vision-card:hover,
+  .slogan-wrap:hover,
+  .service-card:hover,
+  .project-card:hover,
+  .value-card:hover,
+  .policy-card:hover,
+  .info-card:hover,
+  .card:hover,
+  .scope-country-card:hover {
+    transform: none !important;
+  }
+
+  /* Reveal elements should not animate their position while scrolling. */
+  .reveal,
+  .reveal.visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Keep the vision cards balanced and square in phone Desktop Site mode. */
+  .vision-section .vision-grid-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .vision-section .vision-grid-three .vision-card {
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    height: auto;
+    padding: clamp(14px, 3vw, 24px);
+    justify-content: flex-start;
+  }
+
+  .vision-section .vision-grid-three .vision-card .icon {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 14px;
+  }
+
+  .vision-section .vision-grid-three .vision-card h3 {
+    font-size: clamp(15px, 2.4vw, 19px);
+    margin-bottom: 9px;
+  }
+
+  .vision-section .vision-grid-three .vision-card p {
+    font-size: clamp(10px, 1.7vw, 12px);
+    line-height: 1.8;
+  }
+}
+
+/* On narrow phones, prioritize readable cards over a square shape. */
+@media (max-width: 600px), (max-device-width: 600px) {
+  .vision-section .vision-grid-three {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-section .vision-grid-three .vision-card {
+    aspect-ratio: auto;
+    min-height: 190px;
+    padding: 23px 20px;
+  }
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
