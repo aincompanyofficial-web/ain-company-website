@@ -222,6 +222,101 @@ img {display:block;width:100%;object-fit:cover}
   border-radius:12px;font-size:12px;font-weight:800;
   box-shadow:var(--shadow);
 }
+
+/* Elegant branded fallback for the About section when no photos are set */
+.about-visual.is-empty {
+  min-height: 430px;
+  padding: 0;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(8,125,145,.18);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(8,125,145,.17), transparent 38%),
+    radial-gradient(ellipse at 85% 82%, rgba(85,80,22,.15), transparent 36%),
+    linear-gradient(145deg, var(--surface-2), var(--surface));
+}
+.about-visual.is-empty::before,
+.about-visual.is-empty::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(8,125,145,.16);
+  border-radius: 50%;
+}
+.about-visual.is-empty::before {
+  width: 360px;
+  height: 360px;
+  inset: auto auto -190px -115px;
+  box-shadow: 0 0 0 24px rgba(8,125,145,.035), 0 0 0 50px rgba(8,125,145,.025);
+}
+.about-visual.is-empty::after {
+  width: 250px;
+  height: 250px;
+  inset: -125px -90px auto auto;
+  box-shadow: 0 0 0 22px rgba(85,80,22,.035);
+}
+.about-visual.is-empty .about-main-img,
+.about-visual.is-empty .about-small-img { display: none !important; }
+.about-fallback {
+  display: none;
+  width: min(82%, 390px);
+  min-height: 285px;
+  padding: 34px 24px;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.about-visual.is-empty .about-fallback { display: flex; }
+.about-fallback img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  padding: 8px;
+  margin-bottom: 15px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(25,45,35,.10);
+}
+.about-fallback strong {
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  line-height: 1.3;
+}
+.about-fallback span {
+  margin-top: 8px;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.about-fallback i {
+  width: 48px;
+  height: 3px;
+  margin-top: 20px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--olive), var(--teal));
+}
+@media (max-width: 760px) {
+  .about-visual.is-empty { min-height: 310px; }
+  .about-fallback { min-height: 235px; padding: 25px 18px; }
+  .about-fallback img { width: 76px; height: 76px; }
+}
+
 .about-copy p {color:var(--muted);font-size:14px;line-height:2.2;margin-bottom:18px}
 .about-points {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:28px 0}
 .about-point {display:flex;gap:10px;align-items:flex-start}
@@ -1812,6 +1907,12 @@ body.en {
       <img class="about-small-img"
        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=85"
        alt="Water and green landscape" loading="lazy">
+      <div class="about-fallback" aria-label="Ain Company">
+        <img src="assets/images/logo.png" alt="AIN Company">
+        <strong>AIN COMPANY</strong>
+        <span>ENGINEERING &amp; WATER SOLUTIONS</span>
+        <i aria-hidden="true"></i>
+      </div>
       <div class="about-label" data-i18n="aboutLabel">الهندسة من أجل الحياة</div>
     </div>
 
@@ -2892,6 +2993,8 @@ if (small) {
     small.style.display = "none";
   }
 }
+  const visual = document.querySelector(".about-visual");
+  if (visual) visual.classList.toggle("is-empty", !mainUrl && !smallUrl);
   const description = content.description || content.description_ar || content.description_en;
   const paragraph = document.querySelector('[data-i18n="aboutText"]');
   if (description && paragraph) {
