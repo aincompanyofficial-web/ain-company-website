@@ -2037,24 +2037,18 @@ async function deleteDonationNotifications(ids = null) {
     : "سيتم حذف هذا الإشعار وإيصال التحويل المرتبط به فقط. سيبقى طلب التبرع ومبلغه وحالته. هل تريد المتابعة؟";
   if (!confirm(promptText)) return;
   try {
-    let donationIds = [];
-    if (ids === null) {
-      const { data, error } = await supabaseClient.from("donations").select("id").not("proof_storage_path", "is", null);
-      if (error) throw error;
-      donationIds = (data || []).map(row => row.id);
-    } else {
-      const { data, error } = await supabaseClient.from("donation_notifications").select("donation_id").in("id", ids);
-      if (error) throw error;
-      donationIds = [...new Set((data || []).map(row => row.donation_id).filter(Boolean))];
-    }
-    const paths = await getDonationProofPaths(ids === null ? null : donationIds);
+    let notificationQuery = supabaseClient.from("donation_notifications")
+      .select("id,donation_id,proof_storage_path")
+      .not("proof_storage_path", "is", null);
+    if (ids !== null) notificationQuery = notificationQuery.in("id", ids);
+    const { data: notificationRows, error: notificationError } = await notificationQuery;
+    if (notificationError) throw notificationError;
+    const donationIds = [...new Set((notificationRows || []).map(row => row.donation_id).filter(Boolean))];
+    const linkedPaths = await getDonationProofPaths(ids === null ? null : donationIds);
+    const paths = [...new Set([...(notificationRows || []).map(row => row.proof_storage_path).filter(Boolean), ...linkedPaths])];
     const { error: storageError } = await removeDonationProofFiles(paths);
     if (storageError) throw new Error("تعذر حذف ملفات الإيصالات من التخزين، ولم يتم حذف الإشعار: " + storageError.message);
 
-    if (ids === null) {
-      const { error: clearError } = await supabaseClient.rpc("admin_clear_donation_receipts", { p_donation_ids: null });
-      if (clearError) throw clearError;
-    }
     const { data, error } = await supabaseClient.rpc("admin_delete_donation_notifications", {
       p_notification_ids: ids
     });
@@ -2290,6 +2284,45 @@ async function loadDonationNotificationProofs() {
       deleteBtn.addEventListener("click", () => deleteDonationRecords([donation.id]));
       actions.appendChild(deleteBtn);
 
+      card.append(meta, actions);
+      container.appendChild(card);
+    });
+
+    // Receipts remain visible even after their donation request has been deleted.
+    let detachedQuery = supabaseClient.from("donation_notifications")
+      .select("id,project_id,proof_storage_path,title_ar,message_ar,created_at")
+      .is("donation_id", null)
+      .not("proof_storage_path", "is", null)
+      .order("created_at", { ascending: false })
+      .limit(100);
+    if (projectId) detachedQuery = detachedQuery.eq("project_id", projectId);
+    const { data: detachedReceipts, error: detachedError } = await detachedQuery;
+    if (detachedError) throw detachedError;
+    (detachedReceipts || []).forEach(receipt => {
+      const card = document.createElement("article");
+      card.className = "donation-receipt-card";
+      const meta = document.createElement("div");
+      meta.className = "donation-receipt-meta";
+      const project = document.createElement("span");
+      project.textContent = "المشروع: " + (projectMap.get(receipt.project_id) || "—");
+      const description = document.createElement("span");
+      description.textContent = receipt.title_ar || receipt.message_ar || "إيصال محفوظ بعد حذف الطلب";
+      const date = document.createElement("span");
+      date.textContent = receipt.created_at ? new Date(receipt.created_at).toLocaleString(currentLanguage === "ar" ? "ar" : "en") : "—";
+      meta.append(project, description, date);
+      const actions = document.createElement("div");
+      actions.className = "donation-alert-actions";
+      const view = document.createElement("button");
+      view.type = "button";
+      view.className = "btn btn-primary btn-small";
+      view.textContent = currentLanguage === "en" ? "View receipt" : "عرض الإشعار";
+      view.addEventListener("click", () => showDonationReceipt(receipt));
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn btn-danger btn-small";
+      del.textContent = currentLanguage === "en" ? "Delete" : "حذف";
+      del.addEventListener("click", () => deleteDonationNotifications([receipt.id]));
+      actions.append(view, del);
       card.append(meta, actions);
       container.appendChild(card);
     });
