@@ -670,6 +670,7 @@ body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select
       <div class="donation-section-title"><div><h2>إضافة مشروع تبرع</h2><p class="donation-subtitle">يحفظ المشروع والهدف المالي معاً في عملية واحدة آمنة.</p></div></div>
       
 <form id="donationProjectForm">
+  <input type="hidden" id="donationProjectEditId">
   <div class="donation-form-grid">
 
     <div class="field">
@@ -777,6 +778,7 @@ body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select
           <th>الهدف (SDG)</th>
           <th>حالة النشر</th>
           <th>استقبال التبرعات</th>
+          <th>الإجراء</th>
         </tr>
       </thead>
       <tbody id="donationProjectsTableBody">
@@ -2343,15 +2345,60 @@ async function saveDonationProject(event) {
     if (file.size > 10 * 1024 * 1024) return showNotice("حجم كل صورة يجب ألا يتجاوز 10 ميجابايت.", "error");
   }
 
+  const editingId = $("donationProjectEditId").value;
+  if (editingId && files.length) {
+    return showNotice("تعديل الصور غير متاح حالياً من هذا النموذج. احفظ بيانات المشروع دون اختيار صور جديدة.", "error");
+  }
+
   savingDonationProject = true;
   const button = $("saveDonationProjectBtn");
   const oldLabel = button.textContent;
   button.disabled = true;
   button.textContent = "جارٍ حفظ المشروع...";
-  const projectId = crypto.randomUUID();
+  const projectId = editingId || crypto.randomUUID();
   const uploadedPaths = [];
 
   try {
+    if (editingId) {
+      const { data: existingGoals, error: goalReadError } = await supabaseClient
+        .from("donation_project_goals")
+        .select("project_id,currency_code")
+        .eq("project_id", editingId);
+      if (goalReadError) throw goalReadError;
+      if (!existingGoals || !existingGoals.length) throw new Error("لم يتم العثور على الهدف المالي المرتبط بالمشروع.");
+
+      const { error: goalError } = await supabaseClient
+        .from("donation_project_goals")
+        .update({
+          goal_amount: goalAmount,
+          post_goal_action: postGoalAction,
+          donations_enabled: true
+        })
+        .eq("project_id", editingId)
+        .eq("currency_code", "SDG");
+      if (goalError) throw goalError;
+
+      const { error: projectError } = await supabaseClient
+        .from("donation_projects")
+        .update({
+          category_id: categoryId,
+          title_ar: title,
+          description_ar: description || null,
+          status: isPublished ? "published" : "draft",
+          published_at: isPublished ? new Date().toISOString() : null
+        })
+        .eq("id", editingId);
+      if (projectError) throw projectError;
+
+      event.target.reset();
+      $("donationProjectEditId").value = "";
+      $("donationGoalBehavior").value = "pending";
+      $("donationProjectPublish").checked = false;
+      button.textContent = "حفظ مشروع التبرع";
+      showNotice("تم تحديث مشروع التبرع بنجاح.");
+      await Promise.all([loadDonationProjects(), loadDonationProjectsForSelects(), loadDonationSummary()]);
+      return;
+    }
     // Upload files first; if any upload or the atomic database transaction fails,
     // all objects uploaded in this attempt are removed.
     for (let index = 0; index < files.length; index++) {
@@ -2433,7 +2480,7 @@ async function loadDonationProjects() {
       await Promise.all([
         supabaseClient
           .from("donation_projects")
-          .select("id,category_id,title_ar,title_en,status,published_at,created_at")
+          .select("id,category_id,title_ar,title_en,description_ar,status,published_at,created_at")
           .order("created_at", { ascending: false }),
 
         supabaseClient
@@ -2473,7 +2520,7 @@ async function loadDonationProjects() {
       const row = document.createElement("tr");
       const cell = document.createElement("td");
 
-      cell.colSpan = 5;
+      cell.colSpan = 6;
       cell.className = "empty";
       cell.textContent = tr("لا توجد مشاريع تبرع مسجلة حالياً");
 
@@ -2557,6 +2604,21 @@ async function loadDonationProjects() {
             : "—"
         );
 
+        const actionCell = document.createElement("td");
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "btn btn-secondary btn-small";
+        editButton.textContent = "تعديل";
+        editButton.addEventListener("click", () => editDonationProject(project, goal));
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "btn btn-danger btn-small";
+        deleteButton.style.marginInlineStart = "6px";
+        deleteButton.textContent = "حذف";
+        deleteButton.addEventListener("click", () => deleteDonationProject(project));
+        actionCell.append(editButton, deleteButton);
+        row.appendChild(actionCell);
+
         tbody.appendChild(row);
       });
     });
@@ -2569,7 +2631,7 @@ async function loadDonationProjects() {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
 
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     cell.className = "empty";
     cell.textContent =
       tr("تعذر تحميل مشاريع التبرع") + ": " +
@@ -2578,6 +2640,46 @@ async function loadDonationProjects() {
     row.appendChild(cell);
     tbody.appendChild(row);
   }
+}
+
+// ===== DONATION PROJECT EDIT / DELETE =====
+
+function editDonationProject(project, goal) {
+  if (!goal) return showNotice("لا يوجد هدف مالي مسجل لهذا المشروع.", "error");
+  $("donationProjectEditId").value = project.id;
+  $("donationProjectName").value = project.title_ar || "";
+  $("donationProjectCategory").value = project.category_id || "";
+  $("donationProjectGoal").value = goal.goal_amount ?? "";
+  $("donationProjectDescription").value = project.description_ar || "";
+  $("donationGoalBehavior").value = goal.post_goal_action || "pending";
+  $("donationProjectPublish").checked = project.status === "published";
+  $("donationProjectMedia").value = "";
+  $("saveDonationProjectBtn").textContent = "حفظ التعديلات";
+  $("donationProjectForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function deleteDonationProject(project) {
+  const title = project.title_ar || project.title_en || "هذا المشروع";
+  if (!confirm("هل تريد حذف مشروع «" + title + "»؟ لا يمكن التراجع عن هذا الإجراء.")) return;
+
+  const { error } = await supabaseClient
+    .from("donation_projects")
+    .delete()
+    .eq("id", project.id);
+
+  if (error) {
+    console.error("Delete donation project failed:", error);
+    return showNotice("تعذر حذف المشروع. قد يكون مرتبطاً بطلبات تبرع أو سجلات أخرى. " + error.message, "error");
+  }
+
+  if ($("donationProjectEditId").value === project.id) {
+    $("donationProjectForm").reset();
+    $("donationProjectEditId").value = "";
+    $("donationGoalBehavior").value = "pending";
+    $("saveDonationProjectBtn").textContent = "حفظ مشروع التبرع";
+  }
+  showNotice("تم حذف المشروع.");
+  await Promise.all([loadDonationProjects(), loadDonationProjectsForSelects(), loadDonationSummary()]);
 }
 
 // ===== EDIT PROJECT =====
