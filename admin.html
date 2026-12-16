@@ -859,9 +859,9 @@ body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select
   <div class="donation-pane" id="donation-alerts">
     <div class="panel"><div class="donation-section-title"><div><h2>مركز إشعارات التبرعات</h2><p class="donation-subtitle">الإشعارات المسجلة في قاعدة البيانات.</p></div><button class="btn btn-secondary btn-small" id="refreshDonationAlertsBtn" type="button">تحديث الإشعارات</button></div>
       <div class="donation-filter"><select id="notificationProjectFilter"><option value="">كل المشاريع</option></select><select id="notificationReadFilter"><option value="">كل الإشعارات</option><option value="false">غير مقروءة</option><option value="true">مقروءة</option></select><button class="btn btn-secondary" id="applyNotificationFiltersBtn" type="button">تصفية</button></div>
-      <div class="donation-receipts-heading"><h3>إيصالات التحويل</h3><p class="donation-subtitle">تظهر الإيصالات كإشعارات مختصرة، ويمكن عرض الإيصال عند الضغط على زر عرض الإشعار.</p></div>
+      <div class="donation-receipts-heading"><div class="donation-section-title"><h3>إيصالات التحويل</h3><button class="btn btn-danger btn-small" id="deleteAllNotificationsBtn" type="button">حذف كل الإشعارات نهائياً</button></div><p class="donation-subtitle">تظهر الإيصالات كإشعارات مختصرة، ويمكن عرض الإيصال عند الضغط على زر عرض الإشعار.</p></div>
       <div id="donationNotificationProofs"><div class="donation-empty">جارٍ تحميل إيصالات التحويل...</div></div>
-      <div class="donation-receipts-heading"><div class="donation-section-title"><h3>الإشعارات</h3><button class="btn btn-danger btn-small" id="deleteAllNotificationsBtn" type="button">حذف كل الإشعارات نهائياً</button></div></div>
+      <div class="donation-receipts-heading"><h3>الإشعارات</h3></div>
       <div id="donationNotificationsList"><div class="donation-empty">جارٍ تحميل الإشعارات...</div></div>
     </div>
   </div>
@@ -2355,10 +2355,7 @@ async function loadDonationNotifications() {
     if (error) throw error;
     list.replaceChildren();
     if (!data?.length) {
-      const empty = document.createElement("div");
-      empty.className = "donation-empty";
-      empty.textContent = "لا توجد إشعارات مطابقة.";
-      list.appendChild(empty);
+      list.replaceChildren();
       return;
     }
 
