@@ -155,6 +155,11 @@ footer{background:#202c25;color:#fff;padding:30px 0 16px}.foot{display:flex;just
 .toast.show{display:block}.toast.error{background:#9b2929}.toast.success{background:#176b48}
 @media(max-width:900px){.navlinks{gap:13px}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){header{height:68px}.brand img{width:49px;height:49px}.brand strong{font-size:15px}.navlinks{display:none}.hero-inner{padding:65px 0 70px}.hero p{font-size:13px}.impact-grid{grid-template-columns:1fr}.impact-item{padding:15px}.impact-item+.impact-item{border-inline-start:0;border-top:1px solid var(--border)}.section{padding:65px 0}.projects,.steps{grid-template-columns:1fr}.project-photo{height:220px}.cta-box{padding:27px;align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.dialog-body{padding:18px}.dialog-head{padding:17px 18px}}
+
+.back-to-top{position:fixed;left:20px;bottom:22px;z-index:80;width:48px;height:48px;border:0;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.22);display:grid;place-items:center;font-size:25px;font-weight:900;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.back-to-top:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media(max-width:650px){.back-to-top{left:16px;bottom:18px;width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -201,6 +206,7 @@ footer{background:#202c25;color:#fff;padding:30px 0 16px}.foot{display:flex;just
 <section class="cta"><div class="container"><div class="cta-box"><div><h2 data-ar="كل مساهمة تصنع فرقاً" data-en="Every contribution makes a difference">كل مساهمة تصنع فرقاً</h2><p data-ar="ابدأ اليوم بخطوة صغيرة نحو أثر أكبر." data-en="Take a small step toward a greater impact today.">ابدأ اليوم بخطوة صغيرة نحو أثر أكبر.</p></div><a class="btn white" href="#projects" data-ar="اختر مشروعك الآن" data-en="Choose a project">اختر مشروعك الآن</a></div></div></section>
 </main>
 <footer><div class="container foot"><p>© <span id="year"></span> AIN COMPANY — ENGINEERING & WATER SOLUTIONS</p><a href="index.html" data-ar="العودة إلى الموقع الرئيسي" data-en="Back to main website">العودة إلى الموقع الرئيسي</a></div></footer>
+<button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة">↑</button>
 <div class="modal" id="donationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog">
 <div class="dialog-head"><h2 id="modalTitle" data-ar="نموذج المساهمة" data-en="Contribution form">نموذج المساهمة</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
 <div class="dialog-body"><div class="selected-project" id="selectedProject">المشروع المحدد</div>
@@ -462,6 +468,16 @@ $("#langBtn").addEventListener("click",()=>{
 });
 $("#retryProjects").addEventListener("click",loadDonationProjects);
 loadDonationProjects();
+
+const backToTopButton = document.getElementById("backToTop");
+const updateBackToTopVisibility = () => {
+  backToTopButton.classList.toggle("visible", window.scrollY > 300);
+};
+window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+backToTopButton.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+updateBackToTopVisibility();
 </script>
 </body>
 </html>
