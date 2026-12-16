@@ -1983,47 +1983,87 @@ async function removeDonationProofFiles(paths) {
   return { error };
 }
 
+async function getDonationProofPaths(ids = null) {
+  let query = supabaseClient.from("donations").select("id,proof_storage_path").not("proof_storage_path", "is", null);
+  if (ids !== null) query = query.in("id", ids);
+  const { data, error } = await query;
+  if (error) throw error;
+  return (data || []).map(row => row.proof_storage_path).filter(Boolean);
+}
+
 async function deleteDonationRecords(ids = null) {
-  const isAll = ids === null;
-  const promptText = isAll
-    ? "تحذير نهائي: سيتم حذف جميع طلبات التبرع نهائياً، بما فيها المبالغ والحالات والإيصالات وسجلات المراجعة المرتبطة بها. لا يمكن التراجع. هل تريد المتابعة؟"
-    : "سيتم حذف طلب التبرع نهائياً مع المبلغ والحالة والإيصال وسجلات المراجعة المرتبطة به. لا يمكن التراجع. هل تريد المتابعة؟";
+  const promptText = ids === null
+    ? "سيتم حذف جميع طلبات التبرع نهائياً مع المبالغ والحالات وسجلات المراجعة، مع الاحتفاظ بإيصالاتها وإشعاراتها. هل تريد المتابعة؟"
+    : "سيتم حذف طلب التبرع نهائياً مع المبلغ والحالة وسجل المراجعة، مع الاحتفاظ بالإيصال والإشعار. هل تريد المتابعة؟";
   if (!confirm(promptText)) return;
   try {
     const { data, error } = await supabaseClient.rpc("admin_delete_donation_records", {
       p_donation_ids: ids
     });
     if (error) throw error;
-    const result = data || {};
-    const { error: storageError } = await removeDonationProofFiles(result.proof_storage_paths || []);
-    if (storageError) {
-      showNotice("حُذفت سجلات التبرع، لكن تعذر حذف بعض ملفات الإيصالات من التخزين: " + storageError.message, "error");
-    } else {
-      showNotice("تم حذف " + (result.deleted_count || 0) + " من طلبات التبرع نهائياً.");
-    }
-    await Promise.all([loadDonationRecords(), loadDonationNotificationProofs(), loadDonationSummary()]);
+    showNotice("تم حذف " + ((data || {}).deleted_count || 0) + " من طلبات التبرع، مع الاحتفاظ بالإيصالات والإشعارات.");
+    await Promise.all([loadDonationRecords(), loadDonationNotificationProofs(), loadDonationNotifications(), loadDonationSummary()]);
   } catch (error) {
     console.error("Delete donation records:", error);
     showNotice("تعذر حذف طلبات التبرع: " + (error.message || "خطأ غير معروف"), "error");
   }
 }
 
-async function deleteDonationNotifications(ids = null) {
-  const isAll = ids === null;
-  const promptText = isAll
-    ? "سيتم حذف جميع الإشعارات نهائياً. سجلات التبرع والمبالغ والإيصالات لن تتأثر. هل تريد المتابعة؟"
-    : "سيتم حذف هذا الإشعار نهائياً. سجل التبرع والمبلغ والإيصال لن تتأثر. هل تريد المتابعة؟";
+async function deleteDonationReceipt(ids = null) {
+  const promptText = ids === null
+    ? "سيتم حذف جميع ملفات الإيصالات والإشعارات المرتبطة بها فقط. ستبقى طلبات التبرع ومبالغها وحالاتها. هل تريد المتابعة؟"
+    : "سيتم حذف ملف الإيصال والإشعار المرتبط به فقط. سيبقى طلب التبرع ومبلغه وحالته. هل تريد المتابعة؟";
   if (!confirm(promptText)) return;
   try {
+    const paths = await getDonationProofPaths(ids);
+    const { error: storageError } = await removeDonationProofFiles(paths);
+    if (storageError) throw new Error("تعذر حذف ملف الإيصال من التخزين، ولم يتم تغيير سجل التبرع: " + storageError.message);
+
+    const { data, error } = await supabaseClient.rpc("admin_clear_donation_receipts", {
+      p_donation_ids: ids
+    });
+    if (error) throw error;
+    showNotice("تم حذف " + (Number(data) || 0) + " من الإيصالات والإشعارات المرتبطة بها، مع الاحتفاظ بطلبات التبرع.");
+    await Promise.all([loadDonationRecords(), loadDonationNotificationProofs(), loadDonationNotifications()]);
+  } catch (error) {
+    console.error("Delete donation receipts:", error);
+    showNotice("تعذر حذف الإيصالات: " + (error.message || "خطأ غير معروف"), "error");
+  }
+}
+
+async function deleteDonationNotifications(ids = null) {
+  const promptText = ids === null
+    ? "سيتم حذف جميع الإشعارات وإيصالات التحويل المرتبطة بها فقط. ستبقى طلبات التبرع ومبالغها وحالاتها. هل تريد المتابعة؟"
+    : "سيتم حذف هذا الإشعار وإيصال التحويل المرتبط به فقط. سيبقى طلب التبرع ومبلغه وحالته. هل تريد المتابعة؟";
+  if (!confirm(promptText)) return;
+  try {
+    let donationIds = [];
+    if (ids === null) {
+      const { data, error } = await supabaseClient.from("donations").select("id").not("proof_storage_path", "is", null);
+      if (error) throw error;
+      donationIds = (data || []).map(row => row.id);
+    } else {
+      const { data, error } = await supabaseClient.from("donation_notifications").select("donation_id").in("id", ids);
+      if (error) throw error;
+      donationIds = [...new Set((data || []).map(row => row.donation_id).filter(Boolean))];
+    }
+    const paths = await getDonationProofPaths(ids === null ? null : donationIds);
+    const { error: storageError } = await removeDonationProofFiles(paths);
+    if (storageError) throw new Error("تعذر حذف ملفات الإيصالات من التخزين، ولم يتم حذف الإشعار: " + storageError.message);
+
+    if (ids === null) {
+      const { error: clearError } = await supabaseClient.rpc("admin_clear_donation_receipts", { p_donation_ids: null });
+      if (clearError) throw clearError;
+    }
     const { data, error } = await supabaseClient.rpc("admin_delete_donation_notifications", {
       p_notification_ids: ids
     });
     if (error) throw error;
-    showNotice("تم حذف " + (Number(data) || 0) + " من الإشعارات نهائياً.");
-    await loadDonationNotifications();
+    showNotice("تم حذف " + (Number(data) || 0) + " من الإشعارات وإيصالاتها المرتبطة. لم تُحذف طلبات التبرع.");
+    await Promise.all([loadDonationNotificationProofs(), loadDonationNotifications(), loadDonationRecords()]);
   } catch (error) {
     console.error("Delete donation notifications:", error);
-    showNotice("تعذر حذف الإشعارات: " + (error.message || "خطأ غير معروف"), "error");
+    showNotice("تعذر حذف الإشعارات والإيصالات: " + (error.message || "خطأ غير معروف"), "error");
   }
 }
 
@@ -2060,7 +2100,7 @@ async function loadDonationRecords() {
       deleteBtn.className = "btn btn-danger btn-small";
       deleteBtn.style.marginInlineStart = "8px";
       deleteBtn.textContent = currentLanguage === "en" ? "Delete" : "حذف";
-      deleteBtn.addEventListener("click", () => deleteDonationRecords([donation.id]));
+      deleteBtn.addEventListener("click", () => deleteDonationReceipt([donation.id]));
       statusCell.appendChild(deleteBtn);
       const actionCell = document.createElement("td");
       if (donation.status === "pending") {
