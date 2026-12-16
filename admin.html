@@ -727,6 +727,15 @@ body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select
         يمكن إضافة أكثر من صورة للمشروع.
       </p>
     </div>
+    <div class="field full" id="donationProjectExistingMediaWrap" hidden>
+      <label>الصور المنشورة حالياً</label>
+      <div id="donationProjectExistingMedia" style="display:flex;flex-wrap:wrap;gap:12px;"></div>
+      <p class="donation-subtitle">يمكنك حذف أي صورة على حدة أو إضافة صور جديدة أعلاه.</p>
+    </div>
+    <div class="field full" id="donationProjectNewMediaPreview" hidden>
+      <label>معاينة الصور الجديدة</label>
+      <div id="donationProjectNewMediaItems" style="display:flex;flex-wrap:wrap;gap:12px;"></div>
+    </div>
 
     <div class="field">
       <label for="donationGoalBehavior">عند بلوغ الهدف</label>
@@ -2317,6 +2326,8 @@ $("applyNotificationFiltersBtn").addEventListener("click", loadDonationNotificat
 // ===== DONATION PROJECTS - CREATE / READ =====
 
 let savingDonationProject = false;
+let donationProjectCurrentMedia = [];
+let donationProjectRemovedMedia = [];
 
 function donationFileExtension(file) {
   const byType = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -2346,8 +2357,9 @@ async function saveDonationProject(event) {
   }
 
   const editingId = $("donationProjectEditId").value;
-  if (editingId && files.length) {
-    return showNotice("تعديل الصور غير متاح حالياً من هذا النموذج. احفظ بيانات المشروع دون اختيار صور جديدة.", "error");
+  const remainingMediaCount = editingId ? donationProjectCurrentMedia.length : 0;
+  if (remainingMediaCount + files.length > 10) {
+    return showNotice("الحد الأقصى هو 10 صور لكل مشروع.", "error");
   }
 
   savingDonationProject = true;
@@ -2390,12 +2402,56 @@ async function saveDonationProject(event) {
         .eq("id", editingId);
       if (projectError) throw projectError;
 
+      // Upload newly selected images before inserting their metadata.
+      for (let index = 0; index < files.length; index++) {
+        const file = files[index];
+        const path = `${editingId}/${crypto.randomUUID()}.${donationFileExtension(file)}`;
+        const { error: uploadError } = await supabaseClient.storage
+          .from("donation-media")
+          .upload(path, file, { contentType: file.type, cacheControl: "3600", upsert: false });
+        if (uploadError) throw new Error("فشل رفع الصورة " + (index + 1) + ": " + uploadError.message);
+        uploadedPaths.push(path);
+      }
+
+      if (uploadedPaths.length) {
+        const startOrder = donationProjectCurrentMedia.length;
+        const newMediaRows = uploadedPaths.map((storage_path, index) => ({
+          project_id: editingId,
+          storage_path,
+          media_type: "image",
+          alt_text_ar: title,
+          alt_text_en: null,
+          display_order: startOrder + index
+        }));
+        const { error: mediaInsertError } = await supabaseClient
+          .from("donation_project_media")
+          .insert(newMediaRows);
+        if (mediaInsertError) throw mediaInsertError;
+      }
+
+      if (donationProjectRemovedMedia.length) {
+        const { error: mediaDeleteError } = await supabaseClient
+          .from("donation_project_media")
+          .delete()
+          .eq("project_id", editingId)
+          .in("storage_path", donationProjectRemovedMedia.map(item => item.storage_path));
+        if (mediaDeleteError) throw mediaDeleteError;
+
+        const { error: storageDeleteError } = await supabaseClient.storage
+          .from("donation-media")
+          .remove(donationProjectRemovedMedia.map(item => item.storage_path));
+        if (storageDeleteError) console.error("Removed donation images from storage could not be cleaned up:", storageDeleteError);
+      }
+
       event.target.reset();
       $("donationProjectEditId").value = "";
       $("donationGoalBehavior").value = "pending";
       $("donationProjectPublish").checked = false;
-      button.textContent = "حفظ مشروع التبرع";
-      showNotice("تم تحديث مشروع التبرع بنجاح.");
+      $("saveDonationProjectBtn").textContent = "حفظ مشروع التبرع";
+      donationProjectCurrentMedia = [];
+      donationProjectRemovedMedia = [];
+      renderDonationProjectMedia();
+      showNotice("تم تحديث المشروع وصوره بنجاح.");
       await Promise.all([loadDonationProjects(), loadDonationProjectsForSelects(), loadDonationSummary()]);
       return;
     }
@@ -2644,8 +2700,18 @@ async function loadDonationProjects() {
 
 // ===== DONATION PROJECT EDIT / DELETE =====
 
-function editDonationProject(project, goal) {
+async function editDonationProject(project, goal) {
   if (!goal) return showNotice("لا يوجد هدف مالي مسجل لهذا المشروع.", "error");
+  clearDonationProjectMediaEditor();
+  const { data: media, error: mediaError } = await supabaseClient
+    .from("donation_project_media")
+    .select("project_id,storage_path,media_type,alt_text_ar,alt_text_en,display_order")
+    .eq("project_id", project.id)
+    .eq("media_type", "image")
+    .order("display_order", { ascending: true });
+  if (mediaError) return showNotice("تعذر تحميل صور المشروع: " + mediaError.message, "error");
+  donationProjectCurrentMedia = media || [];
+  renderDonationProjectMedia();
   $("donationProjectEditId").value = project.id;
   $("donationProjectName").value = project.title_ar || "";
   $("donationProjectCategory").value = project.category_id || "";
@@ -2654,6 +2720,8 @@ function editDonationProject(project, goal) {
   $("donationGoalBehavior").value = goal.post_goal_action || "pending";
   $("donationProjectPublish").checked = project.status === "published";
   $("donationProjectMedia").value = "";
+  $("donationProjectNewMediaPreview").hidden = true;
+  $("donationProjectNewMediaItems").replaceChildren();
   $("saveDonationProjectBtn").textContent = "حفظ التعديلات";
   $("donationProjectForm").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -2675,6 +2743,7 @@ async function deleteDonationProject(project) {
   if ($("donationProjectEditId").value === project.id) {
     $("donationProjectForm").reset();
     $("donationProjectEditId").value = "";
+    clearDonationProjectMediaEditor();
     $("donationGoalBehavior").value = "pending";
     $("saveDonationProjectBtn").textContent = "حفظ مشروع التبرع";
   }
