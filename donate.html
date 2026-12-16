@@ -161,6 +161,7 @@ footer{background:#202c25;color:#fff;padding:30px 0 16px}.foot{display:flex;just
 .back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 .back-to-top:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 @media(max-width:650px){.back-to-top{left:16px;bottom:18px;width:46px;height:46px}}
+.thank-you-view{padding:34px 12px;text-align:center}.thank-you-icon{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#087d9118;color:var(--teal);font-size:42px;font-weight:900}.thank-you-view h3{font-size:25px;margin-bottom:9px}.thank-you-view p{max-width:430px;margin:0 auto 23px;color:var(--muted);font-size:13px;line-height:2}.thank-you-view .btn{min-width:190px}
 </style>
 </head>
 <body>
@@ -221,7 +222,7 @@ footer{background:#202c25;color:#fff;padding:30px 0 16px}.foot{display:flex;just
 <div class="payment-box"><strong data-ar="بيانات التحويل" data-en="Transfer details">بيانات التحويل</strong><div id="paymentMethodsContent" aria-live="polite"><p>Loading...</p></div></div>
 <button class="btn primary submit" id="submitDonation" type="submit" data-ar="إرسال بيانات المساهمة" data-en="Submit contribution details">إرسال بيانات المساهمة</button>
 <p class="notice" data-ar="لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة." data-en="Your contribution will only be confirmed after the team reviews and approves the transfer receipt.">لن تُعتمد المساهمة إلا بعد مراجعة إشعار التحويل وتأكيده من الإدارة.</p>
-</form></div></div></div>
+</form><section class="thank-you-view" id="thankYouView" hidden><div class="thank-you-icon" aria-hidden="true">✓</div><h3 data-ar="شكراً لمساهمتك!" data-en="Thank you for your contribution!">شكراً لمساهمتك!</h3><p data-ar="وصلتنا بيانات مساهمتك وإشعار التحويل بنجاح. ستقوم الإدارة بمراجعتها، وسيتم اعتماد المساهمة بعد التحقق من التحويل." data-en="Your contribution details and transfer receipt have been received. Our team will review them, and the contribution will be confirmed after the transfer is verified.">وصلتنا بيانات مساهمتك وإشعار التحويل بنجاح. ستقوم الإدارة بمراجعتها، وسيتم اعتماد المساهمة بعد التحقق من التحويل.</p><button class="btn primary" id="thankYouDone" type="button" data-ar="العودة إلى المشاريع" data-en="Back to projects">العودة إلى المشاريع</button></section></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* AIN COMPANY - Donation page */
@@ -395,6 +396,8 @@ function openDonation(ar,en,projectId){
  if(isSubmitting)return;
  currentProject=ar||"";currentProjectEn=en||"";currentProjectId=projectId||"";
  $("#selectedProject").textContent=lang==="ar"?currentProject:currentProjectEn;
+ $("#selectedProject").hidden=false;$("#donationForm").hidden=false;$("#thankYouView").hidden=true;
+ $("#modalTitle").textContent=lang==="ar"?"نموذج المساهمة":"Contribution form";
  $("#donationModal").classList.add("open");document.body.style.overflow="hidden";
  loadDonationPaymentMethods(currentProjectId);
  setTimeout(()=>$("#donorName").focus(),100);
@@ -404,6 +407,7 @@ function closeDonation(){
  $("#donationModal").classList.remove("open");document.body.style.overflow="";
 }
 $("#closeModal").addEventListener("click",closeDonation);
+$("#thankYouDone").addEventListener("click",()=>{closeDonation();$("#selectedProject").hidden=false;$("#donationForm").hidden=false;$("#thankYouView").hidden=true;document.querySelector("#projects").scrollIntoView({behavior:"smooth"});});
 $("#donationModal").addEventListener("click",event=>{if(event.target.id==="donationModal")closeDonation()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeDonation()});
 document.querySelectorAll("[data-amount]").forEach(button=>button.addEventListener("click",()=>{$("#donationAmount").value=button.dataset.amount}));
@@ -440,8 +444,9 @@ $("#donationForm").addEventListener("submit",async event=>{
    if(serverError.includes("Project is unavailable")||serverError.includes("Donations are currently unavailable"))throw new Error(message("unavailable"));
    console.error("Donation API response:",result);throw new Error(message("failed"));
   }
-  form.reset();$("#donationModal").classList.remove("open");document.body.style.overflow="";
-  showToast(message("success"),"success");
+  form.reset();$("#selectedProject").hidden=true;form.hidden=true;$("#thankYouView").hidden=false;
+  $("#modalTitle").textContent=lang==="ar"?"شكراً لك":"Thank you";
+  $("#thankYouDone").focus();
  }catch(error){console.error("Donation submission error:",error);showToast(error.message||message("failed"),"error")}
  finally{isSubmitting=false;submitButton.disabled=false;submitButton.textContent=lang==="ar"?"إرسال بيانات المساهمة":"Submit contribution details"}
 });
