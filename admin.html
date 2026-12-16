@@ -849,7 +849,7 @@ body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select
   </div>
 
   <div class="donation-pane" id="donation-records">
-    <div class="panel"><div class="donation-section-title"><div><h2>طلبات التبرع</h2><p class="donation-subtitle">افحص التحويل من البنك قبل التأكيد. تظهر معاينات الإيصالات داخل قسم الإشعارات للمدير فقط.</p></div><button class="btn btn-secondary btn-small" id="refreshDonationsBtn" type="button">تحديث الطلبات</button></div>
+    <div class="panel"><div class="donation-section-title"><div><h2>طلبات التبرع</h2><p class="donation-subtitle">افحص التحويل من البنك قبل التأكيد. تظهر معاينات الإيصالات داخل قسم الإشعارات للمدير فقط.</p></div><div class="actions"><button class="btn btn-danger btn-small" id="deleteAllDonationsBtn" type="button">حذف كل الطلبات نهائياً</button><button class="btn btn-secondary btn-small" id="refreshDonationsBtn" type="button">تحديث الطلبات</button></div></div>
       <div class="donation-filter"><select id="donationProjectFilter"><option value="">كل مشاريع التبرع</option></select><select id="donationStatusFilter"><option value="">كل الحالات</option><option value="pending">قيد المراجعة</option><option value="confirmed">مؤكد</option><option value="rejected">مرفوض</option></select><button class="btn btn-secondary" id="applyDonationFiltersBtn" type="button">تصفية</button></div>
       <div class="donation-table-wrap"><table class="donation-table"><thead><tr><th>المتبرع</th><th>المشروع</th><th>المبلغ المرسل</th><th>المبلغ المستلم</th><th>التاريخ</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="donationRecordsTableBody"><tr><td colspan="7" class="empty">جارٍ تحميل الطلبات...</td></tr></tbody></table></div>
       <div class="donation-inline-note">عند التأكيد أدخل المبلغ الذي وصل فعلياً إلى الحساب، وليس المبلغ المكتوب على الإيصال إلا إذا تطابق مع التحويل. لا يمكن مراجعة الطلب أكثر من مرة.</div>
@@ -859,9 +859,9 @@ body.dark-mode .donation-form-grid select,body.dark-mode .donation-filter select
   <div class="donation-pane" id="donation-alerts">
     <div class="panel"><div class="donation-section-title"><div><h2>مركز إشعارات التبرعات</h2><p class="donation-subtitle">الإشعارات المسجلة في قاعدة البيانات.</p></div><button class="btn btn-secondary btn-small" id="refreshDonationAlertsBtn" type="button">تحديث الإشعارات</button></div>
       <div class="donation-filter"><select id="notificationProjectFilter"><option value="">كل المشاريع</option></select><select id="notificationReadFilter"><option value="">كل الإشعارات</option><option value="false">غير مقروءة</option><option value="true">مقروءة</option></select><button class="btn btn-secondary" id="applyNotificationFiltersBtn" type="button">تصفية</button></div>
-      <div class="donation-receipts-heading"><h3>إيصالات التحويل</h3><p class="donation-subtitle">تظهر الإيصالات كإشعارات مختصرة، ويمكن عرض الإيصال عند الضغط على زر عرض الإشعار.</p></div>
+      <div class="donation-receipts-heading"><div class="donation-section-title"><div><h3>إيصالات التحويل</h3><p class="donation-subtitle">تظهر الإيصالات كإشعارات مختصرة، ويمكن عرض الإيصال عند الضغط على زر عرض الإشعار.</p></div><button class="btn btn-danger btn-small" id="deleteAllReceiptDonationsBtn" type="button">حذف كل الطلبات والإيصالات نهائياً</button></div></div>
       <div id="donationNotificationProofs"><div class="donation-empty">جارٍ تحميل إيصالات التحويل...</div></div>
-      <div class="donation-receipts-heading"><h3>الإشعارات</h3></div>
+      <div class="donation-receipts-heading"><div class="donation-section-title"><h3>الإشعارات</h3><button class="btn btn-danger btn-small" id="deleteAllNotificationsBtn" type="button">حذف كل الإشعارات نهائياً</button></div></div>
       <div id="donationNotificationsList"><div class="donation-empty">جارٍ تحميل الإشعارات...</div></div>
     </div>
   </div>
@@ -1975,6 +1975,58 @@ $("donationPaymentForm").addEventListener("submit", async event => {
   await loadDonationPayments();
 });
 
+
+async function removeDonationProofFiles(paths) {
+  const uniquePaths = [...new Set((paths || []).filter(Boolean))];
+  if (!uniquePaths.length) return { error: null };
+  const { error } = await supabaseClient.storage.from("donation-proofs").remove(uniquePaths);
+  return { error };
+}
+
+async function deleteDonationRecords(ids = null) {
+  const isAll = ids === null;
+  const promptText = isAll
+    ? "تحذير نهائي: سيتم حذف جميع طلبات التبرع نهائياً، بما فيها المبالغ والحالات والإيصالات وسجلات المراجعة المرتبطة بها. لا يمكن التراجع. هل تريد المتابعة؟"
+    : "سيتم حذف طلب التبرع نهائياً مع المبلغ والحالة والإيصال وسجلات المراجعة المرتبطة به. لا يمكن التراجع. هل تريد المتابعة؟";
+  if (!confirm(promptText)) return;
+  try {
+    const { data, error } = await supabaseClient.rpc("admin_delete_donation_records", {
+      p_donation_ids: ids
+    });
+    if (error) throw error;
+    const result = data || {};
+    const { error: storageError } = await removeDonationProofFiles(result.proof_storage_paths || []);
+    if (storageError) {
+      showNotice("حُذفت سجلات التبرع، لكن تعذر حذف بعض ملفات الإيصالات من التخزين: " + storageError.message, "error");
+    } else {
+      showNotice("تم حذف " + (result.deleted_count || 0) + " من طلبات التبرع نهائياً.");
+    }
+    await Promise.all([loadDonationRecords(), loadDonationNotificationProofs(), loadDonationSummary()]);
+  } catch (error) {
+    console.error("Delete donation records:", error);
+    showNotice("تعذر حذف طلبات التبرع: " + (error.message || "خطأ غير معروف"), "error");
+  }
+}
+
+async function deleteDonationNotifications(ids = null) {
+  const isAll = ids === null;
+  const promptText = isAll
+    ? "سيتم حذف جميع الإشعارات نهائياً. سجلات التبرع والمبالغ والإيصالات لن تتأثر. هل تريد المتابعة؟"
+    : "سيتم حذف هذا الإشعار نهائياً. سجل التبرع والمبلغ والإيصال لن تتأثر. هل تريد المتابعة؟";
+  if (!confirm(promptText)) return;
+  try {
+    const { data, error } = await supabaseClient.rpc("admin_delete_donation_notifications", {
+      p_notification_ids: ids
+    });
+    if (error) throw error;
+    showNotice("تم حذف " + (Number(data) || 0) + " من الإشعارات نهائياً.");
+    await loadDonationNotifications();
+  } catch (error) {
+    console.error("Delete donation notifications:", error);
+    showNotice("تعذر حذف الإشعارات: " + (error.message || "خطأ غير معروف"), "error");
+  }
+}
+
 async function loadDonationRecords() {
   const tbody = $("donationRecordsTableBody");
   donationSetEmpty(tbody, 7, "جارٍ تحميل الطلبات...");
@@ -2003,6 +2055,13 @@ async function loadDonationRecords() {
       statusCell.innerHTML = "";
       const badge = document.createElement("span"); badge.className = "donation-status " + donation.status; badge.textContent = donation.status === "pending" ? "قيد المراجعة" : donation.status === "confirmed" ? "مؤكد" : "مرفوض";
       statusCell.appendChild(badge);
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "btn btn-danger btn-small";
+      deleteBtn.style.marginInlineStart = "8px";
+      deleteBtn.textContent = currentLanguage === "en" ? "Delete" : "حذف";
+      deleteBtn.addEventListener("click", () => deleteDonationRecords([donation.id]));
+      statusCell.appendChild(deleteBtn);
       const actionCell = document.createElement("td");
       if (donation.status === "pending") {
         const confirmBtn = document.createElement("button"); confirmBtn.type = "button"; confirmBtn.className = "btn btn-primary btn-small"; confirmBtn.style.marginInlineStart = "5px"; confirmBtn.textContent = "تأكيد";
@@ -2184,6 +2243,12 @@ async function loadDonationNotificationProofs() {
       view.textContent = currentLanguage === "en" ? "View receipt" : "عرض الإشعار";
       view.addEventListener("click", () => showDonationReceipt(donation));
       actions.appendChild(view);
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "btn btn-danger btn-small";
+      deleteBtn.textContent = currentLanguage === "en" ? "Delete" : "حذف";
+      deleteBtn.addEventListener("click", () => deleteDonationRecords([donation.id]));
+      actions.appendChild(deleteBtn);
 
       card.append(meta, actions);
       container.appendChild(card);
@@ -2261,6 +2326,12 @@ async function loadDonationNotifications() {
         openDonationDetail(titleText || "إشعار تبرع", detail);
       });
       actions.appendChild(view);
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "btn btn-danger btn-small";
+      deleteBtn.textContent = currentLanguage === "en" ? "Delete" : "حذف";
+      deleteBtn.addEventListener("click", () => deleteDonationNotifications([notification.id]));
+      actions.appendChild(deleteBtn);
 
       if (!notification.is_read) {
         const mark = document.createElement("button");
@@ -2322,6 +2393,9 @@ $("refreshDonationsBtn").addEventListener("click", loadDonationRecords);
 $("applyDonationFiltersBtn").addEventListener("click", loadDonationRecords);
 $("refreshDonationAlertsBtn").addEventListener("click", loadDonationNotifications);
 $("applyNotificationFiltersBtn").addEventListener("click", loadDonationNotifications);
+$("deleteAllDonationsBtn").addEventListener("click", () => deleteDonationRecords(null));
+$("deleteAllReceiptDonationsBtn").addEventListener("click", () => deleteDonationRecords(null));
+$("deleteAllNotificationsBtn").addEventListener("click", () => deleteDonationNotifications(null));
 
 // ===== DONATION PROJECTS - CREATE / READ =====
 
