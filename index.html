@@ -513,6 +513,12 @@ img {display:block;width:100%;object-fit:cover}
 .contact-line .service-icon {width:44px;height:44px;margin:0;border-radius:11px}
 .contact-line strong {font-size:12px;display:block}
 .contact-line span {font-size:12px;color:var(--muted);direction:ltr;display:block}
+.contact-line-link {color:inherit;text-decoration:none;cursor:pointer;transition:color .2s,transform .2s}
+.contact-line-link:hover {color:var(--teal);transform:translateX(-3px)}
+.contact-line-link:hover .service-icon {background:rgba(8,125,145,.16)}
+.contact-whatsapp-line .whatsapp-service-icon {color:#25D366}
+.contact-whatsapp-line:hover .whatsapp-service-icon {background:#25D366;color:#fff}
+.contact-line-link:focus-visible {outline:2px solid var(--teal);outline-offset:4px;border-radius:10px}
 .contact-panel {
   background:var(--surface-2);padding:32px;border-radius:18px;
   border:1px solid var(--border);
@@ -2247,18 +2253,26 @@ body.en {
       </div>
       <p data-i18n="contactDesc">يسعدنا التواصل معكم بشأن خدماتنا الهندسية وحفر الآبار والمقاولات والشراكات وفرص التعاون.</p>
 
-      <div class="contact-line">
+      <a class="contact-line contact-line-link" href="tel:+249112285624" aria-label="اتصل على +249 112 285 624">
         <div class="service-icon"><svg class="icon"><use href="#i-phone"/></svg></div>
-        <div><strong data-i18n="phoneLabel">الهاتف</strong><span>+249 112 285 624</span></div>
-      </div>
-      <div class="contact-line">
+        <div><strong data-i18n="phoneLabel">الهاتف</strong><span dir="ltr">+249 112 285 624</span></div>
+      </a>
+      <a class="contact-line contact-line-link" href="tel:+249112079922" aria-label="اتصل على +249 112 079 922">
         <div class="service-icon"><svg class="icon"><use href="#i-phone"/></svg></div>
-        <div><strong data-i18n="phoneLabel">الهاتف</strong><span>+249 112 079 922</span></div>
-      </div>
-      <div class="contact-line">
+        <div><strong data-i18n="phoneLabel">الهاتف</strong><span dir="ltr">+249 112 079 922</span></div>
+      </a>
+      <a class="contact-line contact-line-link" href="mailto:aincompany.office@gmail.com">
         <div class="service-icon"><svg class="icon"><use href="#i-mail"/></svg></div>
-        <div><strong data-i18n="emailLabel">البريد الإلكتروني</strong><span>aincompany.office@gmail.com</span></div>
-      </div>
+        <div><strong data-i18n="emailLabel">البريد الإلكتروني</strong><span dir="ltr">aincompany.office@gmail.com</span></div>
+      </a>
+      <a class="contact-line contact-line-link contact-whatsapp-line" href="https://wa.me/249118545990" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
+        <div class="service-icon whatsapp-service-icon">
+          <svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true">
+            <path fill="currentColor" d="M16 2.7A13.1 13.1 0 0 0 4.7 22.4L3 29l6.8-1.8A13.2 13.2 0 1 0 16 2.7Zm0 23.8c-2 0-4-.5-5.7-1.6l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.5 10.5 0 1 1 16 26.5Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-2.5-1.6 9.4 9.4 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.6 1.1 3 1.2 3.2a11.8 11.8 0 0 0 4.6 4.1c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.9-.8 2.1-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.5Z"/>
+          </svg>
+        </div>
+        <div><strong>واتساب</strong><span dir="ltr">+249 118 545 990</span></div>
+      </a>
       <div class="contact-line">
         <div class="service-icon"><svg class="icon"><use href="#i-map"/></svg></div>
         <div><strong data-i18n="locationLabel">الموقع</strong><span data-i18n="locationText" style="direction:inherit">السودان</span></div>
