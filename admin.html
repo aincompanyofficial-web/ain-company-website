@@ -2094,7 +2094,7 @@ async function loadDonationRecords() {
       deleteBtn.className = "btn btn-danger btn-small";
       deleteBtn.style.marginInlineStart = "8px";
       deleteBtn.textContent = currentLanguage === "en" ? "Delete" : "حذف";
-      deleteBtn.addEventListener("click", () => deleteDonationReceipt([donation.id]));
+      deleteBtn.addEventListener("click", () => deleteDonationRecords([donation.id]));
       statusCell.appendChild(deleteBtn);
       const actionCell = document.createElement("td");
       if (donation.status === "pending") {
@@ -2281,7 +2281,7 @@ async function loadDonationNotificationProofs() {
       deleteBtn.type = "button";
       deleteBtn.className = "btn btn-danger btn-small";
       deleteBtn.textContent = currentLanguage === "en" ? "Delete" : "حذف";
-      deleteBtn.addEventListener("click", () => deleteDonationRecords([donation.id]));
+      deleteBtn.addEventListener("click", () => deleteDonationReceipt([donation.id]));
       actions.appendChild(deleteBtn);
 
       card.append(meta, actions);
