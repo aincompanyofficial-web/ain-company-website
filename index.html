@@ -211,11 +211,6 @@ img {display:block;width:100%;object-fit:cover}
 /* About */
 .about-grid {display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
 .about-visual {position:relative;padding:0 0 35px 35px}
-.about-visual.is-empty {display:none}
-.about-grid:has(.about-visual.is-empty) {grid-template-columns:1fr}
-.about-visual.is-empty .about-main-img,
-.about-visual.is-empty .about-small-img,
-.about-visual.is-empty .about-label {display:none !important}
 .about-main-img {height:470px;border-radius:var(--radius);object-fit:cover}
 .about-small-img {
   position:absolute;width:48%;height:190px;bottom:0;left:0;
@@ -1811,7 +1806,7 @@ body.en {
 <!-- ABOUT -->
 <section class="section" id="about">
   <div class="container about-grid">
-    <div class="about-visual reveal is-empty">
+    <div class="about-visual reveal">
       <img class="about-main-img"
        src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85"
        alt="Engineering and construction work" loading="lazy">
@@ -2877,29 +2872,18 @@ if (label && content.label) {
   const smallUrl = content.small_image;
   const main = document.querySelector(".about-main-img");
   const small = document.querySelector(".about-small-img");
- if (main) {
-  if (mainUrl) {
+  if (main) {
     main.loading = "lazy";
     main.decoding = "async";
-    main.src = mainUrl;
+    if (mainUrl) main.src = mainUrl;
     main.style.display = "block";
-  } else {
-    main.style.display = "none";
   }
-}
-
-if (small) {
-  if (mainUrl && smallUrl) {
+  if (small) {
     small.loading = "lazy";
     small.decoding = "async";
-    small.src = smallUrl;
+    if (smallUrl) small.src = smallUrl;
     small.style.display = "block";
-  } else {
-    small.style.display = "none";
   }
-}
-  const visual = document.querySelector(".about-visual");
-  if (visual) visual.classList.toggle("is-empty", !mainUrl);
   const description = content.description || content.description_ar || content.description_en;
   const paragraph = document.querySelector('[data-i18n="aboutText"]');
   if (description && paragraph) {
