@@ -222,59 +222,6 @@ img {display:block;width:100%;object-fit:cover}
   border-radius:12px;font-size:12px;font-weight:800;
   box-shadow:var(--shadow);
 }
-
-/* Clean branded placeholder: never allow a lone thumbnail to float over copy */
-.about-visual.is-empty {
-  min-height: clamp(310px, 38vw, 430px);
-  height: auto;
-  padding: 0;
-  margin: 0;
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(8,125,145,.18);
-  border-radius: var(--radius);
-  background:
-    radial-gradient(ellipse at 18% 18%, rgba(8,125,145,.18), transparent 42%),
-    radial-gradient(ellipse at 85% 82%, rgba(85,80,22,.16), transparent 40%),
-    linear-gradient(145deg, var(--surface-2), var(--surface));
-}
-.about-visual.is-empty::before,
-.about-visual.is-empty::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  border: 1px solid rgba(8,125,145,.20);
-  border-radius: 50%;
-}
-.about-visual.is-empty::before {
-  width: min(72%, 360px);
-  aspect-ratio: 1;
-  bottom: -42%;
-  left: -14%;
-  box-shadow: 0 0 0 24px rgba(8,125,145,.04), 0 0 0 50px rgba(8,125,145,.025);
-}
-.about-visual.is-empty::after {
-  width: min(48%, 250px);
-  aspect-ratio: 1;
-  top: -30%;
-  right: -12%;
-  box-shadow: 0 0 0 22px rgba(85,80,22,.04);
-}
-.about-visual.is-empty .about-main-img,
-.about-visual.is-empty .about-small-img,
-.about-visual.is-empty .about-label { display: none !important; }
-@media (max-width: 760px) {
-  .about-visual.is-empty {
-    min-height: 260px;
-    width: 100%;
-    margin: 0;
-  }
-}
-
-#about .about-grid > .about-copy { position: relative; min-width: 0; }
-#about .about-copy .section-head h2 { position: static; }
 .about-copy p {color:var(--muted);font-size:14px;line-height:2.2;margin-bottom:18px}
 .about-points {display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:28px 0}
 .about-point {display:flex;gap:10px;align-items:flex-start}
@@ -2936,22 +2883,15 @@ if (label && content.label) {
 }
 
 if (small) {
-  // The secondary thumbnail is decorative and must never float without a main image.
-  if (mainUrl && smallUrl) {
+  if (smallUrl) {
     small.loading = "lazy";
     small.decoding = "async";
     small.src = smallUrl;
     small.style.display = "block";
   } else {
     small.style.display = "none";
-    small.removeAttribute("src");
   }
 }
-  const visual = document.querySelector(".about-visual");
-  if (visual) {
-    visual.classList.toggle("is-empty", !mainUrl);
-    visual.classList.toggle("has-main-image", !!mainUrl);
-  }
   const description = content.description || content.description_ar || content.description_en;
   const paragraph = document.querySelector('[data-i18n="aboutText"]');
   if (description && paragraph) {
