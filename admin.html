@@ -2334,6 +2334,66 @@ function donationFileExtension(file) {
   return byType[file.type] || "";
 }
 
+function renderDonationProjectMedia() {
+  const wrap = $("donationProjectExistingMediaWrap");
+  const box = $("donationProjectExistingMedia");
+  if (!wrap || !box) return;
+  box.replaceChildren();
+  wrap.hidden = !donationProjectCurrentMedia.length;
+
+  donationProjectCurrentMedia.forEach((media, index) => {
+    const card = document.createElement("div");
+    card.style.cssText = "width:132px;display:flex;flex-direction:column;gap:6px;";
+    const img = document.createElement("img");
+    img.src = `${SUPABASE_URL}/storage/v1/object/public/donation-media/${String(media.storage_path).split("/").map(encodeURIComponent).join("/")}`;
+    img.alt = media.alt_text_ar || "صورة المشروع";
+    img.style.cssText = "width:132px;height:96px;object-fit:cover;border-radius:8px;";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-danger btn-small";
+    remove.textContent = "حذف الصورة";
+    remove.addEventListener("click", () => {
+      donationProjectRemovedMedia.push(donationProjectCurrentMedia[index]);
+      donationProjectCurrentMedia.splice(index, 1);
+      renderDonationProjectMedia();
+    });
+    card.append(img, remove);
+    box.appendChild(card);
+  });
+}
+
+function clearDonationProjectMediaEditor() {
+  donationProjectCurrentMedia = [];
+  donationProjectRemovedMedia = [];
+  const wrap = $("donationProjectExistingMediaWrap");
+  const box = $("donationProjectExistingMedia");
+  const preview = $("donationProjectNewMediaPreview");
+  const previewItems = $("donationProjectNewMediaItems");
+  if (wrap) wrap.hidden = true;
+  if (box) box.replaceChildren();
+  if (preview) preview.hidden = true;
+  if (previewItems) previewItems.replaceChildren();
+}
+
+const donationProjectMediaInput = $("donationProjectMedia");
+if (donationProjectMediaInput) {
+  donationProjectMediaInput.addEventListener("change", () => {
+    const wrap = $("donationProjectNewMediaPreview");
+    const box = $("donationProjectNewMediaItems");
+    if (!wrap || !box) return;
+    box.replaceChildren();
+    const files = Array.from(donationProjectMediaInput.files || []);
+    wrap.hidden = !files.length;
+    files.forEach(file => {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+      img.style.cssText = "width:132px;height:96px;object-fit:cover;border-radius:8px;";
+      box.appendChild(img);
+    });
+  });
+}
+
 async function saveDonationProject(event) {
   event.preventDefault();
   if (savingDonationProject) return;
