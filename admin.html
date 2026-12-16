@@ -2048,6 +2048,10 @@ async function deleteDonationNotifications(ids = null) {
     const { error: storageError } = await removeDonationProofFiles(paths);
     if (storageError) throw new Error("تعذر حذف ملفات الإيصالات من التخزين، ولم يتم حذف الإشعار: " + storageError.message);
 
+    if (ids === null) {
+      const { error: clearError } = await supabaseClient.rpc("admin_clear_donation_receipts", { p_donation_ids: null });
+      if (clearError) throw clearError;
+    }
     const { data, error } = await supabaseClient.rpc("admin_delete_donation_notifications", {
       p_notification_ids: ids
     });
